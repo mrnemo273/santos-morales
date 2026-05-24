@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How We Work — Santos-Morales® Brand Systems</title>
+  <meta name="description" content="The four pillars of a Brand System — the architecture that makes creative judgment executable at scale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ─── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --v:            #F15A30;
+      --v-hover:      #D94B26;
+      --c:            #EDEBD8;
+      --o:            #1A1714;
+      --o-2:          #242220;
+      --t:            #A29F8B;
+
+      --fn-disp:      "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --fn-body:      "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --r-lg:         24px;
+      --r-sm:         16px;
+      --r-btn:        8px;
+      --r-btn-lg:     12px;
+      --r-pill:       100px;
+      --bw:           1.5px;
+
+      --ease-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-quint:   cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-std:     cubic-bezier(0.4, 0, 0.2, 1);
+
+      --dur-fast:     0.2s;
+      --dur-med:      0.3s;
+      --dur-slow:     0.4s;
+
+      --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--v);
+      font-family: var(--fn-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    sup { font-size: 0.55em; vertical-align: super; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(26, 23, 20, 0.35); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(26, 23, 20, 0.6); }
+
+    /* ─── NAVIGATION ─────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 1vw;
+      left: 2vw;
+      right: 2vw;
+      z-index: 200;
+      border-radius: var(--r-sm);
+      background: var(--o);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+      transition: background 0.4s var(--ease-std),
+                  box-shadow 0.4s var(--ease-std),
+                  left 0.5s var(--ease-quint),
+                  right 0.5s var(--ease-quint);
+    }
+    .nav.is-scrolled {
+      left: calc(2vw + 10px);
+      right: calc(2vw + 10px);
+      background: rgba(26,23,20,0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 20px 40px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: var(--fn-disp);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--c);
+      transition: opacity var(--dur-fast) var(--ease-std);
+    }
+    .logo:hover { opacity: 0.7; }
+    .logo-hyphen { color: var(--v); }
+    .logo-short { display: none; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-link {
+      font-family: var(--fn-body);
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(237, 235, 216, 0.75);
+      transition: color var(--dur-fast) var(--ease-std);
+    }
+    .nav-link:hover { color: var(--c); }
+    .nav-link--active {
+      color: var(--c);
+      background: rgba(237, 235, 216, 0.1);
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      margin: -6px -14px;
+    }
+
+    .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 8px; grid-column: 3; }
+    .nav-cta-icon { display: none; }
+
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      font-size: 18px;
+      color: var(--c);
+      line-height: 1;
+      transition: opacity var(--dur-fast) var(--ease-std);
+    }
+    .nav-hamburger:hover { opacity: 0.65; }
+
+    .nav-mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 4px 24px 20px;
+      border-top: 1px solid rgba(237,235,216,0.08);
+    }
+    .nav.nav-open .nav-mobile-menu { display: flex; }
+
+    .nav-mobile-link {
+      font-family: var(--fn-body);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 14px 0;
+      color: rgba(237,235,216,0.7);
+      border-bottom: 1px solid rgba(237,235,216,0.07);
+      transition: color var(--dur-fast) var(--ease-std);
+    }
+    .nav-mobile-link:last-child { border-bottom: none; padding-bottom: 0; }
+    .nav-mobile-link:hover { color: var(--c); }
+    .nav-mobile-link--active { color: var(--c); }
+    .nav-mobile-link--cta { color: var(--v); font-weight: 600; }
+
+    /* ─── BUTTONS ────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--fn-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-expo),
+                  background-color var(--dur-fast) var(--ease-std),
+                  opacity var(--dur-fast) var(--ease-std);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn--primary {
+      background: var(--v);
+      color: var(--c);
+      padding: 12px 24px;
+      border-radius: var(--r-btn);
+      font-size: 14px;
+    }
+    .btn--primary:hover { background: var(--v-hover); }
+
+    .btn--primary-lg {
+      background: var(--v);
+      color: var(--c);
+      padding: 20px 48px;
+      border-radius: var(--r-btn-lg);
+      font-size: 17px;
+    }
+    .btn--primary-lg:hover { background: var(--v-hover); transform: scale(1.02); }
+
+    .btn--ghost {
+      background: transparent;
+      color: rgba(237,235,216,0.7);
+      padding: 12px 24px;
+      border-radius: var(--r-btn);
+      border: var(--bw) solid rgba(237, 235, 216, 0.3);
+      font-size: 14px;
+    }
+    .btn--ghost:hover { color: var(--c); border-color: rgba(237, 235, 216, 0.7); }
+
+    .btn--cream {
+      background: var(--c);
+      color: var(--v);
+      padding: 20px 48px;
+      border-radius: var(--r-btn-lg);
+      font-size: 17px;
+    }
+    .btn--cream:hover { background: #e8e6d4; transform: scale(1.02); }
+
+    /* ─── SECTION LABEL ──────────────────────────────────── */
+    .label {
+      font-family: var(--fn-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .label--obsidian { color: var(--v); }
+    .label--cream    { color: var(--v); }
+
+
+    /* ─── CANVAS PATTERN ─────────────────────────────────── */
+    .page-wrap {
+      padding: 2vw;
+      padding-top: calc(3vw + 68px);
+      display: flex;
+      flex-direction: column;
+      gap: 2vw;
+    }
+
+    .canvas {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      width: 100%;
+    }
+    .canvas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--r-lg);
+      background-image: var(--noise);
+      background-size: 200px 200px;
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .canvas--dark {
+      background: var(--o);
+      color: var(--c);
+    }
+    .canvas--dark::before { mix-blend-mode: screen; }
+    .canvas--light {
+      background: var(--c);
+      color: var(--o);
+    }
+    .canvas--light::before { mix-blend-mode: multiply; }
+
+    .canvas > * { position: relative; z-index: 1; }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-body {
+      padding: 80px 56px 96px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .hero-headline {
+      font-family: var(--fn-disp);
+      font-size: clamp(48px, 6vw, 88px);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: var(--c);
+      margin-bottom: 32px;
+      max-width: 1000px;
+    }
+    .hero-sub {
+      font-family: var(--fn-body);
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(237, 235, 216, 0.58);
+      line-height: 1.6;
+      max-width: 560px;
+    }
+
+    /* ─── PILLARS ─────────────────────────────────────────── */
+    .pillars { padding: 80px 56px 80px; }
+    .pillars-header {
+      max-width: 1600px;
+      margin: 0 auto 64px;
+    }
+
+    .pillar {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 32px;
+      align-items: start;
+      padding: 56px 0;
+      border-top: var(--bw) solid rgba(26, 23, 20, 0.1);
+    }
+    .pillar:last-child { border-bottom: var(--bw) solid rgba(26, 23, 20, 0.1); }
+
+    .pillar-ghost {
+      font-family: var(--fn-disp);
+      font-weight: 300;
+      font-size: 80px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: rgba(26, 23, 20, 0.08);
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .pillar-content {}
+
+    .pillar-name {
+      font-family: var(--fn-disp);
+      font-weight: 900;
+      font-size: clamp(40px, 4vw, 64px);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--v);
+      margin-bottom: 20px;
+    }
+
+    .pillar-body {
+      font-family: var(--fn-body);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(26, 23, 20, 0.7);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .pillar-proof {
+      background: rgba(241, 90, 48, 0.05);
+      border: var(--bw) solid rgba(241, 90, 48, 0.14);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+    .pillar-proof-label {
+      font-family: var(--fn-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--v);
+      margin-bottom: 8px;
+    }
+    .pillar-proof-text {
+      font-family: var(--fn-body);
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(26, 23, 20, 0.65);
+    }
+
+    .dim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 760px;
+    }
+    .dim-box {
+      background: rgba(26, 23, 20, 0.04);
+      border: var(--bw) solid rgba(26, 23, 20, 0.08);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .dim-label {
+      font-family: var(--fn-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--v);
+      margin-bottom: 8px;
+    }
+    .dim-text {
+      font-family: var(--fn-body);
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(26, 23, 20, 0.6);
+    }
+
+    /* ─── ENGAGEMENT ──────────────────────────────────────── */
+    .engagement { padding: 80px 56px; }
+    .engagement-inner { max-width: 1600px; margin: 0 auto; }
+    .engagement-heading {
+      font-family: var(--fn-disp);
+      font-size: clamp(36px, 3.5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--c);
+      margin-bottom: 48px;
+      max-width: 760px;
+    }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .phase-block {
+      background: rgba(237, 235, 216, 0.04);
+      border: var(--bw) solid rgba(237, 235, 216, 0.1);
+      border-radius: var(--r-sm);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .phase-tag {
+      font-family: var(--fn-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--v);
+    }
+    .phase-name {
+      font-family: var(--fn-disp);
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      color: var(--c);
+      line-height: 1.1;
+    }
+    .phase-body {
+      font-family: var(--fn-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(237, 235, 216, 0.58);
+    }
+    .engagement-note {
+      background: rgba(237, 235, 216, 0.04);
+      border-left: 3px solid var(--v);
+      padding: 20px 28px;
+      border-radius: 0 8px 8px 0;
+      max-width: 760px;
+    }
+    .engagement-note p {
+      font-family: var(--fn-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(237, 235, 216, 0.72);
+      font-style: italic;
+    }
+
+    /* ─── EMBEDDED ────────────────────────────────────────── */
+    .embedded { padding: 80px 56px; }
+    .embedded-inner { max-width: 1600px; margin: 0 auto; }
+    .embedded-heading {
+      font-family: var(--fn-disp);
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--o);
+      margin-bottom: 32px;
+      max-width: 800px;
+    }
+    .embedded-body {
+      font-family: var(--fn-body);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(26, 23, 20, 0.7);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+    .embedded-body:last-child { margin-bottom: 0; }
+
+    /* ─── FOOTER CTA ──────────────────────────────────────── */
+    .footer-cta {
+      padding: 120px 56px;
+      text-align: center;
+    }
+    .footer-cta-inner { max-width: 800px; margin: 0 auto; }
+    .footer-cta-heading {
+      font-family: var(--fn-disp);
+      font-size: clamp(32px, 3.5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--c);
+      margin-bottom: 48px;
+    }
+
+    /* ─── GLOBAL FOOTER ───────────────────────────────────── */
+    .site-footer { padding: 48px 56px; }
+    .site-footer-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 40px;
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--fn-disp);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--c);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .footer-tagline {
+      font-family: var(--fn-body);
+      font-size: 13px;
+      color: rgba(237, 235, 216, 0.4);
+    }
+    .footer-nav {
+      display: flex;
+      gap: 28px;
+    }
+    .footer-nav-link {
+      font-family: var(--fn-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(237, 235, 216, 0.5);
+      transition: color var(--dur-fast);
+    }
+    .footer-nav-link:hover { color: var(--c); }
+    .footer-copy {
+      font-family: var(--fn-body);
+      font-size: 13px;
+      color: rgba(237, 235, 216, 0.3);
+    }
+
+    /* ─── STICKY DESKTOP CTA ─────────────────────────────── */
+    .sticky-cta {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%) translateX(100%);
+      z-index: 150;
+      background: var(--v);
+      color: #fff;
+      padding: 14px 20px 14px 16px;
+      border-radius: 10px 0 0 10px;
+      font-family: var(--fn-body);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.5s var(--ease-quint),
+                  background-color var(--dur-fast) var(--ease-std);
+      white-space: nowrap;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+    }
+    .sticky-cta.is-visible { transform: translateY(-50%) translateX(0); }
+    .sticky-cta:hover { background: var(--v-hover); }
+    .sticky-cta i { font-size: 11px; opacity: 0.8; }
+
+    /* ─── ENTRANCE ANIMATIONS ────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.8s var(--ease-quint),
+                    transform 0.8s var(--ease-quint);
+      }
+      .fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .hero-headline { animation: fadeUp 0.9s var(--ease-quint) 0.1s both; }
+      .hero-sub      { animation: fadeUp 0.9s var(--ease-quint) 0.35s both; }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1280px) {
+      .sticky-cta { display: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .nav-inner { padding: 18px 32px; }
+      .hero-body { padding: 60px 40px 72px; }
+      .pillars { padding: 64px 40px; }
+      .pillar { grid-template-columns: 72px 1fr; gap: 24px; padding: 48px 0; }
+      .pillar-ghost { font-size: 64px; }
+      .engagement { padding: 64px 40px; }
+      .embedded { padding: 64px 40px; }
+      .footer-cta { padding: 80px 40px; }
+      .site-footer { padding: 40px 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .page-wrap { padding: 3vw; padding-top: calc(6vw + 64px); gap: 3vw; }
+      .nav { top: 2vw; left: 3vw; right: 3vw; }
+      .nav.is-scrolled { left: calc(3vw + 10px); right: calc(3vw + 10px); }
+      .nav-inner { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .logo-full { display: none; }
+      .logo-short { display: inline; }
+      .nav-hamburger { display: block; }
+      .nav-cta-label { display: none; }
+      .nav-cta-icon { display: inline; }
+      .btn.nav-cta { padding: 10px 14px; }
+      .hero { min-height: 480px; }
+      .hero-body { padding: 32px 28px 64px; }
+      .hero-headline { font-size: clamp(40px, 9vw, 56px); }
+      .hero-sub { font-size: 16px; }
+      .pillars { padding: 48px 28px; }
+      .pillars-header { margin-bottom: 40px; }
+      .pillar {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 40px 0;
+      }
+      .pillar-ghost {
+        font-size: 56px;
+        margin-bottom: 8px;
+      }
+      .pillar-name { font-size: clamp(36px, 8vw, 52px); }
+      .dim-grid { grid-template-columns: 1fr; }
+      .engagement { padding: 48px 28px; }
+      .phase-grid { grid-template-columns: 1fr; gap: 12px; }
+      .phase-block { padding: 28px; }
+      .embedded { padding: 48px 28px; }
+      .embedded-body { font-size: 16px; }
+      .footer-cta { padding: 64px 28px; }
+      .site-footer { padding: 32px 28px; }
+      .site-footer-inner { grid-template-columns: 1fr; gap: 24px; }
+      .footer-nav { flex-wrap: wrap; gap: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .pillar-proof { padding: 16px 18px; }
+      .dim-box { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ──────────────────────────────────────── -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo" aria-label="Santos-Morales Studio home">
+        <span class="logo-full">Santos<span class="logo-hyphen">-</span>Morales</span>
+        <span class="logo-short">S<span class="logo-hyphen">-</span>M</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="/how-we-work.html" class="nav-link nav-link--active" role="listitem" aria-current="page">How We Work</a>
+        <a href="/work.html" class="nav-link" role="listitem">Work</a>
+        <a href="/about.html" class="nav-link" role="listitem">About</a>
+        <a href="/insights.html" class="nav-link" role="listitem">Insights</a>
+      </div>
+      <div class="nav-right">
+        <a href="/contact.html" class="btn btn--primary nav-cta">
+          <span class="nav-cta-label">Start a Conversation</span>
+          <i class="fa-regular fa-envelope nav-cta-icon" aria-hidden="true"></i>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <a href="/how-we-work.html" class="nav-mobile-link nav-mobile-link--active">How We Work</a>
+      <a href="/work.html" class="nav-mobile-link">Work</a>
+      <a href="/about.html" class="nav-mobile-link">About</a>
+      <a href="/insights.html" class="nav-mobile-link">Insights</a>
+      <a href="/contact.html" class="nav-mobile-link nav-mobile-link--cta">Start a Conversation</a>
+    </div>
+  </nav>
+
+  <!-- ─── STICKY DESKTOP CTA ──────────────────────────────── -->
+  <a href="/contact.html" class="sticky-cta" id="sticky-cta" aria-label="Start a Conversation">
+    Start a Conversation
+    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </a>
+
+  <!-- ─── PAGE ────────────────────────────────────────────── -->
+  <div class="page-wrap">
+
+    <!-- 1. HERO ─────────────────────────────────────────── -->
+    <section class="canvas canvas--dark hero" id="hero" aria-label="How We Work">
+      <div class="hero-body">
+        <span class="label label--obsidian" style="margin-bottom: 24px;">The Methodology</span>
+        <h1 class="hero-headline">
+          Most brands have a standard. Few have the infrastructure to make it hold.
+        </h1>
+        <p class="hero-sub">
+          The four pillars below are not a list of services. They're the architecture that makes creative judgment executable — everywhere the brand shows up, at any volume.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. THE FOUR PILLARS ─────────────────────────────── -->
+    <section class="canvas canvas--light pillars fade-up" aria-label="The Four Pillars">
+      <div class="pillars-header">
+        <span class="label label--cream">The Four Pillars</span>
+      </div>
+
+      <!-- Pillar 01 -->
+      <div class="pillar">
+        <div class="pillar-ghost" aria-hidden="true">01</div>
+        <div class="pillar-content">
+          <h2 class="pillar-name">The Standard</h2>
+          <p class="pillar-body">
+            What "on-brand" means — encoded with enough specificity that anyone on the team can apply it without asking permission or hunting for the right file. The difference between a brand guideline that gets ignored and a standard that actually governs output is specificity. Not "use our primary color" — the exact hex, the exact contexts, the exact exceptions. The creative director's taste, made executable.
+          </p>
+          <div class="pillar-proof">
+            <div class="pillar-proof-label">In practice</div>
+            <p class="pillar-proof-text">A 48-page brand credentials document encoded into a Claude skill. The creative director's aesthetic judgment — every rule, every exception — in a tool any member of the team can use. The standards held not because the right person was watching, but because they were in the system.</p>
+          </div>
+          <div class="dim-grid">
+            <div class="dim-box">
+              <div class="dim-label">Judgment</div>
+              <p class="dim-text">Defining what right looks like — the aesthetic and strategic calls that can't be inferred from a style guide. The tastemaker's decisions, articulated with enough precision to survive their absence.</p>
+            </div>
+            <div class="dim-box">
+              <div class="dim-label">Process</div>
+              <p class="dim-text">Building those calls into executable tools — Claude skills, style guides, brief templates — so the standard applies consistently without the expert in the room.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 02 -->
+      <div class="pillar">
+        <div class="pillar-ghost" aria-hidden="true">02</div>
+        <div class="pillar-content">
+          <h2 class="pillar-name">The Architecture</h2>
+          <p class="pillar-body">
+            How the standard deploys across every format, team, and channel. Figma components, Canva libraries, Creative Cloud assets, Claude skills, brief frameworks — the full toolkit, built for the specific organization. Nothing rebuilt from scratch. What works gets captured and reused. The architecture makes the standard operational, not just documented.
+          </p>
+          <div class="pillar-proof">
+            <div class="pillar-proof-label">In practice</div>
+            <p class="pillar-proof-text">Design systems built for Atlantis, Guinness, and Powerade — every component derived from the brand standard, structured so the design team could build at speed without drifting. The system absorbed the consistency problem so the team could focus on the creative one.</p>
+          </div>
+          <div class="dim-grid">
+            <div class="dim-box">
+              <div class="dim-label">Judgment</div>
+              <p class="dim-text">Deciding what belongs in the system — what should be reusable versus what should always be made fresh. That distinction shapes the entire architecture.</p>
+            </div>
+            <div class="dim-box">
+              <div class="dim-label">Process</div>
+              <p class="dim-text">Building, organizing, and maintaining the infrastructure so it's actually used — not built once and forgotten. A system nobody uses is a document with better formatting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 03 -->
+      <div class="pillar">
+        <div class="pillar-ghost" aria-hidden="true">03</div>
+        <div class="pillar-content">
+          <h2 class="pillar-name">The Engine</h2>
+          <p class="pillar-body">
+            The system that keeps it running and improving. Automated pipelines move work through without manual handoffs. Performance data feeds back into the standard — what's working gets formalized, what isn't gets adjusted. Low-value tasks are handled by the system so the team can focus on the work that matters. AI is one component of this engine, not its identity.
+          </p>
+          <div class="pillar-proof">
+            <div class="pillar-proof-label">In practice</div>
+            <p class="pillar-proof-text">In a two-year embedded engagement, brief generation that once took days took minutes. An Airtable pipeline with automated tollgates at every approval stage moved work through without a traffic coordinator. Coordination overhead dropped; time spent on ideas went up.</p>
+          </div>
+          <div class="dim-grid">
+            <div class="dim-box">
+              <div class="dim-label">Judgment</div>
+              <p class="dim-text">Reading the signal — knowing which performance data changes the standard and which is noise. The system surfaces the data; someone still has to know what it means.</p>
+            </div>
+            <div class="dim-box">
+              <div class="dim-label">Process</div>
+              <p class="dim-text">Airtable pipelines, Slack integrations, automated tollgates, copy variation systems. Work moves without being pushed. The team's attention goes where it belongs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 04 -->
+      <div class="pillar">
+        <div class="pillar-ghost" aria-hidden="true">04</div>
+        <div class="pillar-content">
+          <h2 class="pillar-name">The Stewardship</h2>
+          <p class="pillar-body">
+            We stay in the room. Not to bill hours — because the brand evolves, the market shifts, new channels emerge, and a system without someone at the wheel drifts back into a better PDF. The engagement doesn't end at delivery. It compounds. What was built in year one is sharper, more useful, and better calibrated by year two than any static deliverable could ever be.
+          </p>
+          <div class="dim-grid">
+            <div class="dim-box">
+              <div class="dim-label">Judgment</div>
+              <p class="dim-text">Knowing when to hold the standard and when to evolve it. That call requires creative authority and institutional context — both of which take time to build and shouldn't be rebuilt from scratch every engagement.</p>
+            </div>
+            <div class="dim-box">
+              <div class="dim-label">Process</div>
+              <p class="dim-text">Ensuring changes propagate correctly across the entire system — so an update to the voice standard shows up in every brief template, every skill, every component library. The system stays coherent as it evolves.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 3. THE ENGAGEMENT ───────────────────────────────── -->
+    <section class="canvas canvas--dark engagement fade-up" aria-label="The Engagement">
+      <div class="engagement-inner">
+        <span class="label label--obsidian">The Engagement</span>
+        <h2 class="engagement-heading">
+          Not a project. Not a deliverable.<br>A build and a partnership.
+        </h2>
+        <div class="phase-grid">
+          <div class="phase-block">
+            <div class="phase-tag">Phase 1</div>
+            <div class="phase-name">Build</div>
+            <p class="phase-body">We design and build the Brand System for your specific organization. Encoded standard, architecture across your tools, automated pipeline, performance infrastructure. Everything is custom-built for your organization's culture, team, tools, and pace — not a template applied to your situation.</p>
+          </div>
+          <div class="phase-block">
+            <div class="phase-tag">Phase 2</div>
+            <div class="phase-name">Stewardship</div>
+            <p class="phase-body">We stay. The system gets maintained, refined, and evolved as the brand and market change. Monthly or quarterly engagement cadence depending on the organization's needs. The intelligence stays current because the people who built it are still in the room.</p>
+          </div>
+        </div>
+        <div class="engagement-note">
+          <p>The stewardship model isn't a manufactured retainer. It's inherent to what gets built. The system was designed to evolve — and that requires someone with the context and the authority to evolve it well.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE EMBEDDED APPROACH ─────────────────────────── -->
+    <section class="canvas canvas--light embedded fade-up" aria-label="How We Work Inside">
+      <div class="embedded-inner">
+        <span class="label label--cream">How We Work Inside</span>
+        <h2 class="embedded-heading">
+          Working inside the organization, not delivering to it from outside.
+        </h2>
+        <p class="embedded-body">
+          Most agency relationships are transactional — a brief goes in, work comes out, the agency doesn't see what happens next. That's not how a Brand System gets built. It requires understanding how the organization actually works: who makes decisions, where the friction lives, which tools the team already uses, what the culture will and won't absorb.
+        </p>
+        <p class="embedded-body">
+          The embedded model, rooted in the Chameleon Collective approach, puts us inside that context. We work in the same pipeline, in the same tools, alongside the same team. The system that gets built isn't a generic infrastructure applied to the organization — it's designed from within it. The difference shows up everywhere: in the templates that match how the team actually works, in the pipelines that map to the real approval chain, in the standards that were calibrated against the actual work, not an idealized version of it.
+        </p>
+        <p class="embedded-body">
+          Every system is custom-built. Nothing is rinse and repeat.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER CTA ───────────────────────────────────── -->
+    <section class="canvas canvas--dark footer-cta fade-up" aria-label="Start a conversation">
+      <div class="footer-cta-inner">
+        <h2 class="footer-cta-heading">
+          If the model you just read matches the problem you have — this is the conversation worth starting.
+        </h2>
+        <a href="/contact.html" class="btn btn--primary-lg">Start a Conversation</a>
+      </div>
+    </section>
+
+    <!-- 6. GLOBAL FOOTER ─────────────────────────────────── -->
+    <footer class="canvas canvas--dark site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a href="/index.html" class="footer-logo">Santos<span class="logo-hyphen">-</span>Morales</a>
+          <span class="footer-tagline">Brand Systems</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/how-we-work.html" class="footer-nav-link">How We Work</a>
+          <a href="/work.html" class="footer-nav-link">Work</a>
+          <a href="/about.html" class="footer-nav-link">About</a>
+          <a href="/insights.html" class="footer-nav-link">Insights</a>
+          <a href="/contact.html" class="footer-nav-link">Contact</a>
+        </nav>
+        <span class="footer-copy">© 2026 Santos-Morales®</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script>
+    // ─── NAV SCROLL BEHAVIOUR ───────────────────────────────
+    const nav = document.getElementById('nav');
+
+    function updateNav() {
+      nav.classList.toggle('is-scrolled', window.scrollY > 20);
+    }
+
+    window.addEventListener('scroll', () => {
+      updateNav();
+      if (nav.classList.contains('nav-open')) {
+        nav.classList.remove('nav-open');
+        const ham = document.getElementById('nav-hamburger');
+        if (ham) {
+          ham.setAttribute('aria-expanded', 'false');
+          ham.querySelector('i').className = 'fa-solid fa-bars';
+        }
+      }
+    }, { passive: true });
+    updateNav();
+
+    // ─── MOBILE HAMBURGER ───────────────────────────────────
+    const hamburger = document.getElementById('nav-hamburger');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('nav-open');
+        hamburger.setAttribute('aria-expanded', isOpen);
+        hamburger.querySelector('i').className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      });
+      document.querySelectorAll('.nav-mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('nav-open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          hamburger.querySelector('i').className = 'fa-solid fa-bars';
+        });
+      });
+    }
+
+    // ─── STICKY CTA ─────────────────────────────────────────
+    const stickyCta = document.getElementById('sticky-cta');
+    const heroEl    = document.getElementById('hero');
+
+    if (stickyCta && heroEl) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          stickyCta.classList.toggle('is-visible', !entry.isIntersecting);
+        });
+      }, { threshold: 0.1 });
+      heroObserver.observe(heroEl);
+    }
+
+    // ─── SCROLL ENTRANCE ANIMATIONS ────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.06,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
