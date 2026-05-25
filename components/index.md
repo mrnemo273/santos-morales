@@ -191,4 +191,29 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-*Updated: SM-03 — About page*
+### Stat Bar
+**File:** `work.html` — page `<style>`
+**Classes:** `.stat-bar`, `.stat-cell`, `.stat-num`, `.stat-label`
+**Description:** 3-column outcomes bar. Gap between cells uses the `--border-width` separator on a dark background — same vermillion-gap pattern adapted to a light canvas. `.stat-num` uses `--type-display-stat` (clamp 36–72px) at weight 400 for the directional indicator (↑↓ arrows or number). `.stat-label` is uppercase Inter 10px 700. Directional data only — no invented percentages.
+**Note:** Built page-specific in SM-04. Reuse by copying the CSS block; the pattern is portable to any light canvas needing an outcome summary.
+**First used:** SM-04 (work.html)
+
+---
+
+### Work Hero
+**File:** `work.html` — page `<style>`
+**Classes:** `.work-hero`, `.work-hero-body`, `.work-hero-headline`, `.work-hero-sub`
+**Description:** Obsidian canvas hero, content anchored to bottom-left. `min-height: 420px`. Headline: HN 900, clamp(44px, 5.5vw, 80px), −0.045em tracking. Sub-copy: Inter 400, 18px, cream 60%. Same structural pattern as `.about-hero` but without the vermillion border treatment.
+**First used:** SM-04 (work.html)
+
+---
+
+### System Cards
+**File:** `work.html` — page `<style>`
+**Classes:** `.system-cards`, `.system-card`, `.system-card-name`, `.system-card-body`
+**Description:** Stacked card list for enumerating system elements inside the featured case. Subtle bg `rgba(26,23,20,0.04)` with matching border. Name: HN 800, 14px. Body: Inter 400, 14px, 60% opacity. Used inside `.system-grid` (2-col on desktop, 1-col mobile).
+**First used:** SM-04 (work.html)
+
+---
+
+*Updated: SM-04 — Work page*

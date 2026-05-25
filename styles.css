@@ -673,6 +673,7 @@ sup { font-size: 0.55em; vertical-align: super; }
   .nav-cta-label   { display: none; }
   .nav-cta-icon    { display: inline; }
   .btn.nav-cta     { padding: 10px 14px; }
+  .vgrid--2        { grid-template-columns: 1fr; }
   .vgrid--3        { grid-template-columns: 1fr; }
   .vgrid--4        { grid-template-columns: 1fr; }
   .vgrid > .cell   { padding: 28px; }
