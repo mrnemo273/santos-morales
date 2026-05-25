@@ -232,14 +232,6 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-### Article Card
-**File:** `insights.html` — page `<style>`
-**Classes:** `.article-card`, `.article-card-title`, `.article-card-excerpt`, `.article-card-footer`, `.article-card-meta`
-**Description:** Flex-column card used as `.vgrid > .cell` children. Structure: category pill → title (HN 800 18px) → excerpt (Inter 13px, 0.6 opacity) → footer row (meta + arrow-btn). No hardcoded article count — grid expands as cards are added.
-**First used:** SM-05 (insights.html)
-
----
-
 ### Email Capture Section
 **File:** `insights.html` — page `<style>`
 **Classes:** `.email-capture-inner`, `.email-form`, `.email-form-input`, `.email-form-submit`, `.email-privacy`
