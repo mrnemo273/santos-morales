@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Santos-Morales® Brand Systems</title>
+  <meta name="description" content="Systems we've built for performance marketing, hospitality, and enterprise brands. Case studies in brand architecture, operational design, and AI integration.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ─── HERO ──────────────────────────────────────────────── */
+    .work-hero {
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .work-hero-body {
+      padding: 80px 56px 88px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .work-hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.045em;
+      color: var(--color-text-on-dark);
+      margin-bottom: 28px;
+      max-width: 860px;
+    }
+    .work-hero-sub {
+      font-family: var(--font-ui);
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(237, 235, 216, 0.6);
+      line-height: 1.65;
+      max-width: 480px;
+    }
+
+    /* ─── FEATURED CASE ──────────────────────────────────────── */
+    .featured-case { padding: 80px 56px; }
+    .featured-case-inner { max-width: 1600px; margin: 0 auto; }
+    .featured-case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .featured-case-redaction {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(26, 23, 20, 0.4);
+    }
+    .featured-case-headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 60px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--color-surface-dark);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .featured-case-context {
+      font-family: var(--font-ui);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(26, 23, 20, 0.65);
+      max-width: 680px;
+    }
+
+    /* ─── STAT BAR ───────────────────────────────────────────── */
+    .stat-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--border-width);
+      background: rgba(26, 23, 20, 0.1);
+      border: var(--border-width) solid rgba(26, 23, 20, 0.08);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .stat-cell {
+      background: var(--color-surface);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: var(--type-display-stat);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: var(--color-surface-dark);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-ui);
+      font-size: var(--type-label-sm);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-top: 10px;
+    }
+
+    /* ─── SYSTEM GRID ────────────────────────────────────────── */
+    .system-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-top: 52px;
+    }
+    .system-col-heading {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--color-surface-dark);
+      margin-bottom: 18px;
+    }
+    .system-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .system-card {
+      background: rgba(26, 23, 20, 0.04);
+      border: var(--border-width) solid rgba(26, 23, 20, 0.09);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .system-card-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--color-surface-dark);
+      margin-bottom: 6px;
+    }
+    .system-card-body {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(26, 23, 20, 0.6);
+    }
+    .what-changed-body {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(26, 23, 20, 0.7);
+    }
+    .featured-engagement-note {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(26, 23, 20, 0.38);
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: var(--border-width) solid rgba(26, 23, 20, 0.08);
+    }
+
+    /* ─── SUPPORTING CASES ───────────────────────────────────── */
+    .supporting-cases {
+      padding: 56px;
+      border-top: var(--border-width) solid rgba(26, 23, 20, 0.08);
+    }
+    .supporting-cases-inner { max-width: 1600px; margin: 0 auto; }
+    .case-client {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-surface-dark);
+      margin-bottom: 4px;
+    }
+    .case-context-tag {
+      font-family: var(--font-ui);
+      font-size: var(--type-label-sm);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+    }
+    .case-body {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(26, 23, 20, 0.65);
+      flex: 1;
+    }
+    .case-changed {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-surface-dark);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: var(--border-width) solid rgba(26, 23, 20, 0.08);
+    }
+
+    /* ─── CREDENTIALS ────────────────────────────────────────── */
+    .credentials-section {
+      padding: 56px;
+      border-top: var(--border-width) solid rgba(26, 23, 20, 0.08);
+    }
+    .credentials-inner { max-width: 1600px; margin: 0 auto; }
+    .credentials-intro {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(26, 23, 20, 0.55);
+      max-width: 560px;
+      margin-top: 12px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .creds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .cred-tag {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(26, 23, 20, 0.65);
+      background: rgba(26, 23, 20, 0.05);
+      border: 1px solid rgba(26, 23, 20, 0.12);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+    }
+    .credentials-note {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(26, 23, 20, 0.38);
+    }
+
+    /* ─── FOOTER CTA ─────────────────────────────────────────── */
+    .footer-cta-heading {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--color-text-on-dark);
+      margin-bottom: 48px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─── HERO ENTRANCE ANIMATIONS ───────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .work-hero-headline { animation: fadeUp 0.9s var(--ease-out-quint) 0.1s  both; }
+      .work-hero-sub      { animation: fadeUp 0.9s var(--ease-out-quint) 0.35s both; }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .work-hero-body       { padding: 60px 40px 72px; }
+      .featured-case        { padding: 64px 40px; }
+      .supporting-cases     { padding: 48px 40px; }
+      .credentials-section  { padding: 48px 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .work-hero            { min-height: 360px; }
+      .work-hero-body       { padding: 32px 28px 56px; }
+      .work-hero-headline   { font-size: clamp(36px, 9vw, 52px); }
+      .work-hero-sub        { font-size: 16px; }
+      .featured-case        { padding: 48px 28px; }
+      .featured-case-meta   { flex-direction: column; gap: 8px; }
+      .stat-bar             { grid-template-columns: 1fr; }
+      .system-grid          { grid-template-columns: 1fr; gap: 40px; }
+      .supporting-cases     { padding: 40px 28px; }
+      .credentials-section  { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ──────────────────────────────────────────── -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo" aria-label="Santos-Morales Studio home">
+        <span class="logo-full">Santos<span class="logo-hyphen">-</span>Morales</span>
+        <span class="logo-short">S<span class="logo-hyphen">-</span>M</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="/how-we-work.html" class="nav-link" role="listitem">How We Work</a>
+        <a href="/work.html" class="nav-link nav-link--active" role="listitem" aria-current="page">Work</a>
+        <a href="/about.html" class="nav-link" role="listitem">About</a>
+        <a href="/insights.html" class="nav-link" role="listitem">Insights</a>
+      </div>
+      <div class="nav-right">
+        <a href="/contact.html" class="btn btn--primary nav-cta">
+          <span class="nav-cta-label">Start a Conversation</span>
+          <i class="fa-regular fa-envelope nav-cta-icon" aria-hidden="true"></i>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <a href="/how-we-work.html" class="nav-mobile-link">How We Work</a>
+      <a href="/work.html" class="nav-mobile-link nav-mobile-link--active">Work</a>
+      <a href="/about.html" class="nav-mobile-link">About</a>
+      <a href="/insights.html" class="nav-mobile-link">Insights</a>
+      <a href="/contact.html" class="nav-mobile-link nav-mobile-link--cta">Start a Conversation</a>
+    </div>
+  </nav>
+
+  <!-- ─── PAGE ────────────────────────────────────────────────── -->
+  <div class="page-wrap">
+
+    <!-- 1. HERO ──────────────────────────────────────────────── -->
+    <section class="canvas canvas--dark work-hero" id="hero" aria-label="Work — Systems We've Built">
+      <div class="work-hero-body">
+        <span class="label label--obsidian" style="margin-bottom: 24px;">Systems We've Built</span>
+        <h1 class="work-hero-headline">
+          Not projects.<br>
+          Systems.<br>
+          Not deliverables.<br>
+          Intelligence.
+        </h1>
+        <p class="work-hero-sub">
+          The creative work was always there. The systems are what made it scale.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED CASE ──────────────────────────────────────── -->
+    <section class="canvas canvas--light featured-case fade-up" aria-label="Featured Case Study">
+      <div class="featured-case-inner">
+
+        <div class="featured-case-meta">
+          <span class="label label--cream">Featured — Brand System Built</span>
+          <span class="featured-case-redaction">Client name and identifying details redacted.</span>
+        </div>
+
+        <h2 class="featured-case-headline">
+          Large, acquisition-focused organization.<br>
+          Two-year embedded engagement.
+        </h2>
+
+        <p class="featured-case-context">
+          Performance marketing as the primary growth engine. High-volume ad production — new creative every week, performance measured in real dollars. Every ad built from scratch. Manual handoffs between managers, writers, designers, and legal. An entire category of roles existed purely to push work from one stage to the next.
+        </p>
+
+        <!-- Stat Bar -->
+        <div class="stat-bar" role="list" aria-label="Key outcomes — directional improvements">
+          <div class="stat-cell" role="listitem">
+            <div class="stat-num" aria-label="Improved">↑</div>
+            <div class="stat-label">Faster time to market</div>
+          </div>
+          <div class="stat-cell" role="listitem">
+            <div class="stat-num" aria-label="Improved">↑</div>
+            <div class="stat-label">Ad performance</div>
+          </div>
+          <div class="stat-cell" role="listitem">
+            <div class="stat-num" aria-label="Reduced">↓</div>
+            <div class="stat-label">Coordination overhead</div>
+          </div>
+        </div>
+
+        <!-- System + Outcomes Grid -->
+        <div class="system-grid">
+          <div>
+            <h3 class="system-col-heading">The System Built</h3>
+            <div class="system-cards">
+              <div class="system-card">
+                <div class="system-card-name">Champion Templates</div>
+                <div class="system-card-body">10 proven ad structures derived from performance data. The team rotates and refines — not reinvents every week.</div>
+              </div>
+              <div class="system-card">
+                <div class="system-card-name">Automated Pipeline (Airtable)</div>
+                <div class="system-card-body">Work moves through the production cycle with built-in human tollgates. No traffic coordinator required to keep things moving.</div>
+              </div>
+              <div class="system-card">
+                <div class="system-card-name">AI Brief Agents</div>
+                <div class="system-card-body">Briefs went from days to minutes. Brand rules and legal requirements baked in at the start — not reviewed at the end.</div>
+              </div>
+              <div class="system-card">
+                <div class="system-card-name">Copy Variation Systems</div>
+                <div class="system-card-body">Four distinct angles per piece, channel requirements included. Writers focused on the idea — not the mechanics of formatting it.</div>
+              </div>
+              <div class="system-card">
+                <div class="system-card-name">Brand Intelligence Layer</div>
+                <div class="system-card-body">Claude skills and agents encoding brand and operational knowledge for reuse across the company — not just within one team.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="system-col-heading">What Changed</h3>
+            <p class="what-changed-body">
+              Faster time to market across every format — from brief to production-ready without the manual handoffs that used to add days at every stage.<br><br>
+              Better ad performance — starting from proven templates instead of blank slates. The baseline raised before the first piece is made.<br><br>
+              Automated coordination — an entire category of labor eliminated. The system moves work; people make decisions.<br><br>
+              Reduced legal friction — compliance baked into briefs from the start, not reviewed as a final gate that slows everything down.<br><br>
+              Creative team focused on ideas — not buried in production mechanics or chasing down approvals.
+            </p>
+          </div>
+        </div>
+
+        <p class="featured-engagement-note">
+          Client name and identifying details redacted. All operational specifics are accurate as described.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SUPPORTING CASES ────────────────────────────────────── -->
+    <section class="canvas canvas--light supporting-cases fade-up" aria-label="Supporting Case Studies">
+      <div class="supporting-cases-inner">
+        <div class="vgrid vgrid--3">
+
+          <!-- Atlantis Bahamas -->
+          <div class="cell" style="display: flex; flex-direction: column; gap: 10px;">
+            <div>
+              <div class="case-client">Atlantis Bahamas</div>
+              <div class="case-context-tag">Hospitality · Brand System</div>
+            </div>
+            <p class="case-body">
+              Large resort and entertainment brand running creative output across hospitality, entertainment, and retail verticals — hundreds of touchpoints, multiple teams, no shared infrastructure keeping the brand coherent as volume scaled.<br><br>
+              Built the brand architecture that let every team work from the same visual and tonal foundation. Component libraries, standardized content frameworks, and brand judgment encoded as reusable tools — held by the system, not by a central gatekeeper.
+            </p>
+            <div class="case-changed">
+              Brand coherence across every channel without individual approval at every step.
+            </div>
+          </div>
+
+          <!-- Guinness -->
+          <div class="cell" style="display: flex; flex-direction: column; gap: 10px;">
+            <div>
+              <div class="case-client">Guinness · Diageo</div>
+              <div class="case-context-tag">CPG · Brand Stewardship</div>
+            </div>
+            <p class="case-body">
+              250+ years of brand equity. Refreshing an icon without breaking it requires more than style guidelines — it requires encoding the judgment that knows the difference between honoring heritage and getting stuck in it.<br><br>
+              Built the intelligence layer that travels with the brand: decision frameworks for what gets protected, what gets evolved, and how that judgment gets applied without the creative director in every room.
+            </p>
+            <div class="case-changed">
+              Brand evolution without senior creative sign-off at every execution.
+            </div>
+          </div>
+
+          <!-- Powerade -->
+          <div class="cell" style="display: flex; flex-direction: column; gap: 10px;">
+            <div>
+              <div class="case-client">Powerade · Coca-Cola</div>
+              <div class="case-context-tag">CPG · Performance Marketing</div>
+            </div>
+            <p class="case-body">
+              Sports and performance brand running performance marketing at volume — high output, short shelf life, constant production pressure. At that speed, the emotional signal that makes Powerade feel like Powerade gets lost in the mechanics.<br><br>
+              Built creative systems into the production tools: templates derived from champion performers, copy variation frameworks that preserved brand voice under daily output pressure without requiring brand review on each piece.
+            </p>
+            <div class="case-changed">
+              Production speed without brand drift.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXTENDED CREDENTIALS ─────────────────────────────────── -->
+    <section class="canvas canvas--light credentials-section fade-up" aria-label="Extended Portfolio">
+      <div class="credentials-inner">
+        <span class="label label--cream">Extended Portfolio</span>
+        <p class="credentials-intro">
+          These engagements span the full range of the Santos-Morales portfolio — brand systems built across retail, aviation, enterprise, and consumer brands.
+        </p>
+        <div class="creds">
+          <span class="cred-tag">Breeze Airways</span>
+          <span class="cred-tag">Neiman Marcus</span>
+          <span class="cred-tag">Collective OS</span>
+        </div>
+        <p class="credentials-note">Detail pages for individual engagements available post-launch.</p>
+      </div>
+    </section>
+
+    <!-- 5. CTA ────────────────────────────────────────────────── -->
+    <section class="canvas canvas--dark footer-cta fade-up" aria-label="Start a conversation">
+      <div class="footer-cta-inner">
+        <h2 class="footer-cta-heading">
+          If what you've seen here names the problem you're sitting with — this is where the conversation starts.
+        </h2>
+        <a href="/contact.html" class="btn btn--primary-lg">Start a Conversation</a>
+      </div>
+    </section>
+
+    <!-- 6. GLOBAL FOOTER ─────────────────────────────────────── -->
+    <footer class="canvas canvas--dark site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a href="/index.html" class="footer-logo">Santos<span class="logo-hyphen">-</span>Morales</a>
+          <span class="footer-tagline">Brand Systems</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/how-we-work.html" class="footer-nav-link">How We Work</a>
+          <a href="/work.html" class="footer-nav-link">Work</a>
+          <a href="/about.html" class="footer-nav-link">About</a>
+          <a href="/insights.html" class="footer-nav-link">Insights</a>
+          <a href="/contact.html" class="footer-nav-link">Contact</a>
+        </nav>
+        <span class="footer-copy">© 2026 Santos-Morales®</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script src="scripts.js"></script>
+
+</body>
+</html>
