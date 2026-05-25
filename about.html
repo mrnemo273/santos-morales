@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Santos-Morales® Brand Systems</title>
+  <meta name="description" content="Santos-Morales is a systems-minded design firm. We build Brand Systems — the infrastructure that makes creativity at scale possible.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ─── HERO ────────────────────────────────────────────── */
+    .about-hero {
+      border: 3px solid var(--color-brand);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .about-hero-body {
+      padding: 80px 56px 88px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .about-hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.045em;
+      color: var(--color-text-on-dark);
+      margin-bottom: 28px;
+      max-width: 920px;
+    }
+    .about-hero-sub {
+      font-family: var(--font-ui);
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(237, 235, 216, 0.6);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    /* ─── FOUNDING INSIGHT ────────────────────────────────── */
+    .founding-insight { padding: 80px 56px; }
+    .founding-insight-inner { max-width: 1600px; margin: 0 auto; }
+    .founding-insight-body {
+      font-family: var(--font-ui);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: rgba(26, 23, 20, 0.72);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+    .founding-insight-body:last-child { margin-bottom: 0; }
+
+    /* ─── PHILOSOPHY ──────────────────────────────────────── */
+    .philosophy { padding: 80px 56px; }
+    .philosophy-inner { max-width: 1600px; margin: 0 auto; }
+    .philosophy-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--color-text-on-dark);
+      margin-bottom: 40px;
+      max-width: 760px;
+    }
+    .philosophy-pullquote {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--color-brand);
+      max-width: 680px;
+      margin-bottom: 40px;
+      padding-left: 24px;
+      border-left: 3px solid var(--color-brand);
+    }
+    .philosophy-body {
+      font-family: var(--font-ui);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(237, 235, 216, 0.65);
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+    .philosophy-portfolio {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(237, 235, 216, 0.42);
+      max-width: 680px;
+      font-style: italic;
+    }
+
+    /* ─── CAPABILITIES ────────────────────────────────────── */
+    .capabilities { padding: 80px 56px; }
+    .capabilities-header {
+      max-width: 1600px;
+      margin: 0 auto 48px;
+    }
+    .capabilities-intro {
+      font-family: var(--font-ui);
+      font-size: 17px;
+      font-weight: 400;
+      color: rgba(26, 23, 20, 0.55);
+      margin-top: 12px;
+    }
+    .capabilities-grid-wrap { max-width: 1600px; margin: 0 auto; }
+    .cap-cell { display: flex; flex-direction: column; gap: 14px; }
+    .cap-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--color-surface-dark);
+    }
+    .cap-body {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(26, 23, 20, 0.68);
+    }
+
+    /* ─── EMBEDDED + PORTFOLIO ────────────────────────────── */
+    .embedded-portfolio {
+      padding: 56px;
+      border-top: 1.5px solid rgba(26, 23, 20, 0.08);
+    }
+    .embedded-portfolio-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 56px;
+    }
+    .embedded-col--left  { max-width: 440px; flex: 1; }
+    .embedded-col--right { max-width: 380px; flex: 1; }
+    .embedded-body {
+      font-family: var(--font-ui);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(26, 23, 20, 0.7);
+    }
+    .embedded-intro {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(26, 23, 20, 0.55);
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+    .creds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .cred-tag {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(26, 23, 20, 0.65);
+      background: rgba(26, 23, 20, 0.05);
+      border: 1px solid rgba(26, 23, 20, 0.12);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+    }
+
+    /* ─── FOOTER CTA HEADING ──────────────────────────────── */
+    .footer-cta-heading {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--color-text-on-dark);
+      margin-bottom: 48px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─── HERO ENTRANCE ANIMATIONS ────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .about-hero-headline { animation: fadeUp 0.9s var(--ease-out-quint) 0.1s  both; }
+      .about-hero-sub      { animation: fadeUp 0.9s var(--ease-out-quint) 0.35s both; }
+    }
+
+    /* ─── RESPONSIVE (page-specific) ─────────────────────── */
+    @media (max-width: 1024px) {
+      .about-hero-body      { padding: 60px 40px 72px; }
+      .founding-insight     { padding: 64px 40px; }
+      .philosophy           { padding: 64px 40px; }
+      .capabilities         { padding: 64px 40px; }
+      .embedded-portfolio   { padding: 48px 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero           { min-height: 420px; }
+      .about-hero-body      { padding: 32px 28px 56px; }
+      .about-hero-headline  { font-size: clamp(36px, 9vw, 52px); }
+      .about-hero-sub       { font-size: 16px; }
+      .founding-insight     { padding: 48px 28px; }
+      .founding-insight-body { font-size: 17px; }
+      .philosophy           { padding: 48px 28px; }
+      .philosophy-pullquote { font-size: clamp(20px, 6vw, 30px); }
+      .philosophy-body      { font-size: 17px; }
+      .capabilities         { padding: 48px 28px; }
+      .capabilities-header  { margin-bottom: 32px; }
+      .capabilities-grid-wrap .vgrid--2 { grid-template-columns: 1fr; }
+      .cap-name             { font-size: 24px; }
+      .embedded-portfolio   { padding: 40px 28px; }
+      .embedded-portfolio-inner { flex-direction: column; gap: 40px; }
+      .embedded-col--left,
+      .embedded-col--right  { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ──────────────────────────────────────── -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo" aria-label="Santos-Morales Studio home">
+        <span class="logo-full">Santos<span class="logo-hyphen">-</span>Morales</span>
+        <span class="logo-short">S<span class="logo-hyphen">-</span>M</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="/how-we-work.html" class="nav-link" role="listitem">How We Work</a>
+        <a href="/work.html" class="nav-link" role="listitem">Work</a>
+        <a href="/about.html" class="nav-link nav-link--active" role="listitem" aria-current="page">About</a>
+        <a href="/insights.html" class="nav-link" role="listitem">Insights</a>
+      </div>
+      <div class="nav-right">
+        <a href="/contact.html" class="btn btn--primary nav-cta">
+          <span class="nav-cta-label">Start a Conversation</span>
+          <i class="fa-regular fa-envelope nav-cta-icon" aria-hidden="true"></i>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <a href="/how-we-work.html" class="nav-mobile-link">How We Work</a>
+      <a href="/work.html" class="nav-mobile-link">Work</a>
+      <a href="/about.html" class="nav-mobile-link nav-mobile-link--active">About</a>
+      <a href="/insights.html" class="nav-mobile-link">Insights</a>
+      <a href="/contact.html" class="nav-mobile-link nav-mobile-link--cta">Start a Conversation</a>
+    </div>
+  </nav>
+
+  <!-- ─── PAGE ────────────────────────────────────────────── -->
+  <div class="page-wrap">
+
+    <!-- 1. HERO ─────────────────────────────────────────── -->
+    <section class="canvas canvas--dark about-hero" id="hero" aria-label="About Santos-Morales">
+      <div class="about-hero-body">
+        <span class="label label--obsidian" style="margin-bottom: 24px;">About Santos-Morales®</span>
+        <h1 class="about-hero-headline">
+          Creativity doesn't scale.<br>
+          The demand for it does.<br>
+          That tension is the problem we were built for.
+        </h1>
+        <p class="about-hero-sub">
+          A systems-minded design firm. We don't believe systems sacrifice creativity — the productive tension between them is where the best work comes from.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. FOUNDING INSIGHT ──────────────────────────────── -->
+    <section class="canvas canvas--light founding-insight fade-up" aria-label="Why We Exist">
+      <div class="founding-insight-inner">
+        <span class="label label--cream" style="margin-bottom: 24px;">Why We Exist</span>
+        <p class="founding-insight-body">
+          Working inside enterprise organizations for years — embedded in the creative operation, not delivering to it from outside — the same pattern kept appearing. Brilliant creative people buried in production. Brands drifting because the judgment that built them lived in someone's head, not in the system. Budgets disappearing into work that never scaled. The people were excellent. The infrastructure wasn't.
+        </p>
+        <p class="founding-insight-body">
+          The insight wasn't that AI would fix this. It was that the infrastructure was always the problem. The brands that got it right weren't the ones with the best campaigns — they were the ones with the best systems. The knowledge that walked out the door when the right person left could have been encoded into the tools the team used every day. The standard could have lived in the pipeline, not just in the brief.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. PHILOSOPHY ────────────────────────────────────── -->
+    <section class="canvas canvas--dark philosophy fade-up" aria-label="The Philosophy">
+      <div class="philosophy-inner">
+        <span class="label label--obsidian" style="margin-bottom: 24px;">The Philosophy</span>
+        <h2 class="philosophy-heading">
+          "Systems-minded design" — defined, not assumed.
+        </h2>
+        <blockquote class="philosophy-pullquote">
+          A system without judgment becomes a factory. Judgment without a system stays in one person's head.
+        </blockquote>
+        <p class="philosophy-body">
+          Not sacrificing creativity for process. Not sacrificing rigor for aesthetics. Holding both — and treating the tension between them as the source of the best work, not a problem to be resolved. The combination is what makes creativity at scale possible.
+        </p>
+        <p class="philosophy-portfolio">
+          The portfolio already proves it. Design systems built for Atlantis, Guinness, and Powerade. Creative operations rebuilt from the ground up. Structured processes across hospitality, CPG, performance marketing, and enterprise. Before "Brand Systems" was the frame, this was already the practice.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. CAPABILITIES ──────────────────────────────────── -->
+    <section class="canvas canvas--light capabilities fade-up" aria-label="What We Bring">
+      <div class="capabilities-header">
+        <span class="label label--cream">What We Bring</span>
+        <p class="capabilities-intro">These aren't separate departments. They're applied together on every engagement.</p>
+      </div>
+      <div class="capabilities-grid-wrap">
+        <div class="vgrid vgrid--2">
+          <div class="cell cap-cell">
+            <h3 class="cap-name">Creative Direction</h3>
+            <p class="cap-body">The strategic and aesthetic judgment that defines what right looks like. Brand voice, visual standards, creative frameworks. The tastemaker dimension — the calls that can't be inferred from a style guide and can't be delegated without being lost.</p>
+          </div>
+          <div class="cell cap-cell">
+            <h3 class="cap-name">Brand Systems</h3>
+            <p class="cap-body">The architecture that makes creative standards executable at scale. Figma systems, component libraries, AI skills, templates — the full toolkit, built for the specific organization. Nothing generic. Nothing rebuilt from scratch every cycle.</p>
+          </div>
+          <div class="cell cap-cell">
+            <h3 class="cap-name">Operational Design</h3>
+            <p class="cap-body">The process layer. How work flows, how handoffs happen, how quality gets maintained at volume. Airtable pipelines, automated tollgates, brief systems — the mechanics that keep the standard from getting lost in transit.</p>
+          </div>
+          <div class="cell cap-cell">
+            <h3 class="cap-name">AI Integration</h3>
+            <p class="cap-body">AI as infrastructure, not identity. Agents, skills, and tools integrated where they add the most value — brief generation, copy variation, brand Q&A. One capability among four. It works because the judgment was encoded first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EMBEDDED + PORTFOLIO ──────────────────────────── -->
+    <section class="canvas canvas--light embedded-portfolio fade-up" aria-label="How We Engage and Where We've Built">
+      <div class="embedded-portfolio-inner">
+        <div class="embedded-col--left">
+          <span class="label label--cream" style="margin-bottom: 20px;">How We Engage</span>
+          <p class="embedded-body">
+            Rooted in the Chameleon Collective embedded model — working inside the organization, not delivering to it from outside. The system gets built for the specific organization's culture, team, tools, and pace. Not a template applied to your situation. Every system is custom-built.
+          </p>
+        </div>
+        <div class="embedded-col--right">
+          <span class="label label--cream" style="margin-bottom: 20px;">Built Across</span>
+          <p class="embedded-intro">The methodology tested across hospitality, CPG, performance marketing, luxury retail, and enterprise — before Brand Systems was the category.</p>
+          <div class="creds">
+            <span class="cred-tag">Atlantis Bahamas</span>
+            <span class="cred-tag">Guinness · Diageo</span>
+            <span class="cred-tag">Powerade</span>
+            <span class="cred-tag">Kyocera</span>
+            <span class="cred-tag">Breeze Airways</span>
+            <span class="cred-tag">Neiman Marcus</span>
+          </div>
+          <a href="/work.html" class="btn btn--ghost-dark">See the work →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA ───────────────────────────────────────────── -->
+    <section class="canvas canvas--dark footer-cta fade-up" aria-label="Start a conversation">
+      <div class="footer-cta-inner">
+        <h2 class="footer-cta-heading">
+          If what you've read here matches the problem you're sitting with — this is the conversation worth starting.
+        </h2>
+        <a href="/contact.html" class="btn btn--primary-lg">Start a Conversation</a>
+      </div>
+    </section>
+
+    <!-- 7. GLOBAL FOOTER ─────────────────────────────────── -->
+    <footer class="canvas canvas--dark site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a href="/index.html" class="footer-logo">Santos<span class="logo-hyphen">-</span>Morales</a>
+          <span class="footer-tagline">Brand Systems</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/how-we-work.html" class="footer-nav-link">How We Work</a>
+          <a href="/work.html" class="footer-nav-link">Work</a>
+          <a href="/about.html" class="footer-nav-link">About</a>
+          <a href="/insights.html" class="footer-nav-link">Insights</a>
+          <a href="/contact.html" class="footer-nav-link">Contact</a>
+        </nav>
+        <span class="footer-copy">© 2026 Santos-Morales®</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script src="scripts.js"></script>
+
+</body>
+</html>
