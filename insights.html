@@ -240,50 +240,6 @@
       margin: 0;
     }
 
-    /* ─── ARTICLE GRID ───────────────────────────────────── */
-    .article-grid-inner {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 64px 56px;
-    }
-    .article-card {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      min-height: 200px;
-      text-decoration: none;
-      color: inherit;
-    }
-    .article-card-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: var(--color-surface-dark);
-    }
-    .article-card-excerpt {
-      font-family: var(--font-ui);
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--color-surface-dark);
-      opacity: 0.6;
-      flex: 1;
-      margin: 0;
-    }
-    .article-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: var(--space-2);
-    }
-    .article-card-meta {
-      font-family: var(--font-ui);
-      font-size: 11px;
-      color: var(--color-surface-dark);
-      opacity: 0.42;
-    }
-
     /* ─── RESPONSIVE ─────────────────────────────────────── */
     @media (max-width: 768px) {
       .insights-hero-inner        { padding: 56px 24px 48px; min-height: 200px; }
@@ -295,7 +251,6 @@
       .email-form                 { flex-direction: column; border-radius: var(--radius-button); }
       .email-form-input           { border-radius: var(--radius-button) var(--radius-button) 0 0; }
       .email-form-submit          { border-left: none; border-top: var(--border-width) solid rgba(26,23,20,0.15); border-radius: 0 0 var(--radius-button) var(--radius-button); padding: 14px; }
-      .article-grid-inner         { padding: 32px 24px; }
     }
   </style>
 </head>
@@ -410,47 +365,6 @@
           <button type="submit" class="email-form-submit">Get the thinking</button>
         </form>
         <p class="email-privacy">No checkboxes. No fine print beyond standard privacy assurance.</p>
-      </div>
-    </section>
-
-    <!-- 4. ALL ARTICLES GRID ─────────────────────────────── -->
-    <section class="canvas canvas--light fade-up" aria-label="All articles">
-      <div class="article-grid-inner">
-        <div class="vgrid vgrid--3">
-
-          <a href="/insights/the-case-for-brand-systems.html" class="cell article-card" itemscope itemtype="https://schema.org/Article">
-            <span class="cat-pill" itemprop="articleSection">Founding Argument</span>
-            <h3 class="article-card-title" itemprop="headline">The Case for Brand Systems</h3>
-            <p class="article-card-excerpt" itemprop="description">The model built to handle creative scale wasn't designed for it. Here's what the right answer looks like.</p>
-            <div class="article-card-footer">
-              <span class="article-card-meta">
-                <time itemprop="datePublished" datetime="2026-05">May 2026</time> · 10 min
-              </span>
-              <span class="arrow-btn arrow-btn--xs" aria-hidden="true">→</span>
-            </div>
-          </a>
-
-          <a href="#" class="cell article-card" itemscope itemtype="https://schema.org/Article">
-            <span class="cat-pill" itemprop="articleSection">Supporting Argument</span>
-            <h3 class="article-card-title" itemprop="headline">We Stopped Making Brand Guides. Here's What We Make Instead.</h3>
-            <p class="article-card-excerpt" itemprop="description">One sentence excerpt about what changed and why this shift matters for creative operations at scale.</p>
-            <div class="article-card-footer">
-              <span class="article-card-meta">Coming soon · 8 min</span>
-              <span class="arrow-btn arrow-btn--xs" aria-hidden="true">→</span>
-            </div>
-          </a>
-
-          <a href="#" class="cell article-card" itemscope itemtype="https://schema.org/Article">
-            <span class="cat-pill" itemprop="articleSection">Methodology</span>
-            <h3 class="article-card-title" itemprop="headline">Supporting Article — Title Coming</h3>
-            <p class="article-card-excerpt" itemprop="description">One sentence excerpt here, setting up the argument and the methodology behind it.</p>
-            <div class="article-card-footer">
-              <span class="article-card-meta">Coming soon · 7 min</span>
-              <span class="arrow-btn arrow-btn--xs" aria-hidden="true">→</span>
-            </div>
-          </a>
-
-        </div>
       </div>
     </section>
 
