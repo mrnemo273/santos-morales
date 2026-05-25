@@ -18,7 +18,7 @@ last_activity: "2026-05-25"
 
 ## Active
 
-*Nothing currently in progress.*
+**SM-05 — Insights Index** — Builder assigned 2026-05-25
 
 ---
 
@@ -31,24 +31,15 @@ Specs written, acceptance criteria defined. Builder can pick these up via `.next
 ~~SM-01R — Homepage Refine~~ → **Done** (see below)
 ~~SM-01 — Homepage~~ → **Done** (see below)
 ~~SM-02 — How We Work~~ → **Done** (see below)
+~~SM-03 — About~~ → **Done** (see below)
 
 ---
 
-### SM-03 — About
-**Priority:** 3 · **Builder:** Website · **File:** `sprints/sprint-03-about.md`
-**Dependencies:** SM-02R done ✓ required
-**Notes:** Team framing, not founder bios. No headshots as primary visual.
+~~SM-04 — Work~~ → **Done** (see below)
 
 ---
 
-### SM-04 — Work
-**Priority:** 4 · **Builder:** Website · **File:** `sprints/sprint-04-work.md`
-**Dependencies:** SM-02R done ✓ required
-**Notes:** Featured case (redacted) is dominant. Three supporting cases minimum. Kyocera optional — Builder flags if details unavailable.
-
----
-
-### SM-05 — Insights Index
+### SM-05 — Insights Index ⬅ IN PROGRESS
 **Priority:** 5 · **Builder:** Website · **File:** `sprints/sprint-05-insights-index.md`
 **Dependencies:** SM-02R done ✓ required · SM-06 must exist before publishing.
 **Notes:** Email capture required. Article grid must expand cleanly as new pieces publish.
@@ -92,6 +83,20 @@ Not yet approved for build. Waiting on user approval before entering Ready.
 ---
 
 ## Done
+
+### SM-04 — Work
+**Completed:** 2026-05-25 · **Artifact:** `/work.html`
+**Builder notes:** `sprints/sprint-04-work.md` → Builder Notes section
+**Summary:** All 10 acceptance criteria met. Featured redacted case dominant with stat bar (directional arrows). Three supporting cases (Atlantis, Guinness, Powerade) in 3-col vgrid — chaos → system → change format throughout. Kyocera omitted (no details available — optional per spec). Global `.vgrid--2` mobile rule added to `styles.css`; about.html workaround removed. Three new patterns registered in `components/index.md`: Stat Bar, System Cards, Work Hero. Handoff flags: supporting case system descriptions are directional drafts pending client confirmation; stat bar arrows to be replaced with hard numbers when available.
+
+---
+
+### SM-03 — About
+**Completed:** 2026-05-25 · **Artifact:** `/about.html`
+**Builder notes:** `sprints/sprint-03-about.md` → Builder Notes section
+**Summary:** All 9 acceptance criteria met. Vermillion-bordered obsidian hero, founding insight prose section, philosophy pull-quote (brand-colored display type + border-left), capabilities 2×2 grid (Creative Direction → Brand Systems → Operational Design → AI Integration), embedded+portfolio side-by-side flex layout, credential tags. All 6 new patterns logged to `components/index.md`. One CSS gap flagged: `.vgrid--2` has no global mobile collapse rule in `styles.css` — page-specific override applied; CSS maintenance sprint recommended before SM-04 or any future page using `.vgrid--2`.
+
+---
 
 ### SM-01R — Homepage Refine
 **Completed:** 2026-05-25 · **Artifact:** `/index.html` (in place)

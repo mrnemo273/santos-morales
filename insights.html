@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights — Santos-Morales®</title>
+  <meta name="description" content="Published arguments on creativity at scale, Brand Systems, and the future of creative operations from Santos-Morales.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Insights — Santos-Morales®">
+  <meta property="og:description" content="Published arguments on creativity at scale, Brand Systems, and the future of creative operations from Santos-Morales.">
+  <meta property="og:url" content="https://santos-morales.com/insights">
+  <meta property="og:site_name" content="Santos-Morales®">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Insights — Santos-Morales®">
+  <meta name="twitter:description" content="Published arguments on creativity at scale, Brand Systems, and the future of creative operations from Santos-Morales.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ─── ACCESSIBILITY ───────────────────────────────── */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ─── INSIGHTS HERO ────────────────────────────────── */
+    .insights-hero-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 80px 56px 72px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .insights-hero-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(42px, 5vw, 72px);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--color-text-on-dark);
+      max-width: 720px;
+      margin: var(--space-3) 0 var(--space-4);
+    }
+    .insights-hero-sub {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(237, 235, 216, 0.6);
+      max-width: 480px;
+      margin: 0;
+    }
+
+    /* ─── FEATURED ARTICLE SPLIT ───────────────────────── */
+    .feat-section-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 64px 56px;
+    }
+    .feat-split {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      background: var(--color-brand);
+      gap: var(--border-width);
+      border: var(--border-width) solid var(--color-brand);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .feat-anchor {
+      background: var(--color-surface);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+    }
+    .feat-supporting-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--border-width);
+      background: var(--color-brand);
+    }
+    .feat-supporting-card {
+      background: var(--color-surface);
+      padding: 28px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .feat-anchor-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3vw, 48px);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--color-surface-dark);
+      margin: var(--space-4) 0 var(--space-6);
+    }
+    .feat-anchor-excerpt {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--color-surface-dark);
+      opacity: 0.75;
+      margin-bottom: var(--space-8);
+    }
+    .feat-anchor-meta {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--color-surface-dark);
+      opacity: 0.45;
+      margin-bottom: var(--space-4);
+    }
+    .feat-support-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--color-surface-dark);
+      margin: var(--space-3) 0 0;
+    }
+    .feat-support-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-4);
+    }
+    .feat-support-meta {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--color-surface-dark);
+      opacity: 0.45;
+    }
+    .arrow-btn--sm {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+    }
+    .arrow-btn--xs {
+      width: 28px;
+      height: 28px;
+      font-size: 12px;
+    }
+
+    /* ─── CATEGORY PILL ─────────────────────────────────── */
+    .cat-pill {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-brand);
+      border: var(--border-width) solid var(--color-brand);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+    }
+
+    /* ─── EMAIL CAPTURE ──────────────────────────────────── */
+    .email-capture-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 80px 56px;
+      text-align: center;
+    }
+    .email-capture-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3vw, 44px);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--color-text-on-dark);
+      max-width: 540px;
+      margin: 0 auto var(--space-4);
+    }
+    .email-capture-sub {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(237, 235, 216, 0.6);
+      max-width: 400px;
+      margin: 0 auto var(--space-8);
+    }
+    .email-form {
+      display: flex;
+      max-width: 420px;
+      margin: 0 auto var(--space-4);
+      border-radius: var(--radius-button);
+      overflow: hidden;
+    }
+    .email-form-input {
+      flex: 1;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      color: var(--color-surface-dark);
+      background: var(--color-surface);
+      border: none;
+      padding: 14px 20px;
+      outline: none;
+      min-width: 0;
+    }
+    .email-form-input::placeholder {
+      color: rgba(26, 23, 20, 0.38);
+    }
+    .email-form-submit {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-on-dark);
+      background: var(--color-brand);
+      border: none;
+      padding: 14px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--duration-fast) var(--ease-out);
+    }
+    .email-form-submit:hover {
+      background: var(--color-brand-hover);
+    }
+    .email-privacy {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: rgba(237, 235, 216, 0.35);
+      margin: 0;
+    }
+
+    /* ─── ARTICLE GRID ───────────────────────────────────── */
+    .article-grid-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 64px 56px;
+    }
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-height: 200px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .article-card-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--color-surface-dark);
+    }
+    .article-card-excerpt {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--color-surface-dark);
+      opacity: 0.6;
+      flex: 1;
+      margin: 0;
+    }
+    .article-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-2);
+    }
+    .article-card-meta {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--color-surface-dark);
+      opacity: 0.42;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .insights-hero-inner        { padding: 56px 24px 48px; min-height: 200px; }
+      .feat-section-inner         { padding: 32px 24px; }
+      .feat-split                 { grid-template-columns: 1fr; }
+      .feat-anchor                { padding: 28px 24px; }
+      .feat-supporting-card       { padding: 22px 24px; }
+      .email-capture-inner        { padding: 56px 24px; }
+      .email-form                 { flex-direction: column; border-radius: var(--radius-button); }
+      .email-form-input           { border-radius: var(--radius-button) var(--radius-button) 0 0; }
+      .email-form-submit          { border-left: none; border-top: var(--border-width) solid rgba(26,23,20,0.15); border-radius: 0 0 var(--radius-button) var(--radius-button); padding: 14px; }
+      .article-grid-inner         { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!-- NAV ─────────────────────────────────────────────── -->
+    <nav class="nav" id="nav" role="navigation" aria-label="Main">
+      <div class="nav-inner">
+        <a href="/index.html" class="logo" aria-label="Santos-Morales Studio home">
+          <span class="logo-full">Santos<span class="logo-hyphen">-</span>Morales</span>
+          <span class="logo-short">S<span class="logo-hyphen">-</span>M</span>
+        </a>
+        <div class="nav-links" role="list">
+          <a href="/how-we-work.html" class="nav-link" role="listitem">How We Work</a>
+          <a href="/work.html" class="nav-link" role="listitem">Work</a>
+          <a href="/about.html" class="nav-link" role="listitem">About</a>
+          <a href="/insights.html" class="nav-link nav-link--active" role="listitem" aria-current="page">Insights</a>
+        </div>
+        <div class="nav-right">
+          <a href="/contact.html" class="btn btn--primary nav-cta">
+            <span class="nav-cta-label">Start a Conversation</span>
+            <i class="fa-regular fa-envelope nav-cta-icon" aria-hidden="true"></i>
+          </a>
+          <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="nav-mobile-menu" id="nav-mobile-menu">
+        <a href="/how-we-work.html" class="nav-mobile-link">How We Work</a>
+        <a href="/work.html" class="nav-mobile-link">Work</a>
+        <a href="/about.html" class="nav-mobile-link">About</a>
+        <a href="/insights.html" class="nav-mobile-link nav-mobile-link--active">Insights</a>
+        <a href="/contact.html" class="nav-mobile-link nav-mobile-link--cta">Start a Conversation</a>
+      </div>
+    </nav>
+
+    <!-- 1. HERO ──────────────────────────────────────────── -->
+    <section class="canvas canvas--dark fade-up" aria-label="Insights">
+      <div class="insights-hero-inner">
+        <span class="eyebrow">Insights</span>
+        <h1 class="insights-hero-headline">Published arguments on creativity at scale, Brand Systems, and the future of creative operations.</h1>
+        <p class="insights-hero-sub">This is not a blog — it's a body of thinking. Every piece connects back to the same founding argument.</p>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED ARTICLE ──────────────────────────────── -->
+    <section class="canvas canvas--light fade-up" aria-label="Featured article">
+      <div class="feat-section-inner">
+        <div class="feat-split">
+
+          <!-- Anchor article: 1.5fr left -->
+          <article class="feat-anchor" itemscope itemtype="https://schema.org/Article">
+            <div>
+              <span class="cat-pill" itemprop="articleSection">Founding Argument</span>
+              <h2 class="feat-anchor-title" itemprop="headline">The Case for Brand Systems</h2>
+              <p class="feat-anchor-excerpt" itemprop="description">Brands have more design needs today than at any point in history. The model the creative industry built to handle this wasn't designed for this scale. Here's what the right answer looks like.</p>
+            </div>
+            <div>
+              <p class="feat-anchor-meta">
+                <time itemprop="datePublished" datetime="2026-05">May 2026</time> · ~10 min read
+              </p>
+              <a href="/insights/the-case-for-brand-systems.html" class="btn btn--ghost-dark" itemprop="url">Read the argument →</a>
+            </div>
+          </article>
+
+          <!-- Supporting articles: 1fr right, stacked -->
+          <div class="feat-supporting-stack">
+            <article class="feat-supporting-card" itemscope itemtype="https://schema.org/Article">
+              <div>
+                <span class="cat-pill" itemprop="articleSection">Supporting Argument</span>
+                <h3 class="feat-support-title" itemprop="headline">We Stopped Making Brand Guides. Here's What We Make Instead.</h3>
+              </div>
+              <div class="feat-support-footer">
+                <span class="feat-support-meta">Coming soon · ~8 min read</span>
+                <a href="#" class="arrow-btn arrow-btn--sm" aria-label="Read article" itemprop="url">→</a>
+              </div>
+            </article>
+            <article class="feat-supporting-card" itemscope itemtype="https://schema.org/Article">
+              <div>
+                <span class="cat-pill" itemprop="articleSection">Methodology</span>
+                <h3 class="feat-support-title" itemprop="headline">Supporting Article — Title Coming</h3>
+              </div>
+              <div class="feat-support-footer">
+                <span class="feat-support-meta">Coming soon · ~7 min read</span>
+                <a href="#" class="arrow-btn arrow-btn--sm" aria-label="Read article" itemprop="url">→</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EMAIL CAPTURE ─────────────────────────────────── -->
+    <section class="canvas canvas--dark fade-up" aria-labelledby="email-capture-heading">
+      <div class="email-capture-inner">
+        <h2 class="email-capture-heading" id="email-capture-heading">Get the thinking as it develops.</h2>
+        <p class="email-capture-sub">One substantive piece per month on creativity at scale, Brand Systems, and creative operations strategy. No filler.</p>
+        <form class="email-form" action="#" method="post" aria-label="Email subscription">
+          <label for="insights-email" class="sr-only">Email address</label>
+          <input
+            id="insights-email"
+            class="email-form-input"
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+          >
+          <button type="submit" class="email-form-submit">Get the thinking</button>
+        </form>
+        <p class="email-privacy">No checkboxes. No fine print beyond standard privacy assurance.</p>
+      </div>
+    </section>
+
+    <!-- 4. ALL ARTICLES GRID ─────────────────────────────── -->
+    <section class="canvas canvas--light fade-up" aria-label="All articles">
+      <div class="article-grid-inner">
+        <div class="vgrid vgrid--3">
+
+          <a href="/insights/the-case-for-brand-systems.html" class="cell article-card" itemscope itemtype="https://schema.org/Article">
+            <span class="cat-pill" itemprop="articleSection">Founding Argument</span>
+            <h3 class="article-card-title" itemprop="headline">The Case for Brand Systems</h3>
+            <p class="article-card-excerpt" itemprop="description">The model built to handle creative scale wasn't designed for it. Here's what the right answer looks like.</p>
+            <div class="article-card-footer">
+              <span class="article-card-meta">
+                <time itemprop="datePublished" datetime="2026-05">May 2026</time> · 10 min
+              </span>
+              <span class="arrow-btn arrow-btn--xs" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="#" class="cell article-card" itemscope itemtype="https://schema.org/Article">
+            <span class="cat-pill" itemprop="articleSection">Supporting Argument</span>
+            <h3 class="article-card-title" itemprop="headline">We Stopped Making Brand Guides. Here's What We Make Instead.</h3>
+            <p class="article-card-excerpt" itemprop="description">One sentence excerpt about what changed and why this shift matters for creative operations at scale.</p>
+            <div class="article-card-footer">
+              <span class="article-card-meta">Coming soon · 8 min</span>
+              <span class="arrow-btn arrow-btn--xs" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="#" class="cell article-card" itemscope itemtype="https://schema.org/Article">
+            <span class="cat-pill" itemprop="articleSection">Methodology</span>
+            <h3 class="article-card-title" itemprop="headline">Supporting Article — Title Coming</h3>
+            <p class="article-card-excerpt" itemprop="description">One sentence excerpt here, setting up the argument and the methodology behind it.</p>
+            <div class="article-card-footer">
+              <span class="article-card-meta">Coming soon · 7 min</span>
+              <span class="arrow-btn arrow-btn--xs" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER ──────────────────────────────────────────── -->
+    <footer class="canvas canvas--dark site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a href="/index.html" class="footer-logo">Santos<span class="logo-hyphen">-</span>Morales</a>
+          <span class="footer-tagline">Brand Systems</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/how-we-work.html" class="footer-nav-link">How We Work</a>
+          <a href="/work.html" class="footer-nav-link">Work</a>
+          <a href="/about.html" class="footer-nav-link">About</a>
+          <a href="/insights.html" class="footer-nav-link">Insights</a>
+          <a href="/contact.html" class="footer-nav-link">Contact</a>
+        </nav>
+        <span class="footer-copy">© 2026 Santos-Morales®</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script src="scripts.js"></script>
+</body>
+</html>

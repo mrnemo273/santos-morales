@@ -216,4 +216,44 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-*Updated: SM-04 — Work page*
+### Category Pill
+**File:** `insights.html` — page `<style>`
+**Classes:** `.cat-pill`
+**Description:** Vermillion outline pill tag. Inter 11px 600, 0.08em letter-spacing, uppercase. `border: var(--border-width) solid var(--color-brand)`, `border-radius: var(--radius-pill)`, `padding: 4px 12px`. Reusable across any page requiring content-type or category tagging. Promote to `styles.css` when a second page needs it.
+**First used:** SM-05 (insights.html)
+
+---
+
+### Featured Split
+**File:** `insights.html` — page `<style>`
+**Classes:** `.feat-split`, `.feat-anchor`, `.feat-supporting-stack`, `.feat-supporting-card`
+**Description:** 1.5fr/1fr grid with vermillion gap (brand bg + `gap: var(--border-width)`). Anchor article dominates left; two supporting articles stack right. Collapses to single-column on mobile. Not built on `.vgrid` base — custom class to support non-equal columns.
+**First used:** SM-05 (insights.html)
+
+---
+
+### Article Card
+**File:** `insights.html` — page `<style>`
+**Classes:** `.article-card`, `.article-card-title`, `.article-card-excerpt`, `.article-card-footer`, `.article-card-meta`
+**Description:** Flex-column card used as `.vgrid > .cell` children. Structure: category pill → title (HN 800 18px) → excerpt (Inter 13px, 0.6 opacity) → footer row (meta + arrow-btn). No hardcoded article count — grid expands as cards are added.
+**First used:** SM-05 (insights.html)
+
+---
+
+### Email Capture Section
+**File:** `insights.html` — page `<style>`
+**Classes:** `.email-capture-inner`, `.email-form`, `.email-form-input`, `.email-form-submit`, `.email-privacy`
+**Description:** Centered obsidian canvas section. Heading (HN 800, clamp 28–44px) + sub-copy + inline email/button form. Button: vermillion bg, cream text. Form stacks vertically on mobile. Privacy line at 11px 35% opacity cream.
+**First used:** SM-05 (insights.html)
+
+---
+
+### Insights Hero
+**File:** `insights.html` — page `<style>`
+**Classes:** `.insights-hero-inner`
+**Description:** Shorter obsidian hero (min-height 280px desktop / 200px mobile), flex-column justify-center. Eyebrow + H1 (HN 900, clamp 42–72px) + sub-copy (Inter 16px, 60% cream). Intentionally shorter than landing-page heroes — signals archive, not a pitch.
+**First used:** SM-05 (insights.html)
+
+---
+
+*Updated: SM-05 — Insights Index*
