@@ -140,4 +140,55 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-*Updated: SM-02R — Shared CSS Architecture + Design System Token Reconciliation*
+---
+
+### About Hero
+**File:** `about.html` — page `<style>`
+**Classes:** `.about-hero`, `.about-hero-body`, `.about-hero-headline`, `.about-hero-sub`
+**Description:** Obsidian canvas with `border: 3px solid var(--color-brand)`. This page only — not a reusable pattern. `min-height: 520px`, content aligned to bottom.
+**First used:** SM-03 (about.html)
+
+---
+
+### Founding Insight Section
+**File:** `about.html` — page `<style>`
+**Classes:** `.founding-insight`, `.founding-insight-inner`, `.founding-insight-body`
+**Description:** Prose-only cream section. No grid. Inter 18px, 1.8 line-height, max-width 760px. 2 paragraphs max. Could be reused on any page requiring long-form prose on cream.
+**First used:** SM-03 (about.html)
+
+---
+
+### Philosophy Section
+**File:** `about.html` — page `<style>`
+**Classes:** `.philosophy`, `.philosophy-inner`, `.philosophy-heading`, `.philosophy-pullquote`, `.philosophy-body`, `.philosophy-portfolio`
+**Description:** Obsidian canvas with pull-quote treatment. `.philosophy-pullquote` uses `border-left: 3px solid var(--color-brand)` + brand-colored display type at `clamp(22px, 2.4vw, 34px)`. Italic `.philosophy-portfolio` for supporting proof statements.
+**First used:** SM-03 (about.html)
+
+---
+
+### Capabilities Grid
+**File:** `about.html` — page `<style>`
+**Classes:** `.capabilities`, `.capabilities-header`, `.capabilities-intro`, `.capabilities-grid-wrap`, `.cap-cell`, `.cap-name`, `.cap-body`
+**Description:** Cream section wrapping `.vgrid--2`. `.cap-cell` adds flex layout inside `.vgrid > .cell`. `.cap-name` is HN 800 28px. Page-specific override collapses `.vgrid--2` to 1-column at ≤768px.
+**Note:** `styles.css` has no global `.vgrid--2` mobile collapse rule — each page using this grid needs a page-level override until a CSS maintenance sprint adds it globally.
+**First used:** SM-03 (about.html)
+
+---
+
+### Embedded + Portfolio Layout
+**File:** `about.html` — page `<style>`
+**Classes:** `.embedded-portfolio`, `.embedded-portfolio-inner`, `.embedded-col--left`, `.embedded-col--right`, `.embedded-body`, `.embedded-intro`
+**Description:** Side-by-side flex layout on a cream canvas continuation. `border-top: 1.5px solid rgba(26,23,20,0.08)` separates it from the section above. Left col max-width 440px, right col 380px. Stacks to column on mobile.
+**First used:** SM-03 (about.html)
+
+---
+
+### Credential Tags
+**File:** `about.html` — page `<style>`
+**Classes:** `.creds`, `.cred-tag`
+**Description:** Client credential names as styled text tags. Pill-shaped, cream-surface variant (bg `rgba(26,23,20,0.05)`, border `rgba(26,23,20,0.12)`). Text-only — no logos. Analogous to `.proof-tag` (dark-surface variant in proof section on homepage).
+**First used:** SM-03 (about.html)
+
+---
+
+*Updated: SM-03 — About page*
