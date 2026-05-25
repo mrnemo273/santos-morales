@@ -308,48 +308,77 @@
     .arrow-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
     /* ─── HERO SECTION ────────────────────────────────────── */
-    .hero {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .hero-nav-spacer {
-      height: 88px;
-      flex-shrink: 0;
-    }
-
-    .hero-body {
-      display: flex;
-      flex-direction: column;
-      padding: 80px 56px 96px;
+    .hero-inner {
       max-width: 1600px;
-      width: 100%;
       margin: 0 auto;
+      padding: 96px 56px 80px;
     }
 
-    .hero-eyebrow {
-      margin-bottom: 28px;
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 56px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
     }
 
     .hero-headline {
       font-family: var(--fn-disp);
-      font-size: clamp(52px, 7vw, 100px);
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -0.05em;
+      font-size: clamp(38px, 4.2vw, 68px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
       color: var(--c);
-      margin-bottom: 36px;
-      max-width: 1100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--v);
     }
 
     .hero-sub {
-      font-family: var(--fn-body);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 400;
-      color: rgba(237, 235, 216, 0.58);
-      line-height: 1.55;
-      max-width: 520px;
-      margin-bottom: 48px;
+      line-height: 1.72;
+      color: rgba(237,235,216,0.62);
+      max-width: 540px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-top: 8px;
+    }
+
+    .hero-chart {
+      border-top: 1px solid rgba(237,235,216,0.1);
+      border-bottom: 1px solid rgba(237,235,216,0.1);
+      padding: 28px 0;
+    }
+
+    .hero-chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-figure-label {
+      font-family: var(--fn-body);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(237,235,216,0.28);
+      margin-bottom: 14px;
     }
 
     /* ─── PROBLEM SECTION ─────────────────────────────────── */
@@ -706,20 +735,46 @@
         transform: translateY(0);
       }
 
-      .hero-headline { animation: fadeUp 0.9s var(--ease-quint) 0.1s  both; }
-      .hero-sub      { animation: fadeUp 0.9s var(--ease-quint) 0.3s  both; }
-      .hero-ctas     { animation: fadeUp 0.9s var(--ease-quint) 0.5s  both; }
+      .hero-headline      { animation: fadeUp 0.9s var(--ease-quint) 0.1s  both; }
+      .hero-sub           { animation: fadeUp 0.9s var(--ease-quint) 0.3s  both; }
+      .hero-ctas          { animation: fadeUp 0.9s var(--ease-quint) 0.5s  both; }
+      .hero-chart         { animation: fadeUp 0.9s var(--ease-quint) 0.25s both; }
+      .hero-area-cost     { animation: fadeIn 0.8s ease 0.6s both; }
+      .hero-area-judgment { animation: fadeIn 0.8s ease 0.8s both; }
+      .hero-line-cost     { animation: drawLine 2s var(--ease-quint) 0.5s both; }
+      .hero-line-judgment { animation: drawLine 2s var(--ease-quint) 0.7s both; }
+      .hero-now-line      { animation: fadeIn 0.4s ease 1.3s both; }
+      .hero-dot           { animation: dotPop 0.5s var(--ease-quint) 1.4s both; transform-origin: 510px 138px; }
+      .hero-pulse-1       { animation: pulseOut 1.6s ease-out 1.5s both; transform-origin: 510px 138px; }
+      .hero-pulse-2       { animation: pulseOut 1.6s ease-out 1.7s both; transform-origin: 510px 138px; }
+      .hero-chart-label   { animation: fadeIn 0.6s ease 1.5s both; }
 
       @keyframes fadeUp {
         from { opacity: 0; transform: translateY(24px); }
         to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes drawLine {
+        from { stroke-dashoffset: var(--len, 1800); }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes dotPop {
+        from { opacity: 0; transform: scale(0); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes pulseOut {
+        0%   { opacity: 0.6; transform: scale(1); }
+        100% { opacity: 0;   transform: scale(4); }
       }
     }
 
     /* ─── RESPONSIVE ─────────────────────────────────────── */
     @media (max-width: 1024px) {
       .nav-inner { padding: 18px 32px; }
-      .hero-body { padding: 0 40px 60px; }
+      .hero-inner { padding: 72px 40px 60px; }
       .problem { padding: 64px 40px; }
       .problem-header { grid-template-columns: 1fr; gap: 20px; }
       .answer { padding: 64px 40px; }
@@ -742,8 +797,10 @@
       .nav-cta-label { display: none; }
       .nav-cta-icon { display: inline; }
       .btn.nav-cta { padding: 10px 14px; }
-      .hero-body { padding: 28px 28px 72px; }
-      .hero-headline { font-size: clamp(40px, 9vw, 64px); }
+      .hero-inner { padding: 52px 28px 56px; }
+      .hero-top { grid-template-columns: 1fr; gap: 28px; }
+      .hero-ctas { flex-direction: row; flex-wrap: wrap; }
+      .hero-headline { font-size: clamp(32px, 7vw, 52px); }
       .problem { padding: 48px 28px; }
       .vgrid--3 { grid-template-columns: 1fr; }
       .vgrid--4 { grid-template-columns: 1fr; }
@@ -805,17 +862,131 @@
 
     <!-- 1. HERO ─────────────────────────────────────────── -->
     <section class="canvas canvas--dark hero" id="hero" aria-label="Hero">
-      <div class="hero-body">
-        <h1 class="hero-headline">
-          The value of judgment went up the moment the cost of production went down.
-        </h1>
-        <p class="hero-sub">
-          When content is effectively unlimited, someone still has to know which of the hundred generated concepts is right for the brand. That knowledge, in most organizations, lives in a small number of people. When they're not in the room, the work shows it.
-        </p>
-        <div class="btn-pair hero-ctas">
-          <a href="/how-we-work.html" class="btn btn--primary">See how we work →</a>
-          <a href="/work.html" class="btn btn--ghost">View our work →</a>
+      <div class="hero-inner">
+
+        <!-- Top: headline + sub left, CTAs right -->
+        <div class="hero-top">
+          <div class="hero-left">
+            <h1 class="hero-headline">
+              The value of <em>judgment</em> went up the moment the cost of production went down.
+            </h1>
+            <p class="hero-sub">
+              When content is effectively unlimited, someone still has to know which of the hundred generated concepts is right for the brand. That knowledge, in most organizations, lives in a small number of people. When they're not in the room, the work shows it.
+            </p>
+          </div>
+          <div class="hero-ctas">
+            <a href="/how-we-work.html" class="btn btn--primary">See how we work →</a>
+            <a href="/work.html" class="btn btn--ghost">View our work →</a>
+          </div>
         </div>
+
+        <!-- Chart: full content width -->
+        <div class="hero-chart">
+          <p class="chart-figure-label">Fig. 01 — Cost of Production vs. Value of Judgment</p>
+
+          <svg id="hero-chart"
+               viewBox="-72 0 1152 268"
+               xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true">
+
+            <defs>
+              <!-- Cost hatch: / direction — cream -->
+              <pattern id="hatchCost" patternUnits="userSpaceOnUse" width="8" height="8"
+                       patternTransform="rotate(-45)">
+                <line x1="0" y1="0" x2="0" y2="8"
+                      stroke="#EDEBD8" stroke-width="1" stroke-opacity="0.22"/>
+              </pattern>
+
+              <!-- Judgment hatch: \ direction — orange (same 8px = perfect crosshatch in overlap) -->
+              <pattern id="hatchJudgment" patternUnits="userSpaceOnUse" width="8" height="8"
+                       patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8"
+                      stroke="#F15A30" stroke-width="1" stroke-opacity="0.2"/>
+              </pattern>
+            </defs>
+
+            <!-- Cost area: solid 5% white -->
+            <path class="hero-area-cost"
+                  d="M 20 30
+                     C 210 46, 390 120, 510 138
+                     C 628 156, 840 226, 1000 242
+                     L 1000 250 L 20 250 Z"
+                  fill="#EDEBD8" fill-opacity="0.05"/>
+
+            <!-- Judgment area: diagonal hatch -->
+            <path class="hero-area-judgment"
+                  d="M 20 242
+                     C 210 226, 390 156, 510 138
+                     C 628 120, 840 46, 1000 30
+                     L 1000 250 L 20 250 Z"
+                  fill="url(#hatchJudgment)"/>
+
+            <!-- Baseline -->
+            <line x1="20" y1="250" x2="1000" y2="250"
+                  stroke="#EDEBD8" stroke-opacity="0.12" stroke-width="1"
+                  stroke-dasharray="2 5"/>
+
+            <!-- NOW marker -->
+            <line class="hero-now-line"
+                  x1="510" y1="8" x2="510" y2="250"
+                  stroke="#F15A30" stroke-opacity="0.18" stroke-width="1"
+                  stroke-dasharray="3 5"/>
+
+            <!-- Cost: solid cream -->
+            <path id="hPathCost" class="hero-line-cost"
+                  d="M 20 30
+                     C 210 46, 390 120, 510 138
+                     C 628 156, 840 226, 1000 242"
+                  fill="none"
+                  stroke="#EDEBD8" stroke-opacity="0.75"
+                  stroke-width="1.5" stroke-linecap="round"/>
+
+            <!-- Judgment: solid orange -->
+            <path id="hPathJudgment" class="hero-line-judgment"
+                  d="M 20 242
+                     C 210 226, 390 156, 510 138
+                     C 628 120, 840 46, 1000 30"
+                  fill="none"
+                  stroke="#F15A30"
+                  stroke-width="1.5" stroke-linecap="round"/>
+
+            <!-- Intersection -->
+            <circle class="hero-pulse-1"
+                    cx="510" cy="138" r="6"
+                    fill="none" stroke="#F15A30" stroke-width="1" stroke-opacity="0.5"/>
+            <circle class="hero-pulse-2"
+                    cx="510" cy="138" r="6"
+                    fill="none" stroke="#F15A30" stroke-width="0.5" stroke-opacity="0.3"/>
+            <circle class="hero-dot"
+                    cx="510" cy="138" r="4" fill="#F15A30"/>
+
+            <!-- Labels -->
+            <g class="hero-chart-label" font-family="Inter, sans-serif">
+              <text x="14" y="30" font-size="10" font-weight="500"
+                    fill="#EDEBD8" fill-opacity="0.55"
+                    text-anchor="end" dominant-baseline="middle">Cost</text>
+              <text x="14" y="242" font-size="10" font-weight="600"
+                    fill="#F15A30"
+                    text-anchor="end" dominant-baseline="middle">Judgment</text>
+              <text x="1007" y="30" font-size="12" font-weight="600"
+                    fill="#F15A30" dominant-baseline="middle">↑</text>
+              <text x="1007" y="242" font-size="12" font-weight="400"
+                    fill="#EDEBD8" fill-opacity="0.45"
+                    dominant-baseline="middle">↓</text>
+              <text x="20" y="264" font-size="9" font-weight="600"
+                    fill="#EDEBD8" fill-opacity="0.2"
+                    letter-spacing="0.1em">THEN</text>
+              <text x="510" y="264" font-size="9" font-weight="600"
+                    fill="#F15A30" fill-opacity="0.75"
+                    text-anchor="middle" letter-spacing="0.1em">NOW</text>
+              <text x="1000" y="264" font-size="9" font-weight="600"
+                    fill="#EDEBD8" fill-opacity="0.2"
+                    text-anchor="end" letter-spacing="0.1em">FUTURE</text>
+            </g>
+
+          </svg>
+        </div>
+
       </div>
     </section>
 
@@ -1040,6 +1211,18 @@
     });
 
     fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+  <!-- Hero chart: draw-in animation setup -->
+  <script>
+    ['hPathCost', 'hPathJudgment'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const len = el.getTotalLength();
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      el.style.setProperty('--len', len);
+    });
   </script>
 
 </body>
