@@ -39,7 +39,7 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ### Buttons
 **File:** `styles.css` — Section 5
-**Classes:** `.btn`, `.btn--primary`, `.btn--primary-lg`, `.btn--ghost`, `.btn--ghost-dark`, `.btn--cream`, `.btn-pair`, `.arrow-btn`
+**Classes:** `.btn`, `.btn--primary`, `.btn--primary-lg`, `.btn--ghost`, `.btn--ghost-dark`, `.btn--cream`, `.btn-pair`, `.arrow-btn`, `.arrow-btn--sm`, `.arrow-btn--xs`
 **Description:** Full button system. All variants use semantic tokens — no hard-coded hex values.
 
 | Variant | Surface | Use case |
@@ -49,7 +49,9 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 | `.btn--ghost` | Transparent / cream border | On dark canvas |
 | `.btn--ghost-dark` | Transparent / obsidian border | On light canvas |
 | `.btn--cream` | Cream / obsidian | On vermillion backgrounds |
-| `.arrow-btn` | Circle, stroke | Secondary directional |
+| `.arrow-btn` | Circle, stroke, 48px | Secondary directional |
+| `.arrow-btn--sm` | Circle, stroke, 36px | Compact directional (card CTAs) |
+| `.arrow-btn--xs` | Circle, stroke, 28px | Tight spaces (article grid) |
 
 ---
 
@@ -217,10 +219,10 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 ---
 
 ### Category Pill
-**File:** `insights.html` — page `<style>`
+**File:** `styles.css` — Section 13
 **Classes:** `.cat-pill`
-**Description:** Vermillion outline pill tag. Inter 11px 600, 0.08em letter-spacing, uppercase. `border: var(--border-width) solid var(--color-brand)`, `border-radius: var(--radius-pill)`, `padding: 4px 12px`. Reusable across any page requiring content-type or category tagging. Promote to `styles.css` when a second page needs it.
-**First used:** SM-05 (insights.html)
+**Description:** Vermillion outline pill tag. Inter 11px 600, 0.08em letter-spacing, uppercase. `border: var(--border-width) solid var(--color-brand)`, `border-radius: var(--radius-pill)`, `padding: 4px 12px`. Use for content-type or category labeling on any canvas.
+**First used:** SM-05 (insights.html) · Promoted to global: SM-06
 
 ---
 
@@ -248,4 +250,42 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-*Updated: SM-05 — Insights Index*
+---
+
+### Article Header
+**File:** `insights/the-case-for-brand-systems.html` — page `<style>`
+**Classes:** `.art-header-inner`, `.art-title`, `.art-deck`, `.art-byline`, `.art-byline-sep`
+**Description:** Obsidian canvas header for long-form articles. Flex column, content anchored to bottom (`justify-content: flex-end`). Min-height 440px desktop / 320px mobile. Title: HN 900, clamp(40–72px), −0.045em tracking. Deck: Inter 400, clamp(16–18px), 62% cream opacity. Byline: Inter 500 13px, 45% cream opacity, flex row with separators. `.cat-pill` requires `align-self: flex-start` when used in this header (flex stretch override).
+**First used:** SM-06 (insights/the-case-for-brand-systems.html)
+**Promote when:** Second article ships (SM-08).
+
+---
+
+### Article Body
+**File:** `insights/the-case-for-brand-systems.html` — page `<style>`
+**Classes:** `.article-body-canvas`, `.article-col`, `.art-body`, `.art-section-head`, `.art-pullquote`, `.art-closing`
+**Description:** Reading column on cream canvas. `.article-col` is max-width 720px centered with generous padding. Body text: Inter 18px 400, line-height 1.75. Section heads: HN 800, 28px, vermillion, −0.02em tracking, 56px top margin. Pull quote: HN 700, clamp(22–28px), vermillion, centered, bordered top+bottom (1.5px brand color), 48px vertical margins. Closing: italic Inter 14px, 50% opacity, link in brand color. **No `fade-up` on this canvas** — element is too tall for the 8% IntersectionObserver threshold to fire on mobile.
+**First used:** SM-06 (insights/the-case-for-brand-systems.html)
+**Promote when:** Second article ships (SM-08).
+
+---
+
+### Article Footer
+**File:** `insights/the-case-for-brand-systems.html` — page `<style>`
+**Classes:** `.art-footer-inner`, `.art-related-grid`, `.art-related-card`, `.art-related-title`, `.art-related-meta`, `.art-cta-bar`, `.art-cta-question`, `.art-email-row`, `.art-email-label`, `.art-email-form`, `.art-email-input`, `.art-email-submit`
+**Description:** Three components in a 720px column on cream canvas: (1) 2-col related articles grid using vermillion-gap pattern (same as `.vgrid`, custom class for article context); (2) inline CTA bar — subtle bg, ghost-dark button, flex row; (3) inline email capture — label + compact input/button form. Collapses to single-column on mobile; CTA bar and email row stack vertically.
+**First used:** SM-06 (insights/the-case-for-brand-systems.html)
+**Promote when:** Second article ships (SM-08).
+
+---
+
+### Utilities
+**File:** `styles.css` — Section 14
+
+| Class | Description |
+|---|---|
+| `.sr-only` | Visually hides content while keeping it accessible to screen readers. Absolute position, 1×1px, clipped. Use on labels, icon alt text, and any element that assistive tech needs but the design doesn't show. |
+
+---
+
+*Updated: SM-06 — Anchor Article · 2026-05-25*
