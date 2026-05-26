@@ -440,7 +440,12 @@
 
         <div class="art-email-row">
           <span class="art-email-label">Get future pieces from Santos-Morales</span>
-          <form class="art-email-form" action="#" method="post" aria-label="Email subscription">
+          <!--
+            FORMSPREE SETUP REQUIRED:
+            Replace REPLACE_SUBSCRIBE_FORM_ID with the same "insights-subscribe" form ID used in insights.html.
+          -->
+          <form class="art-email-form" id="article-email-form" action="https://formspree.io/f/REPLACE_SUBSCRIBE_FORM_ID" method="POST" aria-label="Email subscription">
+            <input type="hidden" name="_subject" value="New subscriber — Santos-Morales® Insights">
             <label for="article-email" class="sr-only">Email address</label>
             <input
               id="article-email"
@@ -453,6 +458,7 @@
             >
             <button type="submit" class="art-email-submit">Subscribe</button>
           </form>
+          <div id="article-email-confirm" hidden style="font-size:13px;color:rgba(26,23,20,0.55);margin-top:8px;">You're on the list.</div>
         </div>
 
       </div>
@@ -479,5 +485,32 @@
   </div><!-- /page-wrap -->
 
   <script src="../scripts.js"></script>
+  <script>
+    (function () {
+      var form    = document.getElementById('article-email-form');
+      var confirm = document.getElementById('article-email-confirm');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+          var resp = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (resp.ok) {
+            form.hidden = true;
+            confirm.hidden = false;
+          } else {
+            btn.disabled = false;
+          }
+        } catch (_) {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -315,7 +315,13 @@
       <div class="email-capture-inner">
         <h2 class="email-capture-heading" id="email-capture-heading">Get the thinking as it develops.</h2>
         <p class="email-capture-sub">One substantive piece per month on creativity at scale, Brand Systems, and creative operations strategy. No filler.</p>
-        <form class="email-form" action="#" method="post" aria-label="Email subscription">
+        <!--
+          FORMSPREE SETUP REQUIRED:
+          Replace REPLACE_SUBSCRIBE_FORM_ID with your Formspree form ID for "insights-subscribe".
+          Action: https://formspree.io/f/REPLACE_SUBSCRIBE_FORM_ID
+        -->
+        <form class="email-form" id="insights-email-form" action="https://formspree.io/f/REPLACE_SUBSCRIBE_FORM_ID" method="POST" aria-label="Email subscription">
+          <input type="hidden" name="_subject" value="New subscriber — Santos-Morales® Insights">
           <label for="insights-email" class="sr-only">Email address</label>
           <input
             id="insights-email"
@@ -328,6 +334,7 @@
           >
           <button type="submit" class="email-form-submit">Get the thinking</button>
         </form>
+        <div id="insights-email-confirm" hidden style="color:rgba(237,235,216,0.75);font-size:15px;margin-top:12px;">You're on the list.</div>
         <p class="email-privacy">No checkboxes. No fine print beyond standard privacy assurance.</p>
       </div>
     </section>
@@ -353,5 +360,32 @@
   </div><!-- /page-wrap -->
 
   <script src="scripts.js"></script>
+  <script>
+    (function () {
+      var form    = document.getElementById('insights-email-form');
+      var confirm = document.getElementById('insights-email-confirm');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+          var resp = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (resp.ok) {
+            form.hidden = true;
+            confirm.hidden = false;
+          } else {
+            btn.disabled = false;
+          }
+        } catch (_) {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

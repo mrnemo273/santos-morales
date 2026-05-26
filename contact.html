@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Santos-Morales®</title>
+  <meta name="description" content="Start a conversation about your creative operations. Tell us what you're working on.">
+
+  <!-- OG -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Contact — Santos-Morales®">
+  <meta property="og:description" content="Start a conversation. Tell us what you're working on.">
+  <meta property="og:url"         content="https://santos-morales.com/contact">
+  <meta property="og:site_name"   content="Santos-Morales®">
+
+  <!-- Twitter -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Contact — Santos-Morales®">
+  <meta name="twitter:description" content="Start a conversation. Tell us what you're working on.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+
+    /* ─── BODY: vermillion frame ──────────────────────────── */
+    body {
+      background: var(--color-brand);
+    }
+
+    /* Nav CTA ghost override — "Start a Conversation" IS this page */
+    .nav .btn--primary.nav-cta {
+      background: transparent;
+      color: rgba(237, 235, 216, 0.7);
+      border: var(--border-width) solid rgba(237, 235, 216, 0.3);
+    }
+    .nav .btn--primary.nav-cta:hover {
+      color: var(--color-text-on-dark);
+      border-color: rgba(237, 235, 216, 0.7);
+      transform: none;
+    }
+
+    /* ─── MAIN SECTION ───────────────────────────────────── */
+    .contact-canvas {
+      border: 3px solid var(--color-brand);
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 80px 56px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: start;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* ─── COPY COLUMN ─────────────────────────────────────── */
+    .contact-copy {
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, 72px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: var(--color-text-on-dark);
+      margin: 16px 0 28px;
+      max-width: 440px;
+    }
+    .contact-sub {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(237, 235, 216, 0.65);
+      max-width: 400px;
+      margin-bottom: 16px;
+    }
+    .contact-email-label {
+      font-size: var(--type-label-sm);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(237, 235, 216, 0.35);
+      margin: 24px 0 8px;
+    }
+    .contact-email-link {
+      font-size: var(--type-body-sm);
+      color: rgba(237, 235, 216, 0.65);
+      text-decoration: underline;
+      text-decoration-color: rgba(237, 235, 216, 0.2);
+      text-underline-offset: 3px;
+      transition: color 0.2s var(--ease-standard), text-decoration-color 0.2s var(--ease-standard);
+    }
+    .contact-email-link:hover {
+      color: var(--color-text-on-dark);
+      text-decoration-color: rgba(237, 235, 216, 0.5);
+    }
+
+    /* ─── FORM COLUMN ─────────────────────────────────────── */
+    .contact-form-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .c-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .c-label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(237, 235, 216, 0.5);
+    }
+    .c-input,
+    .c-textarea {
+      font-family: var(--font-ui);
+      font-size: var(--type-body-sm);
+      font-weight: 400;
+      color: var(--color-text-on-dark);
+      background: rgba(237, 235, 216, 0.05);
+      border: var(--border-width) solid rgba(237, 235, 216, 0.15);
+      border-radius: var(--radius-button);
+      padding: 12px 16px;
+      transition: border-color 0.15s var(--ease-standard), background 0.15s var(--ease-standard);
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .c-input::placeholder,
+    .c-textarea::placeholder {
+      color: rgba(237, 235, 216, 0.3);
+    }
+    .c-input:focus,
+    .c-textarea:focus {
+      border-color: rgba(237, 235, 216, 0.45);
+      background: rgba(237, 235, 216, 0.08);
+    }
+    .c-input.is-error,
+    .c-textarea.is-error {
+      border-color: rgba(241, 90, 48, 0.7);
+    }
+    .c-textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+    .c-error {
+      font-size: 11px;
+      color: #F15A30;
+      display: none;
+    }
+    .c-error.is-visible {
+      display: block;
+    }
+    .contact-submit {
+      font-family: var(--font-ui);
+      font-size: var(--type-button);
+      font-weight: 600;
+      color: var(--color-on-brand);
+      background: var(--color-brand);
+      border: none;
+      border-radius: var(--radius-button);
+      padding: 14px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s var(--ease-standard), transform 0.15s var(--ease-standard);
+      margin-top: 4px;
+    }
+    .contact-submit:hover {
+      background: var(--color-brand-hover);
+      transform: scale(1.01);
+    }
+    .contact-submit:active {
+      transform: scale(0.99);
+    }
+    .contact-submit:disabled {
+      background: var(--color-brand-disabled);
+      cursor: not-allowed;
+      transform: none;
+    }
+    .form-note {
+      font-size: 10px;
+      color: rgba(237, 235, 216, 0.25);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ─── CONFIRMATION STATE ──────────────────────────────── */
+    .contact-confirm {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 32px 0;
+    }
+    .contact-confirm.is-visible {
+      display: flex;
+    }
+    .confirm-head {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: var(--color-text-on-dark);
+      line-height: 1.0;
+    }
+    .confirm-body {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(237, 235, 216, 0.65);
+      max-width: 360px;
+    }
+
+    /* ─── MOBILE ──────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .contact-canvas {
+        border-width: 2px;
+        min-height: auto;
+      }
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 56px 28px 64px;
+      }
+      .contact-heading {
+        font-size: clamp(36px, 10vw, 52px);
+        max-width: none;
+      }
+      .contact-sub {
+        max-width: none;
+      }
+    }
+    @media (max-width: 480px) {
+      .contact-inner {
+        padding: 40px 20px 56px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="Santos-Morales home">
+        <span class="logo-full">Santos<span class="logo-hyphen">-</span>Morales</span>
+        <span class="logo-short">SM</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="/how-we-work.html" class="nav-link" role="listitem">How We Work</a>
+        <a href="/work.html"        class="nav-link" role="listitem">Work</a>
+        <a href="/about.html"       class="nav-link" role="listitem">About</a>
+        <a href="/insights.html"    class="nav-link" role="listitem">Insights</a>
+      </div>
+      <div class="nav-right">
+        <a href="/contact.html" class="btn btn--primary nav-cta" aria-current="page">
+          <span class="nav-cta-label">Start a Conversation</span>
+          <i class="fa-regular fa-envelope nav-cta-icon" aria-hidden="true"></i>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <a href="/how-we-work.html" class="nav-mobile-link">How We Work</a>
+      <a href="/work.html"        class="nav-mobile-link">Work</a>
+      <a href="/about.html"       class="nav-mobile-link">About</a>
+      <a href="/insights.html"    class="nav-mobile-link">Insights</a>
+      <a href="/contact.html"     class="nav-mobile-link nav-mobile-link--cta">Start a Conversation</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <section class="canvas canvas--dark contact-canvas" aria-label="Contact">
+          <div class="contact-inner">
+
+            <!-- Left: copy -->
+            <div class="contact-copy fade-up">
+              <span class="eyebrow">Let's Talk</span>
+              <h1 class="contact-heading">Tell us what you're working on.</h1>
+              <p class="contact-sub">If your creative operation is under more pressure than it was two years ago and you've started to think the infrastructure might be the problem — that's the conversation to have.</p>
+              <p class="contact-sub">We'll spend 30 minutes understanding what's happening, and tell you honestly whether we think we can help.</p>
+            </div>
+
+            <!-- Right: form -->
+            <div class="contact-form-col fade-up">
+
+              <!--
+                FORMSPREE SETUP REQUIRED:
+                1. Create a free account at formspree.io
+                2. Create a new form named "contact"
+                3. Replace REPLACE_CONTACT_FORM_ID with your form's unique ID (e.g. xpwzabcd)
+                   Action should be: https://formspree.io/f/REPLACE_CONTACT_FORM_ID
+              -->
+              <form
+                class="contact-form"
+                id="contact-form"
+                action="https://formspree.io/f/REPLACE_CONTACT_FORM_ID"
+                method="POST"
+                novalidate
+                aria-label="Contact form"
+              >
+                <input type="hidden" name="_subject" value="New inquiry — Santos-Morales®">
+
+                <div class="c-field">
+                  <label class="c-label" for="cf-name">Name</label>
+                  <input
+                    class="c-input"
+                    type="text"
+                    id="cf-name"
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                  >
+                  <span class="c-error" id="cf-name-error" role="alert">Please enter your name.</span>
+                </div>
+
+                <div class="c-field">
+                  <label class="c-label" for="cf-email">Email</label>
+                  <input
+                    class="c-input"
+                    type="email"
+                    id="cf-email"
+                    name="email"
+                    placeholder="your@email.com"
+                    autocomplete="email"
+                  >
+                  <span class="c-error" id="cf-email-error" role="alert">Please enter a valid email address.</span>
+                </div>
+
+                <div class="c-field">
+                  <label class="c-label" for="cf-company">Company</label>
+                  <input
+                    class="c-input"
+                    type="text"
+                    id="cf-company"
+                    name="company"
+                    placeholder="Your organization"
+                    autocomplete="organization"
+                  >
+                </div>
+
+                <div class="c-field">
+                  <label class="c-label" for="cf-message">What are you working on?</label>
+                  <textarea
+                    class="c-textarea"
+                    id="cf-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Describe what's happening — the challenge, the scale, where things feel broken."
+                  ></textarea>
+                  <span class="c-error" id="cf-message-error" role="alert">Please tell us what you're working on.</span>
+                </div>
+
+                <button type="submit" class="contact-submit">Send it →</button>
+                <p class="form-note">No required asterisks. No CAPTCHA. No consent checkboxes beyond legal requirement.</p>
+
+              </form>
+
+              <div class="contact-confirm" id="contact-confirm" role="status" aria-live="polite">
+                <div class="confirm-head">We got it.</div>
+                <p class="confirm-body">We'll read what you sent and be back within one business day.</p>
+              </div>
+
+            </div><!-- /contact-form-col -->
+          </div><!-- /contact-inner -->
+    </section><!-- /contact-canvas -->
+
+    <footer class="canvas canvas--dark site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="footer-logo">Santos<span class="logo-hyphen">-</span>Morales</a>
+          <span class="footer-tagline">Brand Systems</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/how-we-work.html" class="footer-nav-link">How We Work</a>
+          <a href="/work.html"        class="footer-nav-link">Work</a>
+          <a href="/about.html"       class="footer-nav-link">About</a>
+          <a href="/insights.html"    class="footer-nav-link">Insights</a>
+          <a href="/contact.html"     class="footer-nav-link">Contact</a>
+        </nav>
+        <span class="footer-copy">© 2026 Santos-Morales®</span>
+      </div>
+    </footer>
+  </div><!-- /page-wrap -->
+
+  <script src="scripts.js"></script>
+  <script>
+    (function () {
+      const form    = document.getElementById('contact-form');
+      const confirm = document.getElementById('contact-confirm');
+      const submit  = form.querySelector('.contact-submit');
+
+      /* ── Inline validation helpers ── */
+      function getField(id) { return document.getElementById(id); }
+      function getError(id) { return document.getElementById(id + '-error'); }
+
+      function setError(fieldId, message) {
+        const field = getField(fieldId);
+        const error = getError(fieldId);
+        if (!field || !error) return;
+        field.classList.add('is-error');
+        error.textContent = message;
+        error.classList.add('is-visible');
+      }
+
+      function clearError(fieldId) {
+        const field = getField(fieldId);
+        const error = getError(fieldId);
+        if (!field || !error) return;
+        field.classList.remove('is-error');
+        error.classList.remove('is-visible');
+      }
+
+      function isValidEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+      }
+
+      function validateForm() {
+        let valid = true;
+
+        const name  = getField('cf-name');
+        const email = getField('cf-email');
+        const msg   = getField('cf-message');
+
+        clearError('cf-name');
+        clearError('cf-email');
+        clearError('cf-message');
+
+        if (!name.value.trim()) {
+          setError('cf-name', 'Please enter your name.');
+          valid = false;
+        }
+        if (!email.value.trim() || !isValidEmail(email.value)) {
+          setError('cf-email', 'Please enter a valid email address.');
+          valid = false;
+        }
+        if (!msg.value.trim()) {
+          setError('cf-message', 'Please tell us what you\'re working on.');
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      /* Clear error on field change */
+      ['cf-name', 'cf-email', 'cf-message'].forEach(function (id) {
+        const field = getField(id);
+        if (field) {
+          field.addEventListener('input', function () { clearError(id); });
+        }
+      });
+
+      /* ── Submission ── */
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        if (!validateForm()) return;
+
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+
+        try {
+          const resp = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (resp.ok) {
+            form.hidden = true;
+            confirm.classList.add('is-visible');
+          } else {
+            const json = await resp.json().catch(function () { return {}; });
+            if (json.errors && json.errors.length) {
+              json.errors.forEach(function (err) {
+                if (err.field === 'email') setError('cf-email', err.message);
+              });
+            }
+            submit.disabled = false;
+            submit.textContent = 'Send it →';
+          }
+        } catch (_) {
+          /* Network failure — let user try again */
+          submit.disabled = false;
+          submit.textContent = 'Send it →';
+          setError('cf-message', 'Something went wrong. Please try again or email us directly.');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
