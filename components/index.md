@@ -253,34 +253,48 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 ---
 
 ### Article Header
-**File:** `insights/the-case-for-brand-systems.html` — page `<style>`
+**File:** `styles.css` — Section 14 *(promoted SM-08)*
 **Classes:** `.art-header-inner`, `.art-title`, `.art-deck`, `.art-byline`, `.art-byline-sep`
-**Description:** Obsidian canvas header for long-form articles. Flex column, content anchored to bottom (`justify-content: flex-end`). Min-height 440px desktop / 320px mobile. Title: HN 900, clamp(40–72px), −0.045em tracking. Deck: Inter 400, clamp(16–18px), 62% cream opacity. Byline: Inter 500 13px, 45% cream opacity, flex row with separators. `.cat-pill` requires `align-self: flex-start` when used in this header (flex stretch override).
+**Description:** Obsidian canvas header for long-form articles. Flex column, content anchored to bottom (`justify-content: flex-end`). Min-height 440px desktop / 320px mobile. Title: HN 900, clamp(40–72px), −0.045em tracking. Deck: Inter 400, clamp(16–18px), 62% cream opacity. Byline: Inter 500 13px, 45% cream opacity, flex row with separators. `.cat-pill` requires `align-self: flex-start` when used in this header (flex stretch override). Global — all article pages link `styles.css` and inherit.
 **First used:** SM-06 (insights/the-case-for-brand-systems.html)
-**Promote when:** Second article ships (SM-08).
 
 ---
 
 ### Article Body
-**File:** `insights/the-case-for-brand-systems.html` — page `<style>`
+**File:** `styles.css` — Section 14 *(promoted SM-08)*
 **Classes:** `.article-body-canvas`, `.article-col`, `.art-body`, `.art-section-head`, `.art-pullquote`, `.art-closing`
 **Description:** Reading column on cream canvas. `.article-col` is max-width 720px centered with generous padding. Body text: Inter 18px 400, line-height 1.75. Section heads: HN 800, 28px, vermillion, −0.02em tracking, 56px top margin. Pull quote: HN 700, clamp(22–28px), vermillion, centered, bordered top+bottom (1.5px brand color), 48px vertical margins. Closing: italic Inter 14px, 50% opacity, link in brand color. **No `fade-up` on this canvas** — element is too tall for the 8% IntersectionObserver threshold to fire on mobile.
 **First used:** SM-06 (insights/the-case-for-brand-systems.html)
-**Promote when:** Second article ships (SM-08).
 
 ---
 
 ### Article Footer
-**File:** `insights/the-case-for-brand-systems.html` — page `<style>`
+**File:** `styles.css` — Section 14 *(promoted SM-08)*
 **Classes:** `.art-footer-inner`, `.art-related-grid`, `.art-related-card`, `.art-related-title`, `.art-related-meta`, `.art-cta-bar`, `.art-cta-question`, `.art-email-row`, `.art-email-label`, `.art-email-form`, `.art-email-input`, `.art-email-submit`
-**Description:** Three components in a 720px column on cream canvas: (1) 2-col related articles grid using vermillion-gap pattern (same as `.vgrid`, custom class for article context); (2) inline CTA bar — subtle bg, ghost-dark button, flex row; (3) inline email capture — label + compact input/button form. Collapses to single-column on mobile; CTA bar and email row stack vertically.
+**Description:** Three components in a 720px column on cream canvas: (1) 2-col related articles grid using vermillion-gap pattern; (2) inline CTA bar — subtle bg, ghost-dark button, flex row; (3) inline email capture — label + compact input/button form. Collapses to single-column on mobile; CTA bar and email row stack vertically. Token fixes applied on promotion: `--radius-card` → `--radius-sm`; `--color-surface-light` → `--color-surface` (both were undefined in SM-06 build).
 **First used:** SM-06 (insights/the-case-for-brand-systems.html)
-**Promote when:** Second article ships (SM-08).
+
+---
+
+### ArtDiagram
+**File:** `styles.css` — Section 14
+**Classes:** `.art-diagram`, `.art-diagram figcaption`
+**Description:** `<figure>` wrapper for inline editorial SVG diagrams within the article body column. Full width of `.article-col` (max 720px); diagrams do not break out. `margin: 48px 0`. Figcaption: Inter 12px, obsidian 50% opacity, 0.04em tracking. All SVGs use `viewBox` + `width="100%"` for responsive scaling. Brand tokens for SVG fill: obsidian `#1A1714`, cream `#EDEBD8`, brand `#F15A30`.
+**Variants:** ArtDiagram is container-only; diagram types (comparison table, system stack, line chart) are defined per-SVG, not as CSS variants.
+**First used:** SM-08
+
+---
+
+### Article Card
+**File:** `insights.html` — page `<style>`
+**Classes:** `.article-card`, `.article-card-title`, `.article-card-excerpt`, `.article-card-footer`, `.article-card-meta`
+**Description:** Flex-column card used as `.vgrid > .cell` children inside the `.articles-section-inner` grid. Structure: category pill → title (HN 800 18px, −0.01em) → excerpt (Inter 14px, 60% opacity) → footer row (meta at 11px 40% + arrow-btn). No hardcoded article count — grid expands as cards are added. Article card section uses `.vgrid.vgrid--2`, collapses to 1-col at ≤768px.
+**First used:** SM-08 (insights.html)
 
 ---
 
 ### Utilities
-**File:** `styles.css` — Section 14
+**File:** `styles.css` — Section 15
 
 | Class | Description |
 |---|---|
@@ -288,4 +302,4 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-*Updated: SM-06 — Anchor Article · 2026-05-25*
+*Updated: SM-08 — Supporting Articles · 2026-05-26*
