@@ -828,7 +828,7 @@ sup { font-size: 0.55em; vertical-align: super; }
   margin: 0 auto;
   padding: 72px 56px 88px;
 }
-.art-related-label { margin-bottom: 28px; }
+.art-related-label { margin-bottom: 28px; padding-left: 32px; }
 .art-related-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
