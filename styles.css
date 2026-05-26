@@ -824,11 +824,11 @@ sup { font-size: 0.55em; vertical-align: super; }
 
 /* ArticleFooter */
 .art-footer-inner {
-  max-width: 720px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 64px 56px 80px;
+  padding: 72px 56px 88px;
 }
-.art-related-label { margin-bottom: 20px; }
+.art-related-label { margin-bottom: 28px; }
 .art-related-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -836,16 +836,16 @@ sup { font-size: 0.55em; vertical-align: super; }
   gap: var(--border-width);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  margin-bottom: 32px;
+  margin-bottom: 48px;
 }
 .art-related-card {
   background: var(--color-surface);
-  padding: 24px;
+  padding: 36px 32px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   justify-content: space-between;
-  min-height: 140px;
+  min-height: 160px;
 }
 .art-related-title {
   font-family: var(--font-display);
