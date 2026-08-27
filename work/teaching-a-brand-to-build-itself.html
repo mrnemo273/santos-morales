@@ -83,22 +83,27 @@
     .case-inline-link     { color: var(--color-brand); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(241, 90, 48, 0.35); transition: border-color 0.2s ease; }
     .case-inline-link:hover { border-bottom-color: var(--color-brand); }
 
-    /* 4 · Pattern language + specimen frames ────────────── */
-    .case-patterns        { background: var(--color-surface-elevated); }
-    .case-pattern-cell    { padding: 40px 32px; }
-    .case-pattern-name    { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); margin-bottom: 12px; }
-    .case-pattern-body    { font-family: var(--font-ui); font-size: var(--type-body-md); line-height: 1.6; color: rgba(26, 23, 20, 0.75); }
-    .case-specimen        { margin-top: 28px; border: var(--border-width) solid var(--color-border); padding: 18px; }
-    .case-specimen cap,
-    .case-specimen-caption { display: block; margin-top: 14px; font-family: var(--font-ui); font-size: var(--type-label-sm); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
-    .cc-swatches          { display: flex; }
-    .cc-swatch            { flex: 1; height: 46px; box-shadow: inset 0 0 0 1px rgba(18, 18, 18, 0.10); }
-    .cc-corners           { display: flex; gap: 14px; align-items: center; }
-    .cc-corner            { width: 46px; height: 46px; background: var(--color-surface-dark); }
-    .cc-corner--round     { border-radius: 12px; opacity: 0.25; }
-    .cc-corner-note       { font-family: var(--font-ui); font-size: var(--type-meta); color: var(--color-text-muted); }
-    .cc-bands             { display: flex; flex-direction: column; }
-    .cc-band              { height: 28px; display: flex; align-items: center; padding-left: 10px; font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    /* 4 · Architecture — tier diagram ──────────────────── */
+    .case-tier            { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; padding: 44px 0; border-top: var(--border-width) solid var(--color-border); }
+    .case-tier-name       { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); margin-bottom: 10px; }
+    .case-tier-load       { font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); line-height: 1.5; }
+    .case-tier-body       { font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.7; color: var(--color-surface-dark); max-width: 760px; margin-bottom: 24px; }
+    .case-chips           { display: flex; flex-wrap: wrap; gap: 8px; }
+    .case-chip            { font-family: var(--font-ui); font-size: var(--type-meta); font-weight: 600; color: rgba(26, 23, 20, 0.72); border: var(--border-width) solid var(--color-border); padding: 6px 12px; }
+    .case-flow            { margin-top: 48px; padding-top: 32px; border-top: var(--border-width) solid var(--color-border); display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 12px; }
+    .case-flow-label      { font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-right: 8px; }
+    .case-flow-step       { font-family: var(--font-ui); font-size: var(--type-body-sm); font-weight: 600; color: var(--color-surface-dark); }
+    .case-flow-arrow      { color: var(--color-brand); font-weight: 700; }
+
+    /* 4b · Practices grid + high-level token exhibit ───── */
+    .case-practices       { background: var(--color-surface-elevated); }
+    .case-practice-cell   { padding: 40px 32px; }
+    .case-practice-name   { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); margin-bottom: 12px; }
+    .case-practice-body   { font-family: var(--font-ui); font-size: var(--type-body-md); line-height: 1.6; color: rgba(26, 23, 20, 0.75); }
+    .case-token           { margin-top: 26px; border: var(--border-width) solid var(--color-border); padding: 16px; display: flex; align-items: center; gap: 14px; }
+    .case-token-sw        { width: 34px; height: 34px; flex: none; box-shadow: inset 0 0 0 1px rgba(18, 18, 18, 0.12); }
+    .case-token-name      { display: block; font-family: var(--font-ui); font-size: var(--type-body-sm); font-weight: 700; letter-spacing: 0.02em; color: var(--color-surface-dark); }
+    .case-token-role      { display: block; font-family: var(--font-ui); font-size: var(--type-meta); line-height: 1.5; color: var(--color-text-muted); margin-top: 3px; }
 
     /* 5 · Turning point (obsidian — cream type only) ────── */
     .case-turning-head    { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-lg); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-text-on-dark); margin: 20px 0 40px; max-width: 20ch; }
@@ -131,6 +136,7 @@
     }
     @media (max-width: 900px) {
       .case-sec           { padding: 88px 40px; }
+      .case-tier          { grid-template-columns: 1fr; gap: 16px; }
       .case-hero          { padding: 88px 40px 44px; min-height: 380px; }
       .case-split         { grid-template-columns: 1fr; gap: 28px; }
       .case-head,
@@ -140,7 +146,7 @@
       .case-stats         { grid-template-columns: 1fr; gap: 40px; }
     }
     @media (max-width: 768px) {
-      .case-patterns .vgrid--3 { grid-template-columns: 1fr; }
+      .case-practices .vgrid--2 { grid-template-columns: 1fr; }
       .case-related .vgrid--2  { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
@@ -152,7 +158,8 @@
       .case-pullquote-inner { padding: 48px 0; }
       .case-pullquote p   { font-size: var(--type-heading-sm); }
       .case-step          { grid-template-columns: 1fr; gap: 16px; padding: 36px 0; }
-      .case-pattern-cell  { padding: 32px 24px; }
+      .case-practice-cell { padding: 32px 24px; }
+      .case-tier          { grid-template-columns: 1fr; gap: 14px; padding: 32px 0; }
       .case-related-card  { padding: 32px 24px; }
     }
   </style>
@@ -244,7 +251,7 @@
           <div class="case-step-num">02</div>
           <div>
             <h3 class="case-step-name">The Brand DNA</h3>
-            <p class="case-step-body">A specification written once, in a structure a person and a machine can both read. Not prose about the brand — the brand itself, expressed as rules. Hard constraints that never bend. A complete token vocabulary in which each token carries its meaning, not only its value. A voice guide with an actual banned-words list. Surface guides for product interfaces, presentations, documents, and marketing. And a pattern language: the moves that make the brand recognizably itself.</p>
+            <p class="case-step-body">A specification written once, in a structure a person and a machine can both read. Not prose about the brand — the brand itself, expressed as rules. Hard constraints that never bend. A complete token vocabulary in which each token carries its meaning, not only its value. A voice guide with an actual banned-words list. And a structure — set out below — that the whole thing files against.</p>
           </div>
         </div>
 
@@ -252,7 +259,7 @@
           <div class="case-step-num">03</div>
           <div>
             <h3 class="case-step-name">The installable capability</h3>
-            <p class="case-step-body">Roughly twenty reference files across three core rule sets, four surfaces, and thirteen patterns, packaged so that any contributor — or any AI agent working on the brand's behalf — loads the whole brand in one step. Once loaded, it reads the constraints, the tokens, and the voice on every task, then pulls in the surface and the patterns the job requires. Ask it for a credentials deck, a proposal, a product screen, a landing page, or a line of copy, and it builds from the same brain a senior designer would.</p>
+            <p class="case-step-body">The whole specification packaged so that any contributor — or any AI agent working on the brand's behalf — loads the whole brand in one step. Once loaded, it reads the constraints, the tokens, and the voice on every task, then pulls in the surface and the patterns the job requires. Ask it for a credentials deck, a proposal, a product screen, a landing page, or a line of copy, and it builds from the same brain a senior designer would.</p>
           </div>
         </div>
 
@@ -260,67 +267,114 @@
       </div>
     </section>
 
-    <!-- 5. THE PATTERN LANGUAGE ─────────────────────────── -->
-    <section class="canvas canvas--light case-sec case-patterns fade-up" aria-labelledby="patterns-head">
+    <!-- 5. THE ARCHITECTURE ────────────────────────────── -->
+    <section class="canvas canvas--light case-sec fade-up" aria-labelledby="arch-head">
       <div class="case-sec-inner">
-        <span class="label label--vermillion">The Pattern Language</span>
-        <h2 class="case-head" id="patterns-head">Six moves that make the brand recognizable before the logo appears.</h2>
+        <span class="label label--vermillion">The Architecture</span>
+        <h2 class="case-head" id="arch-head">The shape is portable. What goes inside it is yours.</h2>
+        <p class="case-tier-body">Written this way, any brand resolves into the same three tiers. What changes from one company to the next is the contents, not the structure.</p>
 
-        <div class="vgrid vgrid--3">
-          <div class="cell case-pattern-cell">
-            <h3 class="case-pattern-name">Four fonts, four jobs</h3>
-            <p class="case-pattern-body">IBM Plex Sans for structure, Inter for reading, IBM Plex Serif for pull quotes, and the wordmark for the mark. No font does two jobs.</p>
+        <div class="case-tier">
+          <div>
+            <div class="case-tier-name">Core</div>
+            <div class="case-tier-load">Loaded on every task</div>
           </div>
+          <div>
+            <p class="case-tier-body">What never bends, whatever is being made. The constraints, the token vocabulary, and the voice — read before anything else, so the answer to “what does this brand do here?” is never reconstructed from memory.</p>
+            <div class="case-chips">
+              <span class="case-chip">Constraints</span>
+              <span class="case-chip">Tokens</span>
+              <span class="case-chip">Voice</span>
+            </div>
+          </div>
+        </div>
 
-          <div class="cell case-pattern-cell">
-            <h3 class="case-pattern-name">Five hues, locked</h3>
-            <p class="case-pattern-body">Orange, green, cyan, black, and two creams. No close-to colors, no gradients. When a project needs a new color, the answer is one of the five.</p>
-            <div class="case-specimen">
-              <div class="cc-swatches" role="img" aria-label="Chameleon Collective palette: orange, green, cyan, black, cream">
-                <span class="cc-swatch" style="background:#EA633F"></span>
-                <span class="cc-swatch" style="background:#E8EB74"></span>
-                <span class="cc-swatch" style="background:#88E8F0"></span>
-                <span class="cc-swatch" style="background:#121212"></span>
-                <span class="cc-swatch" style="background:#F5F2E8"></span>
-              </div>
-              <span class="case-specimen-caption">Specimen — Chameleon Collective</span>
+        <div class="case-tier">
+          <div>
+            <div class="case-tier-name">Surfaces</div>
+            <div class="case-tier-load">One per task, by what you're building</div>
+          </div>
+          <div>
+            <p class="case-tier-body">A slide is not a screen, and a proposal is not an ad. Each medium gets its own guide, so the brand doesn't quietly get flattened into whichever surface the person making it happens to know best. This is the tier most brand guides skip — and the reason a company's deck and its product so often look like two different businesses.</p>
+            <div class="case-chips">
+              <span class="case-chip">Product interface</span>
+              <span class="case-chip">Presentation</span>
+              <span class="case-chip">Document</span>
+              <span class="case-chip">Marketing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-tier">
+          <div>
+            <div class="case-tier-name">Patterns</div>
+            <div class="case-tier-load">Pulled only when the job needs them</div>
+          </div>
+          <div>
+            <p class="case-tier-body">The recurring decisions, each settled once and written down. Nobody loads all of them: a landing page pulls composition and colour, a form pulls inputs and focus states, a deck pulls layout and imagery. The library grows as the brand meets new problems.</p>
+            <div class="case-chips">
+              <span class="case-chip">Layout</span>
+              <span class="case-chip">Composition</span>
+              <span class="case-chip">Colour usage</span>
+              <span class="case-chip">Typography</span>
+              <span class="case-chip">Cards</span>
+              <span class="case-chip">Forms</span>
+              <span class="case-chip">Icons</span>
+              <span class="case-chip">Motion</span>
+              <span class="case-chip">Photography</span>
+              <span class="case-chip">Imagery treatment</span>
+              <span class="case-chip">Logo</span>
+              <span class="case-chip">Voice patterns</span>
+              <span class="case-chip">Page archetypes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-flow">
+          <span class="case-flow-label">How a task resolves</span>
+          <span class="case-flow-step">Core, every time</span>
+          <span class="case-flow-arrow" aria-hidden="true">→</span>
+          <span class="case-flow-step">one surface</span>
+          <span class="case-flow-arrow" aria-hidden="true">→</span>
+          <span class="case-flow-step">the patterns it needs</span>
+          <span class="case-flow-arrow" aria-hidden="true">→</span>
+          <span class="case-flow-step">the delivery checklist</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. WHAT MAKES ONE HOLD ─────────────────────────── -->
+    <section class="canvas canvas--light case-sec case-practices fade-up" aria-labelledby="practices-head">
+      <div class="case-sec-inner">
+        <span class="label label--vermillion">What Makes One Hold</span>
+        <h2 class="case-head" id="practices-head">Four things separate a specification that gets used from one that gets ignored.</h2>
+
+        <div class="vgrid vgrid--2">
+          <div class="cell case-practice-cell">
+            <h3 class="case-practice-name">Tokens carry roles, not values</h3>
+            <p class="case-practice-body">A token named for its job survives a rebrand. One named for its colour does not. Every value in the vocabulary is tagged with what it is <em>for</em> — which is what lets someone who has never met the brand team make the right call.</p>
+            <div class="case-token">
+              <span class="case-token-sw" style="background:#EA633F" aria-hidden="true"></span>
+              <span>
+                <span class="case-token-name">brand · primary</span>
+                <span class="case-token-role">Primary interactive colour — calls to action, active states, focus rings. Never decorative.</span>
+              </span>
             </div>
           </div>
 
-          <div class="cell case-pattern-cell">
-            <h3 class="case-pattern-name">Sharp corners as signature</h3>
-            <p class="case-pattern-body">Square by default. Rounding is a deliberate exception, never a default.</p>
-            <div class="case-specimen">
-              <div class="cc-corners">
-                <span class="cc-corner" aria-hidden="true"></span>
-                <span class="cc-corner cc-corner--round" aria-hidden="true"></span>
-                <span class="cc-corner-note">Default / exception</span>
-              </div>
-              <span class="case-specimen-caption">Specimen — Chameleon Collective</span>
-            </div>
+          <div class="cell case-practice-cell">
+            <h3 class="case-practice-name">A short list you can hold in your head</h3>
+            <p class="case-practice-body">The full specification is exhaustive by design. Sitting on top of it is a single page of non-negotiables — the handful of rules that define the look. The long version settles arguments. The short version prevents them.</p>
           </div>
 
-          <div class="cell case-pattern-cell">
-            <h3 class="case-pattern-name">Monotone modules</h3>
-            <p class="case-pattern-body">Every section is a single color wash, and everything inside it resolves to black or the inverted section color. Rhythm comes from one section wearing a different color than the next — never from decoration inside a section.</p>
-            <div class="case-specimen">
-              <div class="cc-bands" role="img" aria-label="Three stacked sections, each a single color wash">
-                <span class="cc-band" style="background:#F5F2E8;color:#121212">Section</span>
-                <span class="cc-band" style="background:#121212;color:#F5F2E8">Section</span>
-                <span class="cc-band" style="background:#EA633F;color:#121212">Section</span>
-              </div>
-              <span class="case-specimen-caption">Specimen — Chameleon Collective</span>
-            </div>
+          <div class="cell case-practice-cell">
+            <h3 class="case-practice-name">Nothing gets invented</h3>
+            <p class="case-practice-body">Where the specification is silent, the instruction is to stop and ask — never to fill the gap with something plausible. Almost all brand drift starts as a reasonable-looking invention that nobody thought to flag.</p>
           </div>
 
-          <div class="cell case-pattern-cell">
-            <h3 class="case-pattern-name">Dots as DNA</h3>
-            <p class="case-pattern-body">Imagery is grayscaled and rebuilt from a fine halftone of dots. A network of individual practitioners, rendered as a network of individual points.</p>
-          </div>
-
-          <div class="cell case-pattern-cell">
-            <h3 class="case-pattern-name">A voice with a spine</h3>
-            <p class="case-pattern-body">The client is the hero. Outcomes before activities. Build capacity, not dependency.</p>
+          <div class="cell case-practice-cell">
+            <h3 class="case-practice-name">Every deliverable gets checked</h3>
+            <p class="case-practice-body">A pre-delivery checklist anyone can run without a designer present: type roles, shape rules, colour, tokens, contrast, and copy against the banned-words list. Judgment is what goes into the system; the checklist is how it comes back out.</p>
           </div>
         </div>
       </div>

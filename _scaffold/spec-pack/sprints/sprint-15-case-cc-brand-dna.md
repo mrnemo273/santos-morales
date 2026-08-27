@@ -97,23 +97,17 @@ A closing single-paragraph coda sits below the stack, set apart by a top border,
 
 **Template note:** the number of blocks is not fixed. Other case studies will have two, four, or five. Do not hardcode three.
 
-### 6. The Pattern Language — `.case-patterns` *(optional per case)*
+### 6. The Architecture + What Makes One Hold — `.case-tier` / `.case-practices`
 
-**Canvas:** `.canvas .canvas--light`, `--color-surface-elevated` background to separate it from the section above.
+**Canvas:** two sections. The tier diagram on `.canvas--light`; the practices grid on `--color-surface-elevated` to separate it.
 
-This is the specimen section — the one place Chameleon Collective's own visual language appears. Six cells in `.vgrid .vgrid--3` (two rows of three; collapses to one column at 768px). This grid is permitted because the heading sits above it, not beside it.
+This is the section a prospective client reads themselves into, so it is written as a **portable framework, not an inventory of the client's tokens**. Three tiers, each a `.case-tier` row: a left column carrying the tier name and its load rule, and a right column carrying the explanation plus `.case-chip` tags listing what lives in that tier. Close with a `.case-flow` strip showing how a single task resolves through the tiers.
 
-Each cell: a short bold title (Helvetica Neue 800, `--type-heading-sm`, vermillion) and two to three lines of Inter body.
+Below it, four `.case-practice-cell` blocks in `.vgrid--2` covering what makes a specification hold: tokens carrying roles rather than values, a memorizable short list above the exhaustive one, a stop-and-ask rule for gaps, and a pre-delivery checklist.
 
-**Specimen treatment.** Three of the six cells carry a small visual, rendered in the SM system as a *framed exhibit* — an inset block with a `--border-width` `--color-border` rule and a `--type-label-sm` uppercase caption reading `Specimen — Chameleon Collective`:
+**Token treatment is high-level.** Exactly one token appears on the page — a single swatch, its semantic name, and its role — inside `.case-token`. Do not enumerate the client's palette, type stack, or shape rules as specimen exhibits; that reads as a systems inventory rather than a transferable framework. This is a deliberate reversal of the first build.
 
-- *Five hues, locked* — a row of five square swatches at the CC hex values, hard-edged, no radius, no labels inside the swatches. This is the one place non-SM hex values are allowed on the page, and only inside the exhibit frame.
-- *Sharp corners as signature* — a small square-vs-rounded comparison, drawn in SM tokens.
-- *Monotone modules* — three stacked bands showing the one-wash-per-section rule, drawn in SM tokens.
-
-**Get the CC hex values from the client. Do not approximate them, and do not invent them.** If they are not supplied before build, ship the section as type-only and flag it in Builder Notes — a wrong swatch on a page about color discipline is worse than no swatch.
-
-The remaining three cells are type-only.
+**Get any client-specific value from the client or from the authoritative brand spec.** Never approximate.
 
 ### 7. The Turning Point — `.case-turning-point`
 
@@ -224,7 +218,7 @@ Patterns to register: `CaseHero`, `CaseSituation`, `CasePullquote`, `CaseSystemS
 - [ ] Sections 5 and 9 are vertical stacks, not grids
 - [ ] Both pull quotes are full-width bands, not floated elements inside prose columns
 - [ ] Stat bar numbers use Helvetica Neue weight 400, not a display weight
-- [ ] Chameleon Collective's brand appears only inside labeled specimen frames, never in page chrome
+- [ ] Client brand values appear at role level only — one token exhibit, no palette or type inventory
 
 **Copy**
 
@@ -280,6 +274,18 @@ When this sprint closes, the following must be true or those four sprints cannot
 - `work.html`'s supporting-case grid moved from `.vgrid--3` to `.vgrid--2` so four cards form a clean 2×2 instead of leaving an orphan cell. This grid is due to be rewritten anyway when feedback item 2 (client list) is actioned.
 - Page CSS not promoted to `styles.css` — one page is not enough to test the abstraction. Promotion is queued as SM-10's first task, into **Section 16** (Section 15 is already Utilities).
 
+### Revision — 2026-08-27 (Nemo)
+
+Feedback: the page was light on what the Brand DNA actually contains — its structure, surfaces and best practices — and too deep in the weeds on specific tokens. Direction: show tokens high-level, present the framework rather than the system itself, so clients can see themselves in it.
+
+Changes:
+- **"The Pattern Language" replaced by "The Architecture."** Six CC-specific moves (four fonts, five hues, sharp corners, monotone modules, dots, voice) gave way to the three-tier load model the specification is actually built on: Core loaded every task → one Surface per task → Patterns pulled on demand, closing with how a single task resolves through the tiers. The tier contents are listed as chips so a reader can map their own organisation onto the same shape.
+- **New section: "What Makes One Hold."** Four practices — tokens carrying roles rather than values, a memorizable short list above the exhaustive spec, a stop-and-ask rule for gaps, and a pre-delivery checklist anyone can run. This is the material the first build omitted.
+- **Token treatment reduced from an inventory to a single exhibit.** Hex values on the page went from 11 to 1: one swatch, its semantic name, its role. The palette strip, corner comparison and monotone bands are gone. `CaseSpecimen` is retired in `components/index.md`; `CaseTierDiagram`, `CasePracticeGrid` and `CaseTokenExhibit` replace it.
+- Step 02 and 03 of "The System Built" trimmed, since the Architecture section now carries the structure.
+
+The governing principle, recorded for future case studies: **a case study shows the framework, not the inventory.** Enumerating a client's tokens reads as a systems audit; showing the shape the tokens hang on lets a prospective client recognise their own brand in it.
+
 ### Deviations
 - Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
 - Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.
@@ -292,7 +298,7 @@ Rendered headless at 1280 / 768 / 375px.
 - [x] No horizontal overflow at any breakpoint (scrollWidth == clientWidth at all three)
 - [x] All 14 sections present and in order
 - [x] Every local link resolves — 0 broken
-- [x] 11 hex values on the page, all 11 inside specimen frames, 0 leaked into page chrome
+- [x] Exactly 1 hex value on the page — the single semantic-token exhibit
 - [x] 0 vermillion declarations in dark-canvas rules
 - [x] One `<h1>`, 6 `<h2>`, 9 `<h3>`
 - [x] Tag balance clean — section 10/10, header 1/1, div 66/66, nav 2/2, footer 1/1

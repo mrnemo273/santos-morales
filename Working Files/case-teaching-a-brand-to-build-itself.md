@@ -47,29 +47,45 @@ Two connected pieces, built so that everything else defers to them.
 
 **01 · The core library.** Design tokens, React components, and Storybook stories. Every visual decision resolves to a named token — color, spacing, radius, shadow, type. If a value is not a token, it does not ship. The rules stop being described and start being enforced.
 
-**02 · The Brand DNA.** A specification written once, in a structure a person and a machine can both read. Not prose about the brand — the brand itself, expressed as rules. Hard constraints that never bend. A complete token vocabulary in which each token carries its meaning, not only its value. A voice guide with an actual banned-words list. Surface guides for product interfaces, presentations, documents, and marketing. And a pattern language: the moves that make the brand recognizably itself.
+**02 · The Brand DNA.** A specification written once, in a structure a person and a machine can both read. Not prose about the brand — the brand itself, expressed as rules. Hard constraints that never bend. A complete token vocabulary in which each token carries its meaning, not only its value. A voice guide with an actual banned-words list. And a structure — set out below — that the whole thing files against.
 
-**03 · The installable capability.** Roughly twenty reference files across three core rule sets, four surfaces, and thirteen patterns, packaged so that any contributor — or any AI agent working on the brand's behalf — loads the whole brand in one step. Once loaded, it reads the constraints, the tokens, and the voice on every task, then pulls in the surface and the patterns the job requires. Ask it for a credentials deck, a proposal, a product screen, a landing page, or a line of copy, and it builds from the same brain a senior designer would.
+**03 · The installable capability.** The whole specification packaged so that any contributor — or any AI agent working on the brand's behalf — loads the whole brand in one step. Once loaded, it reads the constraints, the tokens, and the voice on every task, then pulls in the surface and the patterns the job requires. Ask it for a credentials deck, a proposal, a product screen, a landing page, or a line of copy, and it builds from the same brain a senior designer would.
 
 The agent is one component of the system, not the system. The tokens, the component library, the surface guides, and the governance rule are what make its output trustworthy.
 
 ---
 
-## Section 3 — The Pattern Language
+## Section 3 — The Architecture
 
-Six moves that make the brand recognizable before the logo appears.
+**Head:** The shape is portable. What goes inside it is yours.
 
-**Four fonts, four jobs.** IBM Plex Sans for structure, Inter for reading, IBM Plex Serif for pull quotes, and the wordmark for the mark. No font does two jobs.
+Written this way, any brand resolves into the same three tiers. What changes from one company to the next is the contents, not the structure.
 
-**Five hues, locked.** Orange, green, cyan, black, and two creams. No close-to colors, no gradients. When a project needs a new color, the answer is one of the five.
+**Core — loaded on every task.** What never bends, whatever is being made. The constraints, the token vocabulary, and the voice — read before anything else, so the answer to "what does this brand do here?" is never reconstructed from memory.
+*Chips:* Constraints · Tokens · Voice
 
-**Sharp corners as signature.** Square by default. Rounding is a deliberate exception, never a default.
+**Surfaces — one per task, by what you're building.** A slide is not a screen, and a proposal is not an ad. Each medium gets its own guide, so the brand doesn't quietly get flattened into whichever surface the person making it happens to know best. This is the tier most brand guides skip — and the reason a company's deck and its product so often look like two different businesses.
+*Chips:* Product interface · Presentation · Document · Marketing
 
-**Monotone modules.** Every section is a single color wash, and everything inside it resolves to black or the inverted section color. Rhythm comes from one section wearing a different color than the next — never from decoration inside a section.
+**Patterns — pulled only when the job needs them.** The recurring decisions, each settled once and written down. Nobody loads all of them: a landing page pulls composition and colour, a form pulls inputs and focus states, a deck pulls layout and imagery. The library grows as the brand meets new problems.
+*Chips:* Layout · Composition · Colour usage · Typography · Cards · Forms · Icons · Motion · Photography · Imagery treatment · Logo · Voice patterns · Page archetypes
 
-**Dots as DNA.** Imagery is grayscaled and rebuilt from a fine halftone of dots. A network of individual practitioners, rendered as a network of individual points.
+**Resolution strip:** How a task resolves — Core, every time → one surface → the patterns it needs → the delivery checklist.
 
-**A voice with a spine.** The client is the hero. Outcomes before activities. Build capacity, not dependency.
+---
+
+## Section 3b — What Makes One Hold
+
+**Head:** Four things separate a specification that gets used from one that gets ignored.
+
+**Tokens carry roles, not values.** A token named for its job survives a rebrand. One named for its colour does not. Every value in the vocabulary is tagged with what it is *for* — which is what lets someone who has never met the brand team make the right call.
+*Exhibit:* one token, shown high-level — a swatch, the name `brand · primary`, and the role: primary interactive colour, calls to action, active states, focus rings, never decorative.
+
+**A short list you can hold in your head.** The full specification is exhaustive by design. Sitting on top of it is a single page of non-negotiables — the handful of rules that define the look. The long version settles arguments. The short version prevents them.
+
+**Nothing gets invented.** Where the specification is silent, the instruction is to stop and ask — never to fill the gap with something plausible. Almost all brand drift starts as a reasonable-looking invention that nobody thought to flag.
+
+**Every deliverable gets checked.** A pre-delivery checklist anyone can run without a designer present: type roles, shape rules, colour, tokens, contrast, and copy against the banned-words list. Judgment is what goes into the system; the checklist is how it comes back out.
 
 ---
 
@@ -138,3 +154,4 @@ The current prototype is a chain drawn from the mark itself — the two interloc
 - Client's prior work is never disparaged. The problem is framed as structural — the arithmetic of a distributed model.
 - No invented metrics. Every number is a count of what was delivered.
 - Systems vocabulary throughout: specification, tokens, constraints, governance, executable, encoded.
+- **Framework over inventory.** The architecture is presented so a reader can map their own brand onto it. Client-specific token values are shown once, at role level, rather than enumerated as a palette. Revised 2026-08-27 per Nemo: "I want the clients to be able to see themselves in it."
