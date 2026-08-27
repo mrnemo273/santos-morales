@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitemap — Santos-Morales® Working Files</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-brand:            #F15A30;
+      --color-brand-hover:      #D94B26;
+      --color-surface:          #EDEBD8;
+      --color-surface-elevated: #E5E3D0;
+      --color-surface-dark:     #1A1714;
+      --color-on-brand:         #EDEBD8;
+      --color-text-primary:     #F15A30;
+      --color-text-dark:        #1A1714;
+      --color-text-muted:       #A29F8B;
+      --color-border:           rgba(241, 90, 48, 0.2);
+      --color-border-strong:    rgba(241, 90, 48, 0.3);
+      --color-bg-outer:         #F15A30;
+      --font-display:           "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-ui:                "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg:              24px;
+      --radius-sm:              16px;
+      --radius-pill:            100px;
+      --border-width:           1.5px;
+    }
+
+    html, body { min-height: 100vh; background-color: var(--color-bg-outer); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+    body { padding: 2vw; }
+
+    .canvas {
+      position: relative;
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      min-height: calc(100vh - 4vw);
+      max-width: 1400px;
+      margin: 0 auto;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.12);
+    }
+    .canvas::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: var(--radius-lg);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px; opacity: 0.03; pointer-events: none; z-index: 0; mix-blend-mode: multiply;
+    }
+    .canvas > * { position: relative; z-index: 1; }
+
+    /* Header */
+    .header {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 24px 40px; border-bottom: var(--border-width) solid var(--color-border);
+    }
+    .logo { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-text-primary); }
+    .logo sup { font-size: 10px; font-weight: 600; vertical-align: super; }
+    .header-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+    .doc-meta { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+    .meta-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
+    .status-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-brand); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-brand); }
+
+    /* Content */
+    .content { padding: 60px 40px 80px; }
+
+    /* Title block */
+    .doc-title-block { margin-bottom: 56px; padding-bottom: 48px; border-bottom: var(--border-width) solid var(--color-border); }
+    .doc-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 16px; }
+    .doc-title { font-family: var(--font-display); font-size: clamp(56px, 7vw, 96px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.85; text-transform: uppercase; color: var(--color-text-primary); margin-bottom: 20px; }
+    .doc-description { font-size: 16px; line-height: 1.6; color: var(--color-text-dark); max-width: 600px; opacity: 0.65; }
+
+    /* Lead gen banner */
+    .lead-gen-banner {
+      background-color: var(--color-surface-dark); border-radius: var(--radius-sm);
+      padding: 32px 40px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-bottom: 64px;
+    }
+    .lead-gen-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brand); writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); }
+    .lead-gen-title { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-on-brand); margin-bottom: 8px; }
+    .lead-gen-desc { font-size: 14px; line-height: 1.6; color: rgba(237, 235, 216, 0.6); }
+
+    /* Section */
+    .section { margin-bottom: 64px; }
+    .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+    .section-num { font-family: var(--font-display); font-size: 48px; font-weight: 300; letter-spacing: -0.03em; color: var(--color-text-primary); opacity: 0.15; line-height: 1; }
+    .section-title { font-family: var(--font-display); font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--color-text-primary); }
+
+    /* Vermillion-gap grid */
+    .v-grid { display: grid; gap: var(--border-width); background-color: var(--color-border-strong); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: var(--border-width); }
+    .v-grid:last-child { margin-bottom: 0; }
+    .v-grid-1 { grid-template-columns: 1fr; }
+    .v-grid-2 { grid-template-columns: 1fr 1fr; }
+    .v-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .v-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .v-cell { background-color: var(--color-surface); padding: 32px 36px; }
+    .v-cell.featured { background-color: var(--color-brand); }
+    .v-cell.muted { background-color: var(--color-surface-elevated); }
+
+    /* Page card */
+    .page-card { display: flex; flex-direction: column; height: 100%; }
+    .page-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .page-url { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--color-text-primary); }
+    .v-cell.featured .page-url { color: var(--color-on-brand); }
+    .v-cell.muted .page-url { color: var(--color-text-muted); }
+
+    .badge { flex-shrink: 0; display: inline-flex; align-items: center; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .badge-launch { background-color: var(--color-brand); color: var(--color-on-brand); }
+    .badge-launch-inv { background-color: rgba(237,235,216,0.25); color: var(--color-on-brand); }
+    .badge-post { background-color: var(--color-surface-elevated); color: var(--color-text-muted); border: var(--border-width) solid var(--color-border); }
+
+    .page-job { font-size: 14px; font-weight: 500; line-height: 1.55; color: var(--color-text-dark); margin-bottom: 16px; }
+    .v-cell.featured .page-job { color: rgba(237,235,216,0.85); }
+    .v-cell.muted .page-job { color: var(--color-text-muted); }
+
+    /* Content bullets */
+    .content-bullets { margin-top: auto; padding-top: 16px; border-top: var(--border-width) solid var(--color-border); }
+    .v-cell.featured .content-bullets { border-top-color: rgba(237,235,216,0.2); }
+    .content-bullets-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 10px; }
+    .v-cell.featured .content-bullets-label { color: rgba(237,235,216,0.5); }
+    .v-cell.muted .content-bullets-label { color: var(--color-text-muted); opacity: 0.6; }
+    .bullets { display: flex; flex-direction: column; gap: 6px; list-style: none; }
+    .bullets li { font-size: 13px; line-height: 1.45; color: var(--color-text-dark); opacity: 0.7; padding-left: 14px; position: relative; }
+    .bullets li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background-color: var(--color-brand); }
+    .v-cell.featured .bullets li { color: rgba(237,235,216,0.7); }
+    .v-cell.featured .bullets li::before { background-color: rgba(237,235,216,0.5); }
+    .v-cell.muted .bullets li { color: var(--color-text-muted); }
+    .v-cell.muted .bullets li::before { background-color: var(--color-text-muted); opacity: 0.5; }
+
+    /* Seo note */
+    .seo-note { margin-top: 10px; font-size: 12px; font-style: normal; color: var(--color-text-muted); padding-top: 10px; border-top: var(--border-width) dashed rgba(241,90,48,0.15); }
+    .seo-note strong { font-weight: 700; color: var(--color-brand); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-cell.featured .seo-note { color: rgba(237,235,216,0.45); border-top-color: rgba(237,235,216,0.1); }
+    .v-cell.featured .seo-note strong { color: rgba(237,235,216,0.6); }
+
+    /* Pillars */
+    .pillar-number { font-family: var(--font-display); font-size: 48px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--color-text-primary); opacity: 0.15; margin-bottom: 16px; }
+    .pillar-name { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--color-text-primary); margin-bottom: 14px; }
+    .pillar-desc { font-size: 14px; line-height: 1.6; color: var(--color-text-dark); opacity: 0.7; margin-bottom: 16px; }
+    .pillar-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pillar-tag { display: inline-flex; padding: 3px 10px; border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-border-strong); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-brand); }
+
+    /* Decisions */
+    .decisions-list { display: flex; flex-direction: column; gap: var(--border-width); background-color: var(--color-border-strong); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-sm); overflow: hidden; }
+    .decision-item { display: grid; grid-template-columns: 220px 1fr; background-color: var(--color-surface); }
+    .decision-key { padding: 18px 24px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); border-right: var(--border-width) solid var(--color-border); display: flex; align-items: center; }
+    .decision-value { padding: 18px 24px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--color-text-dark); display: flex; align-items: center; gap: 10px; }
+    .check { display: inline-flex; flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; background-color: var(--color-brand); }
+    .check-open { display: inline-flex; flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; background-color: var(--color-text-muted); }
+
+    /* Footer */
+    .doc-footer { padding: 24px 40px; border-top: var(--border-width) solid var(--color-border); display: flex; align-items: center; justify-content: space-between; }
+    .footer-text { font-size: 12px; font-weight: 500; color: var(--color-text-muted); }
+    .footer-version { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+
+    @media (max-width: 960px) {
+      .v-grid-2, .v-grid-3, .v-grid-4 { grid-template-columns: 1fr; }
+      .decision-item { grid-template-columns: 1fr; }
+      .decision-key { border-right: none; border-bottom: var(--border-width) solid var(--color-border); }
+      .header { grid-template-columns: 1fr 1fr; }
+      .header-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">Santos-Morales<sup>®</sup></div>
+    <div class="header-label">Working Files</div>
+    <div class="doc-meta">
+      <span class="meta-tag">2026-05-24</span>
+      <span class="status-pill">v2 — Updated</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- Title -->
+    <div class="doc-title-block">
+      <div class="doc-eyebrow">Planner · Site Architecture</div>
+      <h1 class="doc-title">Sitemap</h1>
+      <p class="doc-description">Seven pages at launch — complete in conviction. Brand Systems positioning. Content built from the idea-kit. Design system intact.</p>
+    </div>
+
+    <!-- Lead Gen -->
+    <div class="lead-gen-banner">
+      <div class="lead-gen-label">Lead Gen</div>
+      <div>
+        <div class="lead-gen-title">Primary goal: qualified conversations, not traffic.</div>
+        <div class="lead-gen-desc">Insights capture top-of-funnel CMOs through SEO and GEO. How We Work converts mid-funnel — the CMO who already knows they have the problem. Every page carries a path to Contact. Email capture on Insights for those not yet ready to reach out. The conversion action is simple: start a conversation.</div>
+      </div>
+    </div>
+
+    <!-- Launch Pages -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2 class="section-title">Launch Pages</h2>
+      </div>
+
+      <!-- Homepage — full width -->
+      <div class="v-grid v-grid-1">
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/ — Homepage</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">Make the argument. A CMO lands here and thinks: this is exactly what I've been trying to say internally. Open on the scale problem — the volume, the speed, the dilution, the budget waste. Then the thesis: "The value of judgment went up the moment the cost of production went down." Then Brand Systems as the answer.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>Hero: The scale problem named plainly — brands have more design needs than ever and the model hasn't kept up</li>
+                <li>The thesis statement — why judgment and process become more important, not less, as volume grows</li>
+                <li>What Brand Systems are — templates, components, libraries, agents — the full toolkit. Not just AI.</li>
+                <li>Featured proof: the two-year embedded engagement — the system in production at scale</li>
+                <li>Entry points to Work, Insights, and Contact</li>
+              </ul>
+              <div class="seo-note"><strong>SEO / GEO</strong> — Branded + category terms. Defines "Brand Systems" and "creativity at scale" with Santos-Morales at the center. Primary CTA → Contact.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How We Work + Work -->
+      <div class="v-grid v-grid-2">
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/how-we-work</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">Explain the methodology. Make the engagement model legible and desirable. The mid-funnel page — for the CMO who already knows they have the problem and is evaluating whether Santos-Morales is the right partner.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>The four pillars — The Standard, The Architecture, The Engine, The Stewardship</li>
+                <li>What an engagement actually looks like — phases, what gets built, what the team does</li>
+                <li>The stewardship model — why it doesn't end at delivery</li>
+                <li>The embedded approach — what working inside the organization produces</li>
+                <li>Sticky CTA → Contact throughout</li>
+              </ul>
+              <div class="seo-note"><strong>SEO / GEO</strong> — "brand systems consulting," "creative operations partner," "brand consistency at scale"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/work</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">Prove capability with specificity. Case studies framed as system stories — not projects completed but intelligence built. The headline is the problem solved, not the deliverable.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>Featured: Redacted two-year embedded engagement — creative system rebuilt from scratch</li>
+                <li>Atlantis Bahamas — creative intelligence at hospitality scale</li>
+                <li>Guinness (Diageo) — stewarding a 250-year-old brand without breaking it</li>
+                <li>Powerade — speed without brand drift in performance marketing</li>
+                <li>Format per case: the chaos → the system built → what changed</li>
+              </ul>
+              <div class="seo-note"><strong>SEO / GEO</strong> — Industry-specific searches ("brand systems hospitality," "creative ops performance marketing"). Detail pages post-launch.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About + Contact -->
+      <div class="v-grid v-grid-2">
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/about</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">What Santos-Morales is as a firm — not a founder story. A systems-minded design team built specifically to hold the tension between creativity and process. Bigger than two people.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>The tension the firm was built to resolve: creativity doesn't scale — and yet the demand for it at scale has never been greater</li>
+                <li>What "systems-minded design" means in practice — not sacrificing creativity for process, or rigor for aesthetics</li>
+                <li>The capabilities mixed together: creative direction, brand systems, operational design, AI integration</li>
+                <li>Portfolio as proof: many existing projects were built with Figma design systems for exactly these reasons — before AI was even the frame</li>
+                <li>The embedded model — Chameleon Collective as origin</li>
+              </ul>
+              <div class="seo-note"><strong>SEO / GEO</strong> — "systems-minded design firm," "brand systems team," "embedded creative partner"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/contact</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">Start the conversation. Simple, direct contact form. The copy earns the click; the form doesn't scare it off. The right CMO self-selects by the time they get here.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>Brief framing copy — what kind of conversation this is (not a requirements form)</li>
+                <li>Simple form: name, email, company, what they're working on</li>
+                <li>Response expectation set clearly</li>
+                <li>Contact email as fallback</li>
+              </ul>
+              <div class="seo-note"><strong>Lead Gen</strong> — Primary conversion point. Linked from every page header and every major section CTA.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights index + Anchor article -->
+      <div class="v-grid v-grid-2">
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/insights</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">Article index and SEO/GEO hub. The archive of published arguments. Editorial and designed for depth, not scanning. Launches with anchor piece + two supporting articles.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>Featured anchor article — hero treatment, full excerpt</li>
+                <li>Two supporting articles at launch</li>
+                <li>Email capture for content subscribers — lead nurture for CMOs not yet ready to contact</li>
+                <li>Article cards: title, date, reading time, category tag</li>
+              </ul>
+              <div class="seo-note"><strong>SEO / GEO</strong> — Primary discovery surface. Each article earns its own URL and ranking signal over time.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-cell">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/insights/[anchor]</div>
+              <span class="badge badge-launch">Launch</span>
+            </div>
+            <div class="page-job">The founding argument. Long-form, fully argued, deliberately uncomfortable. Makes the case that creative judgment was never encoded — only rented — and Brand Systems are the fix. 1,500–2,500 words.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Content on this page</div>
+              <ul class="bullets">
+                <li>Lead with the scale problem — the observable failure mode every CMO recognizes</li>
+                <li>The thesis — why judgment and process become more critical at scale, not less</li>
+                <li>What Brand Systems are and why they're different from brand guidelines</li>
+                <li>Proof: specific examples from production (redacted client, cc-design-system skill)</li>
+                <li>Article title: <strong>"The Case for Brand Systems"</strong> — locked</li>
+              </ul>
+              <div class="seo-note"><strong>SEO / GEO</strong> — Primary search asset. Needs its own URL. Target: "why does all marketing look the same," "creativity at scale," "brand systems."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post-Launch -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2 class="section-title">Post-Launch</h2>
+      </div>
+      <div class="v-grid v-grid-2">
+        <div class="v-cell muted">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/insights/[slug]</div>
+              <span class="badge badge-post">Post-Launch</span>
+            </div>
+            <div class="page-job">One substantive article per month. Each earns its own URL and ranking. The archive compounds — the longer it runs, the stronger the GEO signal becomes.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Planned pieces</div>
+              <ul class="bullets">
+                <li>The Tastemaker's New Job — creative directors in the systems age</li>
+                <li>Why Your Brand System Needs a Feedback Loop</li>
+                <li>The Embedded Model and Why It Outlasts the Agency Model</li>
+                <li>TPB Series — Santos-Morales' own methodology made visible</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="v-cell muted">
+          <div class="page-card">
+            <div class="page-card-top">
+              <div class="page-url">/work/[case]</div>
+              <span class="badge badge-post">Post-Launch</span>
+            </div>
+            <div class="page-job">Detail pages for individual engagements. Full system story, visual documentation, measurable outcomes. High-value SEO by industry and problem type.</div>
+            <div class="content-bullets">
+              <div class="content-bullets-label">Priority order</div>
+              <ul class="bullets">
+                <li>Redacted featured case — full two-year system rebuild</li>
+                <li>Atlantis Bahamas — hospitality at scale</li>
+                <li>Guinness — stewarding an icon</li>
+                <li>Powerade — performance marketing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Four Pillars -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2 class="section-title">The Four Pillars — How We Work</h2>
+      </div>
+      <div class="v-grid v-grid-4">
+        <div class="v-cell">
+          <div class="pillar-number">01</div>
+          <div class="pillar-name">The Standard</div>
+          <div class="pillar-desc">What "on-brand" means, encoded with enough specificity that anyone can apply it — without asking permission or hunting for the file.</div>
+          <div class="pillar-tags">
+            <span class="pillar-tag">Judgment — defines what right looks like</span>
+            <span class="pillar-tag">Process — makes it executable by anyone</span>
+          </div>
+        </div>
+        <div class="v-cell">
+          <div class="pillar-number">02</div>
+          <div class="pillar-name">The Architecture</div>
+          <div class="pillar-desc">Built into the systems your team already uses. Figma components, Canva libraries, Claude skills, templates. Nothing has to be rebuilt from scratch. What works gets reused.</div>
+          <div class="pillar-tags">
+            <span class="pillar-tag">Judgment — decides what gets built into the system</span>
+            <span class="pillar-tag">Process — deploys and maintains it at scale</span>
+          </div>
+        </div>
+        <div class="v-cell">
+          <div class="pillar-number">03</div>
+          <div class="pillar-name">The Engine</div>
+          <div class="pillar-desc">Runs continuously, generates signal, gets smarter over time. Performance data feeds back in. Automated pipelines move work without manual handoffs. A system that doesn't learn is just a better PDF.</div>
+          <div class="pillar-tags">
+            <span class="pillar-tag">Judgment — interprets signal, decides what changes</span>
+            <span class="pillar-tag">Process — automates low-value tasks so the team focuses on the work that matters</span>
+          </div>
+        </div>
+        <div class="v-cell">
+          <div class="pillar-number">04</div>
+          <div class="pillar-name">The Stewardship</div>
+          <div class="pillar-desc">We stay in the room. Not to bill hours — because the brand evolves, the market shifts, and a system without someone at the wheel becomes a better PDF.</div>
+          <div class="pillar-tags">
+            <span class="pillar-tag">Judgment — knows when to hold and when to evolve</span>
+            <span class="pillar-tag">Process — propagates changes correctly across the system</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decisions Locked -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2 class="section-title">Decisions Locked</h2>
+      </div>
+      <div class="decisions-list">
+        <div class="decision-item">
+          <div class="decision-key">Category</div>
+          <div class="decision-value"><span class="check"></span>Brand Systems. Not Brand Intelligence — too AI-focused. Brand Systems captures the full toolkit: templates, components, libraries, AI agents.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Firm Identity</div>
+          <div class="decision-value"><span class="check"></span>Systems-minded design firm. We don't believe systems sacrifice creativity — that tension is the problem we were built to solve.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Sitemap</div>
+          <div class="decision-value"><span class="check"></span>7 pages at launch. Old 13-page sitemap retired. Post-launch: additional Insights articles, Work detail pages.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Homepage Structure</div>
+          <div class="decision-value"><span class="check"></span>Opens on scale problem → thesis → Brand Systems as answer → proof → entry points.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Four Pillars</div>
+          <div class="decision-value"><span class="check"></span>The Standard · The Architecture · The Engine · The Stewardship. Each carries both judgment (creative) and process (operations) dimensions.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">About Page</div>
+          <div class="decision-value"><span class="check"></span>Santos-Morales as a firm, not a founder story. The tension between creativity and systems is the point. Portfolio as proof the approach predates AI.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Lead Gen</div>
+          <div class="decision-value"><span class="check"></span>Contact form as primary conversion. Email capture on /insights for nurture. CTA on every page.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Design System</div>
+          <div class="decision-value"><span class="check"></span>Keep intact. Obsidian / cream / vermillion, Helvetica Neue + Inter. All pages built fresh — existing index.html is reference only.</div>
+        </div>
+        <div class="decision-item">
+          <div class="decision-key">Anchor Article Title</div>
+          <div class="decision-value"><span class="check"></span>"The Case for Brand Systems" — locked. Functional, direct, GEO-friendly.</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="doc-footer">
+    <span class="footer-text">Santos-Morales® · Working Files · Planner</span>
+    <span class="footer-version">v2.0 · 2026-05-24</span>
+  </footer>
+
+</div>
+</body>
+</html>

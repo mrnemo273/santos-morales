@@ -6,6 +6,14 @@ Copy `feedback-template.md` from TPB/downloads/templates/, fill it in, save it a
 
 Files are never deleted — Planner marks them `triaged: true` once processed.
 
+May 26 - Overall Feedback and Thoughts
+
+1. On the bottom of the footer we should do a shout out to chameleon collective. I want to link to them but also have a note talking about how Santos-Morales is a part of Chameleon Collective. Give a little blurb about how Chameleon is a business founded on the premises of collective capitalism which you can also link to. Take content from both the Chameleon Collective website and the collective Capitalism website to help create that little blurb.
+2. We should change the clients not all super relevant. I think we should mention brands like Atlantis Bahamas, Breeze Airways, Neiman Marcus, YouTube, Polaroid, WorkMoney, Bugaboo. All are better examples of clients we're used design systems and workflow automations. We can dive into each one to enrich what you have for each. 
+3. I want to update the copy a bit so it doesn't look like we're selling a "product" I would rather reframe this more like a philosophy. A take, or a strategy on how we have been working with clients lately. How we have been getting the best results at the best ROI. Balancing creativity, and efficiency, and speed. I think alot of the copy is great but I think we can reframe it more to sound more like POV were trying to share with people instead of a product were trying to sell. 
+
+
+
 May 24 - Feedback on Homepage builder sprint 1
 
 1. I don't think we should ever use all caps as a headline. I have made the edits in our design specs but just want to let you know we should update. Headlines should always be sentence case. 

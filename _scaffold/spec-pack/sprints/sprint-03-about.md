@@ -196,9 +196,10 @@ Each capability: name (Helvetica Neue, 800, 28px) + 2–3 sentences of body copy
 
 ### Handoff
 
-- `components/index.md` needs updating with the new patterns from this sprint — see Patterns established above.
-- The `.vgrid--2` mobile gap (noted in Deviations) should be resolved in a CSS maintenance sprint so future pages don't need page-specific overrides.
-- The `.philosophy-pullquote` pattern (border-left + brand color + display font) is worth formalizing in the component library if pull quotes appear on future pages.
+- `components/index.md` updated this session — all 6 new patterns (about-hero, founding-insight, philosophy, capabilities grid, embedded-portfolio, cred-tag) logged with classes, descriptions, and usage notes. No action needed.
+- **For Planner — CSS maintenance sprint:** The `.vgrid--2` mobile gap (noted in Deviations) should be resolved in `styles.css` so future pages don't need page-specific overrides. Currently `.vgrid--3` and `.vgrid--4` collapse to 1-column at 768px but `.vgrid--2` does not. SM-04 and any subsequent pages using `.vgrid--2` will need the same workaround until this is fixed globally.
+- **For Planner — pull-quote pattern:** The `.philosophy-pullquote` treatment (border-left: 3px solid var(--color-brand) + brand-colored display type) is worth formalizing in the component library if pull quotes appear on future pages. Currently scoped to `about.html` only.
+- **Next in queue:** SM-04 — Work page. No known blockers; SM-02R dependency is satisfied.
 
 ### Artifact
 

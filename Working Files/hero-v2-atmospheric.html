@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero V2 — Atmospheric — Santos-Morales®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --v: #F15A30; --c: #EDEBD8; --o: #1A1714; --t: #A29F8B;
+      --fn-disp: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --fn-body: "Inter", sans-serif;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--v);
+      font-family: var(--fn-body);
+      -webkit-font-smoothing: antialiased;
+      padding: 2vw;
+      min-height: 100vh;
+    }
+
+    .wf-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(237,235,216,0.4);
+      padding-bottom: 16px; display: block;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      background: var(--o);
+      border-radius: 24px;
+      padding: 120px 72px 100px;
+      position: relative;
+      overflow: hidden;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* noise */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.028; mix-blend-mode: screen; pointer-events: none; border-radius: 24px;
+    }
+
+    /* ── BACKGROUND CHART ─────────────────────────── */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .hero-bg svg {
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+    /* ── CONTENT ──────────────────────────────────── */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-headline {
+      font-family: var(--fn-disp);
+      font-size: clamp(44px, 5vw, 80px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--c);
+      margin-bottom: 32px;
+    }
+
+    .hero-sub {
+      font-size: 17px; font-weight: 400;
+      line-height: 1.72; color: rgba(237,235,216,0.58);
+      margin-bottom: 48px; max-width: 520px;
+    }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--v); color: var(--c);
+      font-size: 14px; font-weight: 600;
+      padding: 15px 28px; border-radius: 8px;
+      text-decoration: none; display: inline-flex; align-items: center;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #D94B26; }
+
+    .btn-ghost {
+      background: transparent; color: rgba(237,235,216,0.7);
+      font-size: 14px; font-weight: 500;
+      padding: 15px 28px; border-radius: 8px;
+      text-decoration: none; border: 1.5px solid rgba(237,235,216,0.18);
+      display: inline-flex; align-items: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(237,235,216,0.4); color: var(--c); }
+
+    /* ── ANIMATIONS ───────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-headline { animation: fadeUp 1s var(--ease) 0.15s both; }
+      .hero-sub      { animation: fadeUp 1s var(--ease) 0.35s both; }
+      .hero-ctas     { animation: fadeUp 1s var(--ease) 0.55s both; }
+
+      .bg-line-cost     { animation: drawBg 2.4s var(--ease) 0.1s both; }
+      .bg-line-judgment { animation: drawBg 2.4s var(--ease) 0.3s both; }
+      .bg-dot           { animation: dotIn 0.6s var(--ease) 1.6s both; transform-origin: 62% 50%; }
+      .bg-pulse         { animation: pulseRing 2s ease-out 1.7s both; transform-origin: 62% 50%; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes drawBg {
+        from { stroke-dashoffset: var(--len, 1400); }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes dotIn {
+        from { opacity: 0; transform: scale(0); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes pulseRing {
+        0%   { opacity: 0.5; transform: scale(1); }
+        100% { opacity: 0;   transform: scale(5); }
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 72px 32px 64px; min-height: auto; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <span class="wf-label">Working Files — Hero V2: Atmospheric</span>
+
+  <section class="hero">
+
+    <!-- Full-bleed background chart -->
+    <div class="hero-bg">
+      <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bgGradCost" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+            <stop offset="0%"   stop-color="#EDEBD8" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#EDEBD8" stop-opacity="0.04"/>
+          </linearGradient>
+          <linearGradient id="bgGradJudgment" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+            <stop offset="0%"   stop-color="#EDEBD8" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#EDEBD8" stop-opacity="0.16"/>
+          </linearGradient>
+          <radialGradient id="bgGlow" cx="744" cy="320" r="280" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#F15A30" stop-opacity="0.12"/>
+            <stop offset="60%"  stop-color="#F15A30" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#F15A30" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient glow at intersection -->
+        <ellipse cx="744" cy="320" rx="340" ry="260" fill="url(#bgGlow)"/>
+
+        <!-- Vertical NOW line -->
+        <line x1="744" y1="0" x2="744" y2="640"
+              stroke="#F15A30" stroke-opacity="0.1" stroke-width="1"
+              stroke-dasharray="4 8"/>
+
+        <!-- Cost: top-left → bottom-right -->
+        <path id="bgPathCost" class="bg-line-cost"
+              d="M 0 60 C 300 80, 560 260, 744 320 C 920 378, 1050 480, 1200 530"
+              fill="none" stroke="url(#bgGradCost)" stroke-width="1.5"
+              stroke-linecap="round"/>
+
+        <!-- Judgment: bottom-left → top-right -->
+        <path id="bgPathJudgment" class="bg-line-judgment"
+              d="M 0 580 C 300 558, 560 378, 744 320 C 920 260, 1050 140, 1200 100"
+              fill="none" stroke="url(#bgGradJudgment)" stroke-width="1.5"
+              stroke-linecap="round"/>
+
+        <!-- Intersection pulse -->
+        <circle class="bg-pulse" cx="744" cy="320" r="7"
+                fill="none" stroke="#F15A30" stroke-width="1" stroke-opacity="0.4"/>
+
+        <!-- Intersection dot -->
+        <circle class="bg-dot" cx="744" cy="320" r="5" fill="#F15A30"/>
+      </svg>
+    </div>
+
+    <!-- Text content -->
+    <div class="hero-content">
+      <h1 class="hero-headline">
+        The value of judgment went up the moment the cost of production went down.
+      </h1>
+      <p class="hero-sub">
+        When content is effectively unlimited, someone still has to know which of the hundred generated concepts is right for the brand. That knowledge, in most organizations, lives in a small number of people. When they're not in the room, the work shows it.
+      </p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">See how we work →</a>
+        <a href="#" class="btn-ghost">View our work →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    ['bgPathCost','bgPathJudgment'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const len = el.getTotalLength();
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      el.style.setProperty('--len', len);
+    });
+  </script>
+
+</body>
+</html>

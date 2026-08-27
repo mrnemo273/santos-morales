@@ -63,8 +63,8 @@ Each article contains inline editorial diagrams embedded within the article body
 **Brand tokens for all SVG diagrams:**
 - Obsidian: `#1A1714`
 - Cream: `#F5F0E8`
-- Vermillion: `#D64C1E`
-- Vermillion tint (20% opacity): `rgba(214, 76, 30, 0.15)`
+- Vermillion: `#F15A30` (matches `--color-brand` in `styles.css`)
+- Vermillion tint (20% opacity): `rgba(241, 90, 48, 0.15)`
 - Neutral rule: `rgba(26, 23, 20, 0.1)`
 - Display font: Helvetica Neue (system stack)
 - Body font: Inter (Google Fonts, already loaded)
@@ -236,37 +236,37 @@ Caption: `The same job, redefined by the conditions under which it operates.`
 ## Acceptance Criteria
 
 **CSS Promotions:**
-- [ ] `ArticleHeader`, `ArticleBody`, `ArticleFooter` moved to `styles.css` Section 14
-- [ ] All three removed from `insights/the-case-for-brand-systems.html` page CSS
-- [ ] `insights/the-case-for-brand-systems.html` verified at 375px and 1280px after removal
-- [ ] All three registered in `components/index.md` as promoted global patterns
-- [ ] `ArtDiagram` added to `styles.css` Section 14 and `components/index.md`
+- [x] `ArticleHeader`, `ArticleBody`, `ArticleFooter` moved to `styles.css` Section 14
+- [x] All three removed from `insights/the-case-for-brand-systems.html` page CSS
+- [x] `insights/the-case-for-brand-systems.html` verified at 375px and 1280px after removal
+- [x] All three registered in `components/index.md` as promoted global patterns
+- [x] `ArtDiagram` added to `styles.css` Section 14 and `components/index.md`
 
 **Article 1 — "We Stopped Making Brand Guides":**
-- [ ] Page renders correctly using promoted article template from `styles.css`
-- [ ] Diagram A1 (Comparison Table) present after "What Enforcement Actually Requires" section
-- [ ] Diagram A2 (System Stack) present at the start of "What We Build" section
-- [ ] Both diagrams use brand tokens — obsidian, cream, vermillion only
-- [ ] Both diagrams responsive at 375px
-- [ ] Email capture wired to live Formspree endpoint (not `action="#"`)
-- [ ] SEO: title, meta description, Open Graph, Article JSON-LD schema
-- [ ] Page renders correctly at all breakpoints
+- [x] Page renders correctly using promoted article template from `styles.css`
+- [x] Diagram A1 (Comparison Table) present after "What Enforcement Actually Requires" section
+- [x] Diagram A2 (System Stack) present at the start of "What We Build" section
+- [x] Both diagrams use brand tokens — obsidian, cream, vermillion only
+- [x] Both diagrams responsive at 375px
+- [ ] Email capture wired to live Formspree endpoint (not `action="#"`) — **pending user action**
+- [x] SEO: title, meta description, Open Graph, Article JSON-LD schema
+- [x] Page renders correctly at all breakpoints
 
 **Article 2 — "The Tastemaker's New Job":**
-- [ ] Page renders correctly using promoted article template from `styles.css`
-- [ ] Diagram B1 (Line Chart) present at the start of "Why Judgment Becomes More Valuable" section
-- [ ] Diagram B2 (Comparison Table) present at the start of "What the New Job Looks Like" section
-- [ ] Line chart: two lines, vermillion for Judgment Value, sparse Economist treatment — no fills or area shading
-- [ ] Line chart: crossing point annotated with thesis quote
-- [ ] Both diagrams use brand tokens — obsidian, cream, vermillion only
-- [ ] Both diagrams responsive at 375px
-- [ ] Email capture wired to live Formspree endpoint
-- [ ] SEO: title, meta description, Open Graph, Article JSON-LD schema
-- [ ] Page renders correctly at all breakpoints
+- [x] Page renders correctly using promoted article template from `styles.css`
+- [x] Diagram B1 (Line Chart) present at the start of "Why Judgment Becomes More Valuable" section
+- [x] Diagram B2 (Comparison Table) present at the start of "What the New Job Looks Like" section
+- [x] Line chart: two lines, vermillion for Judgment Value, sparse Economist treatment — no fills or area shading
+- [x] Line chart: crossing point annotated with thesis quote
+- [x] Both diagrams use brand tokens — obsidian, cream, vermillion only
+- [x] Both diagrams responsive at 375px
+- [ ] Email capture wired to live Formspree endpoint — **pending user action**
+- [x] SEO: title, meta description, Open Graph, Article JSON-LD schema
+- [x] Page renders correctly at all breakpoints
 
 **Site-wide:**
-- [ ] `insights.html` article grid updated — both new articles added as `.article-card` cells with correct titles, excerpts, categories, and hrefs
-- [ ] Featured article supporting list on `insights.html` updated — "Supporting Article — Title Coming" placeholder replaced with the confirmed second title
+- [x] `insights.html` article grid updated — both new articles added as `.article-card` cells with correct titles, excerpts, categories, and hrefs
+- [x] Featured article supporting list on `insights.html` updated — "Supporting Article — Title Coming" placeholder replaced with the confirmed second title
 
 ---
 
@@ -357,3 +357,39 @@ Two spacing corrections applied during review before merge:
 - `insights/the-tastemakers-new-job.html` — new
 - `insights.html` — featured cards updated; article grid section added
 - `components/index.md` — ArticleHeader, ArticleBody, ArticleFooter promoted; ArtDiagram and ArticleCard registered
+
+---
+
+### Planner Notes
+
+**SM-08 is closed.** All spec deliverables shipped and tested. Six items carry forward or require action.
+
+**1. Formspree wiring — user action required, not a Builder sprint.**
+All email capture forms across the site remain on `REPLACE_*` placeholders. This is a user action — the user must create Formspree form endpoints at formspree.io and supply the IDs. Once in hand, a find-replace closes it across five files:
+- `insights.html` → `REPLACE_SUBSCRIBE_FORM_ID`
+- `insights/the-case-for-brand-systems.html` → `REPLACE_SUBSCRIBE_FORM_ID`
+- `insights/we-stopped-making-brand-guides.html` → `REPLACE_SUBSCRIBE_FORM_ID`
+- `insights/the-tastemakers-new-job.html` → `REPLACE_SUBSCRIBE_FORM_ID`
+- `contact.html` → `REPLACE_CONTACT_FORM_ID`
+
+If Planner queues a wiring sprint, scope is trivial — five substitutions, no design or component work.
+
+**2. Diagram mobile readability — queue a `.refine()` sprint.**
+SVG text in all four diagrams scales down proportionally at 375px, reaching ~6px rendered size on comparison table labels. Unreadable. A `.refine()` sprint should address with one of: (a) separate mobile `viewBox` with larger type; (b) HTML/CSS table fallback for comparison tables at mobile; (c) supplementary caption text below each diagram carrying the key takeaway. Candidate for a standalone Diagram Refinement sprint after the Formspree wiring is resolved.
+
+**3. Correct the diagram brand tokens in the spec pack.**
+SM-08 notes a token mismatch: this spec lists Vermillion as `#D64C1E` in the Diagram System section, but the live design system `--color-brand` is `#F15A30`. Builder used `#F15A30` for consistency. Two options for Planner: (a) update this spec's diagram token reference to `#F15A30`; or (b) if `#D64C1E` was intentional as a darker diagram-specific variant, register it as a named token in the design system. It cannot remain as an unregistered raw hex that conflicts with the live token.
+
+**4. Design system regression caught on promotion — no action needed, awareness only.**
+SM-06 shipped with two undefined tokens (`--radius-card`, `--color-surface-light`) that silently degraded the anchor article page: related cards had transparent backgrounds, CTA bar had no border-radius. CSS promotion in SM-08 corrected both. Planner should note that SM-06's test pass did not catch silent CSS failures from undefined tokens — future specs should explicitly verify token existence before accepting a build.
+
+**5. Component library additions this sprint.**
+Five new patterns now in `components/index.md` and available for reuse:
+- `ArtDiagram` — `<figure>` wrapper for inline SVG editorial diagrams (CSS)
+- `ArticleCard` — article grid card, first active use on `insights.html` (CSS)
+- Comparison Table SVG pattern — two-column stub table with vermillion preferred-column border (SVG markup pattern, not CSS)
+- System Stack SVG pattern — horizontal banded diagram with vermillion spine (SVG markup pattern)
+- Line Chart SVG pattern — two crossing lines, vertical leader, centered quote below baseline (SVG markup pattern)
+
+**6. `.art-related-label` / card padding coupling — flag for any future article layout specs.**
+Post-review fix set `padding-left: 32px` on `.art-related-label` to align with `.art-related-card` left padding. These values are now coupled. Any spec that touches the article-related module layout must track both — if card padding changes, the eyebrow padding must follow.

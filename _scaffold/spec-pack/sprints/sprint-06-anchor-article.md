@@ -181,31 +181,31 @@ Typography for long-form reading:
 ## Acceptance Criteria
 
 **CSS Promotions:**
-- [ ] `.arrow-btn--sm` and `.arrow-btn--xs` moved from `insights.html` to `styles.css` and removed from page CSS
-- [ ] `.sr-only` moved from `insights.html` to `styles.css` and removed from page CSS
-- [ ] Both registered/updated in `components/index.md`
-- [ ] `insights.html` verified at 375px and 1280px after removal
+- [x] `.arrow-btn--sm` and `.arrow-btn--xs` moved from `insights.html` to `styles.css` and removed from page CSS
+- [x] `.sr-only` moved from `insights.html` to `styles.css` and removed from page CSS
+- [x] Both registered/updated in `components/index.md`
+- [x] `insights.html` verified at 375px and 1280px after removal
 
 **Copy:**
-- [ ] 1,500–2,500 words
-- [ ] Opens on the scale problem — not on theory or the firm
-- [ ] The thesis stated explicitly
-- [ ] Both proof cases cited with specific operational details
-- [ ] Four pillars referenced with both judgment and process dimensions
-- [ ] Closing ends with a specific, named invitation — not generic CTA
-- [ ] No AI hype — AI appears in service of the argument
-- [ ] No language implying humans are replaced
-- [ ] Economist register throughout — no startup vocabulary
+- [x] 1,500–2,500 words
+- [x] Opens on the scale problem — not on theory or the firm
+- [x] The thesis stated explicitly
+- [x] Both proof cases cited with specific operational details
+- [x] Four pillars referenced with both judgment and process dimensions
+- [x] Closing ends with a specific, named invitation — not generic CTA
+- [x] No AI hype — AI appears in service of the argument
+- [x] No language implying humans are replaced
+- [x] Economist register throughout — no startup vocabulary
 
 **Page:**
-- [ ] Article header uses obsidian canvas with cream type
-- [ ] Body text max-width 720px — reading width, not page width
-- [ ] Pull quote component present and styled
-- [ ] Related articles appear at the bottom
-- [ ] CTA to Contact present
-- [ ] Email capture present
-- [ ] SEO meta tags: title, description, Open Graph, Article schema
-- [ ] Page renders correctly at all breakpoints
+- [x] Article header uses obsidian canvas with cream type
+- [x] Body text max-width 720px — reading width, not page width
+- [x] Pull quote component present and styled
+- [x] Related articles appear at the bottom
+- [x] CTA to Contact present
+- [x] Email capture present
+- [x] SEO meta tags: title, description, Open Graph, Article schema
+- [x] Page renders correctly at all breakpoints
 
 ---
 

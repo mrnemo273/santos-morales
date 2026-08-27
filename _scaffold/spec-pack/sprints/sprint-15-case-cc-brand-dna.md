@@ -1,0 +1,276 @@
+# Sprint 15 — Case Study: Chameleon Collective Brand System
+
+**Spec ID:** SM-15
+**Status:** ready
+**Priority:** 9
+**Builder type:** Website
+**Dependencies:** SM-02R done — `styles.css` and `scripts.js` must exist at project root. SM-04 done — `work.html` must exist; this sprint adds a card to it. Read the `styles.css` token block and `components/index.md` before writing any page CSS.
+**URL:** `/work/teaching-a-brand-to-build-itself` → `work/teaching-a-brand-to-build-itself.html`
+
+---
+
+## The Job
+
+Two things, in this order.
+
+1. **Build the case study detail template.** SM-10 through SM-13 (redacted client, Atlantis, Guinness, Powerade) all need this page type and none of them can start until it exists. This sprint solves the template once, using a real case as the proving ground.
+2. **Ship the Chameleon Collective case study** on that template, and wire it into `work.html`.
+
+The copy is written and locked. It is at `Working Files/case-teaching-a-brand-to-build-itself.md`. Do not rewrite it. If a section will not fit the layout, change the layout — or flag it in Builder Notes and let the Planner adjust the copy.
+
+This is a **system story**, not a project recap. The headline is the problem solved. The format is the same one `work.html` uses throughout: the chaos that existed → the system built → what changed.
+
+---
+
+## Repository State — Read This First
+
+`origin/main` is the source of truth and it is current. Every shipped page — index, how-we-work, about, work, insights, contact, and all three articles — is merged and live at santos-morales.com.
+
+**Do not build from the local working folder.** It lags GitHub. `git fetch origin --prune && git checkout origin/main` (or pull onto a fresh branch) before you write a line, and branch from there.
+
+Note that nav links carry `.html` extensions and there is no `vercel.json`, so clean URLs are not rewritten. This page's own URL is therefore `work/teaching-a-brand-to-build-itself.html`. Match the existing convention — do not introduce extensionless routing for one page.
+
+## Design Constraints — Non-Negotiable
+
+These come from `Project Specs/` and from user decisions recorded across prior sprints. They are not preferences.
+
+- **The Santos-Morales design system governs this page.** Obsidian / cream / vermillion, Helvetica Neue + Inter, canvas-within-page. The subject of this case study is another brand's design system — that brand is **content**, never the page's own styling. Do not import Chameleon Collective's palette, typefaces, or module patterns into the page chrome. Where CC's brand needs to be shown, show it inside a framed exhibit that is clearly a specimen.
+- **No vermillion inside dark containers.** Obsidian sections are cream text only. Muted states use `--color-text-muted-dark` (`#6B6860`). This rule was arrived at over three rejected iterations on `how-we-work.html` — do not relitigate it.
+- **Vertical stacks, not grids, when items sit beside a large heading.** Grids read as compressed next to display type.
+- **No pull quotes inside long-form prose columns.** Pull quotes are section breaks that get their own full-width band, never a floated element interrupting a reading column.
+- **Every value is a token.** No raw hex, no magic numbers. If a value is not in the `styles.css` token block, either use an existing token or propose a new one in Builder Notes.
+- **No new colors and no new typefaces.** Palette and type are locked.
+- **No invented metrics.** Every figure on the page is a count of what was delivered. If a number is not in the copy file, it does not go on the page.
+
+---
+
+## Part A — The Copy
+
+Source: `Working Files/case-teaching-a-brand-to-build-itself.md`
+
+The file is structured section by section in build order and includes the eyebrow, title, deck, meta bar, both pull quotes, the stat bar figures, the SEO title, the meta description, and the GEO keyword targets. It closes with a guardrail check — read it, because it explains why certain phrasings are the way they are.
+
+**Publishing gate:** the client is named. This page must not go live until Chameleon Collective has signed off on the case study and on the specific operational details it discloses. Build it, but flag it in Builder Notes and leave it out of the sitemap until the Planner confirms clearance.
+
+---
+
+## Part B — The Case Study Page Template
+
+This is the reusable structure. Build every section as a named pattern so SM-10 through SM-13 inherit it. Where a section is optional for other cases, it is marked.
+
+### 1. Navigation
+
+Global nav from `styles.css`. Active state on **Work**. Page sits one level deep — all asset, nav, and footer paths take a `../` prefix. Verify every link resolves.
+
+### 2. Case Hero — `.case-hero`
+
+**Canvas:** `.canvas .canvas--dark`. Min-height 480px desktop / 340px mobile. Content anchored to the bottom of the canvas (`justify-content: flex-end`), matching `ArticleHeader` on the Insights template.
+
+- Eyebrow — `.cat-pill`, text: `Case Study — Brand System Built`. Apply `align-self: flex-start` inside the flex column or it stretches to full width (this bit the Insights template; do not repeat it).
+- Title — Helvetica Neue 900, `--type-display-lg`, `--color-text-on-dark`, tracking `-0.04em`.
+- Deck — Inter, `--type-body-lg`, cream at ~70% opacity, max-width 640px. One or two sentences.
+- Meta bar — `.case-meta`, a horizontal row of four label/value pairs: Client, Engagement, Year, Surfaces. Labels in `--type-label-md` uppercase `--color-text-muted-dark`; values in Inter `--type-body-sm` cream. Collapses to a two-column grid at 768px, single column at 480px.
+
+### 3. The Situation — `.case-situation`
+
+**Canvas:** `.canvas .canvas--light`.
+
+Two-column layout, same proportions as the About page's founding-insight section: section label left (`.label .label--vermillion`, text `The Situation`), prose right in a column capped at 640px. Body copy Inter `--type-body-lg`, line-height 1.7, `--color-surface-dark` — **not** vermillion. Vermillion is for headings and accents on cream, not for body text at length.
+
+Left column sticks on desktop (`position: sticky; top: var(--space-20)`), releases below 900px.
+
+### 4. Pull Quote A — `.case-pullquote`
+
+Full-width band on cream. Helvetica Neue 700, `--type-heading-md`, `--color-brand`, centered, max-width 900px, `--border-width` rules top and bottom in `--color-border-strong`, `--space-20` vertical padding.
+
+This is a section break with its own band. It never sits inside a prose column.
+
+### 5. The System Built — `.case-system`
+
+**Canvas:** `.canvas .canvas--light`.
+
+Section heading, then a **vertical numbered stack** of three blocks. Reuse the `.pillar` pattern from `how-we-work.html` — `.pillar-num` in Helvetica Neue 300–400 at `--type-display-stat-sm`, `.pillar-heading` in Helvetica Neue 800 `--type-heading-md` vermillion, `.pillar-body` in Inter `--type-body-lg`.
+
+Three blocks: `01 · The core library`, `02 · The Brand DNA`, `03 · The installable capability`. Full text in the copy file.
+
+A closing single-paragraph coda sits below the stack, set apart by a top border, holding the "the agent is one component, not the system" line.
+
+**Template note:** the number of blocks is not fixed. Other case studies will have two, four, or five. Do not hardcode three.
+
+### 6. The Pattern Language — `.case-patterns` *(optional per case)*
+
+**Canvas:** `.canvas .canvas--light`, `--color-surface-elevated` background to separate it from the section above.
+
+This is the specimen section — the one place Chameleon Collective's own visual language appears. Six cells in `.vgrid .vgrid--3` (two rows of three; collapses to one column at 768px). This grid is permitted because the heading sits above it, not beside it.
+
+Each cell: a short bold title (Helvetica Neue 800, `--type-heading-sm`, vermillion) and two to three lines of Inter body.
+
+**Specimen treatment.** Three of the six cells carry a small visual, rendered in the SM system as a *framed exhibit* — an inset block with a `--border-width` `--color-border` rule and a `--type-label-sm` uppercase caption reading `Specimen — Chameleon Collective`:
+
+- *Five hues, locked* — a row of five square swatches at the CC hex values, hard-edged, no radius, no labels inside the swatches. This is the one place non-SM hex values are allowed on the page, and only inside the exhibit frame.
+- *Sharp corners as signature* — a small square-vs-rounded comparison, drawn in SM tokens.
+- *Monotone modules* — three stacked bands showing the one-wash-per-section rule, drawn in SM tokens.
+
+**Get the CC hex values from the client. Do not approximate them, and do not invent them.** If they are not supplied before build, ship the section as type-only and flag it in Builder Notes — a wrong swatch on a page about color discipline is worse than no swatch.
+
+The remaining three cells are type-only.
+
+### 7. The Turning Point — `.case-turning-point`
+
+**Canvas:** `.canvas .canvas--dark`. This is the argumentative center of the page and it gets the visual weight.
+
+**All cream text. No vermillion anywhere inside this canvas.** Section label `.label .label--cream`. Heading Helvetica Neue 800 `--type-heading-lg` cream. Body Inter `--type-body-lg` cream at ~80%, reading column capped at 720px.
+
+The governance rule — *the Brand DNA is the source of truth. If the code disagrees, the code is what is wrong.* — is set apart: its own block, Helvetica Neue 700 `--type-heading-sm`, cream at full opacity, with a `--border-width` left rule in `--color-border-dark-strong` and `--space-6` left padding. **Not** vermillion, **not** a background fill.
+
+### 8. Pull Quote B — `.case-pullquote`
+
+Same component as Pull Quote A, on cream, immediately following the obsidian section. Placing it on cream is deliberate: it is the one line that gets vermillion, and it cannot get vermillion inside the dark canvas.
+
+### 9. What Changed — `.case-changed`
+
+**Canvas:** `.canvas .canvas--light`.
+
+Section label `What Changed`, then a **vertical stack** of four outcome blocks — not a 2×2 grid. Each block: a bold lead phrase (Helvetica Neue 800, `--type-heading-sm`, vermillion) followed by explanatory Inter body on the same flow. Separated by `--border-width` `--color-border` rules.
+
+### 10. Stat Bar — `.case-stats`
+
+Reuse the Stat Bar pattern established in SM-04. Three stats, Helvetica Neue **weight 400** (light, per `typography.md` — statistics do not use display weights) at `--type-display-stat`, vermillion, with `--type-label-md` uppercase `--color-text-muted` labels beneath.
+
+`20` — Reference files · 3 core rule sets, 4 surfaces, 13 patterns
+`5` — Locked hues · no close-to colors, no gradients
+`1` — Step to load the entire brand
+
+A `--type-meta` footnote beneath the bar: *Figures are counts of the delivered system. No performance metrics are claimed.*
+
+### 11. What's Next — `.case-next` *(optional per case)*
+
+**Canvas:** `.canvas .canvas--light`, `--color-surface-elevated`. Short — two paragraphs, single column, capped at 720px. Present tense. The chain-pattern prototype.
+
+Most case studies will omit this section. Build it so it can be dropped without leaving a layout gap.
+
+### 12. Next Case — `.case-related`
+
+Two cards in `.vgrid .vgrid--2`, same construction as the Insights related-articles grid. Card content: client name, one-line system description, arrow button. Link to sibling case studies; where a detail page does not yet exist, link to `../work.html` and record the placeholder in Builder Notes.
+
+### 13. Closing CTA
+
+`.canvas .canvas--dark .footer-cta`. Heading: *Your brand is probably already written down. The question is whether it can execute.* Button: `Start a Conversation` → `../contact.html`.
+
+### 14. Footer
+
+Global footer from `styles.css`. Paths prefixed `../`.
+
+---
+
+## Part C — Work Index Integration
+
+In `work.html`, add Chameleon Collective to the supporting-cases grid using the existing `.case-client` / `.case-context-tag` / `.case-body` / `.case-changed` card structure.
+
+- **Client:** Chameleon Collective
+- **Context:** A distributed collective of independent practitioners. Work made by many hands, in many tools, usually without a designer present.
+- **System:** A token-backed core library and an executable brand specification — the brand written once, in a form both people and tooling can build from.
+- **What changed:** On-brand output on the first pass, from anyone in the collective.
+- Card links to `work/teaching-a-brand-to-build-itself.html`.
+
+Make the card title a link and add an arrow button. The other three supporting cases are currently unlinked — leave them as they are; SM-10 through SM-13 will link them as each detail page ships.
+
+---
+
+## Part D — Imagery
+
+There is one image asset in the repository (`Images/Breeze_1.png`, unrelated). **This page ships type-first.** Do not source stock imagery and do not generate placeholder graphics.
+
+Where a case study eventually gets photography, `design-language.md` governs: grayscale with `mix-blend-mode: multiply` over the surface color. Leave the hero markup able to take a background image later without restructuring, and note the insertion point in Builder Notes.
+
+The only visuals in this build are the three CSS-drawn specimen exhibits in Section 6, and only if the CC hex values are supplied.
+
+---
+
+## Part E — CSS Architecture
+
+Build all new patterns in the page's `<style>` block for this sprint. **Do not promote to `styles.css` yet** — the SM-06 → SM-08 precedent is that a layout gets promoted when a second page needs it, so the abstraction is tested against two real cases rather than guessed at from one.
+
+Register every new pattern in `components/index.md` under a **Case Study Template** heading, with class lists and a note reading *page-level; promote to `styles.css` Section 15 when SM-10 ships*.
+
+Patterns to register: `CaseHero`, `CaseSituation`, `CasePullquote`, `CaseSystemStack`, `CasePatternGrid`, `CaseSpecimen`, `CaseTurningPoint`, `CaseChanged`, `CaseStats`, `CaseNext`, `CaseRelated`.
+
+---
+
+## Part F — SEO / GEO
+
+- `<title>` and meta description as written in the copy file.
+- Open Graph tags, type `article`. Twitter summary card.
+- JSON-LD: `CreativeWork` or `Article`, with `about` naming the client, `author` Santos-Morales®, and the GEO keyword targets from the copy file.
+- Canonical URL.
+- One `<h1>` — the case title. Section headings are `<h2>`. Blocks inside sections are `<h3>`.
+- Internal links out to `/contact` and at least one Insights article. `The Case for Brand Systems` is the natural link from the "the agent is one component" coda — it is the same argument, made at length.
+
+---
+
+## Acceptance Criteria
+
+**Blocking**
+
+- [ ] Branched from a freshly fetched `origin/main` — not from the stale local working folder
+- [ ] Page builds at `work/teaching-a-brand-to-build-itself.html`; every `../` path resolves
+- [ ] Link to this page uses the `.html` extension, matching every other link on the site
+
+**Design system**
+
+- [ ] Zero raw hex values in page CSS except the CC swatches inside the Section 6 exhibit frame
+- [ ] Zero vermillion inside any obsidian canvas — verified by inspecting every rule scoped under `.canvas--dark`
+- [ ] No new colors and no new typefaces introduced
+- [ ] Sections 5 and 9 are vertical stacks, not grids
+- [ ] Both pull quotes are full-width bands, not floated elements inside prose columns
+- [ ] Stat bar numbers use Helvetica Neue weight 400, not a display weight
+- [ ] Chameleon Collective's brand appears only inside labeled specimen frames, never in page chrome
+
+**Copy**
+
+- [ ] Copy matches `Working Files/case-teaching-a-brand-to-build-itself.md` — no rewrites, no additions
+- [ ] No figure appears on the page that is not in the copy file
+- [ ] No startup vocabulary; no language implying humans are replaced
+- [ ] Santos-Morales is not positioned as an AI firm anywhere on the page
+
+**Structure**
+
+- [ ] All fourteen sections present in order; optional sections (6, 11) removable without layout gaps
+- [ ] Section 5 stack is not hardcoded to three blocks
+- [ ] `work.html` card added and linked
+- [ ] Related-case grid present; placeholder links recorded
+- [ ] CTA to `/contact` present
+
+**Registration**
+
+- [ ] All eleven patterns registered in `components/index.md` with promotion notes
+
+**SEO**
+
+- [ ] Title, meta description, Open Graph, Twitter card, JSON-LD, canonical all present
+- [ ] One `<h1>`; heading hierarchy correct
+- [ ] Internal link to `/contact` and to at least one Insights article
+
+**Verification**
+
+- [ ] Renders correctly at 375px, 768px, and 1280px
+- [ ] Meta bar collapses correctly at both breakpoints
+- [ ] `fade-up` applied to sections short enough to trigger the 8% IntersectionObserver threshold; **omitted** from any canvas tall enough to make 8% unreachable on a 812px mobile viewport (see SM-06 Builder Notes for the arithmetic)
+- [ ] Publishing gate flagged — page excluded from sitemap pending client clearance
+
+---
+
+## Handoff to SM-10 – SM-13
+
+When this sprint closes, the following must be true or those four sprints cannot start:
+
+1. The template's section list is documented in `components/index.md`, with each section marked required or optional.
+2. Section 5's stack accepts a variable number of blocks.
+3. The specimen-frame pattern is generalized — any case study that needs to show a client's visual language uses the same frame and caption.
+4. Promotion to `styles.css` Section 15 is queued as the first task of SM-10, not deferred again.
+
+---
+
+## Builder Notes
+
+*(Builder fills this in. Sections: Decisions · Deviations · Patterns established · Blockers · Test results · Handoff · Artifact.)*

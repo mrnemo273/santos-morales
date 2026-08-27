@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Aids — Santos-Morales® Working Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --v:       #F15A30;
+      --c:       #EDEBD8;
+      --o:       #1A1714;
+      --o2:      #242220;
+      --t:       #A29F8B;
+      --fn-disp: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --fn-body: "Inter", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--o2);
+      font-family: var(--fn-body);
+      color: var(--c);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ───────────────────────────────────── */
+    .wf-header {
+      background: var(--o);
+      border-bottom: 1px solid rgba(237,235,216,0.08);
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wf-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--v);
+    }
+    .wf-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(237,235,216,0.15);
+    }
+    .wf-title {
+      font-family: var(--fn-disp);
+      font-size: 15px;
+      font-weight: 800;
+      color: rgba(237,235,216,0.5);
+    }
+
+    /* ── CONTENT ──────────────────────────────────── */
+    .wf-content {
+      padding: 64px 48px 120px;
+      max-width: 1040px;
+    }
+
+    /* ── DIAGRAM BLOCK ────────────────────────────── */
+    .diagram-block {
+      margin-bottom: 100px;
+    }
+
+    .diagram-meta {
+      margin-bottom: 28px;
+    }
+
+    .diagram-id {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--v);
+      margin-bottom: 10px;
+    }
+
+    .diagram-name {
+      font-family: var(--fn-disp);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--c);
+      margin-bottom: 8px;
+    }
+
+    .diagram-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--t);
+      max-width: 480px;
+    }
+
+    /* ── CANVAS ───────────────────────────────────── */
+    .diagram-canvas {
+      background: var(--o);
+      border-radius: 20px;
+      padding: 64px 72px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* noise texture overlay */
+    .diagram-canvas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      border-radius: 20px;
+    }
+
+    .diagram-canvas svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* ── ANIMATIONS ───────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+
+      .line-cost {
+        animation: drawLine 1.8s cubic-bezier(0.19, 1, 0.22, 1) 0.3s both;
+      }
+      .line-judgment {
+        animation: drawLine 1.8s cubic-bezier(0.19, 1, 0.22, 1) 0.5s both;
+      }
+      .intersection-pulse {
+        animation: pulseRing 1.6s ease-out 1.6s both;
+      }
+      .intersection-dot {
+        animation: dotIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) 1.5s both;
+      }
+      .chart-label {
+        animation: labelIn 0.6s ease 1.6s both;
+      }
+      .now-line {
+        animation: labelIn 0.4s ease 1.4s both;
+      }
+
+      @keyframes drawLine {
+        from { stroke-dashoffset: var(--path-len, 1200); }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes dotIn {
+        from { opacity: 0; transform: scale(0); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes pulseRing {
+        0%   { opacity: 0.5; }
+        100% { opacity: 0; }
+      }
+      @keyframes labelIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="wf-header">
+    <span class="wf-label">Working Files</span>
+    <div class="wf-divider"></div>
+    <span class="wf-title">Visual Aids &amp; Diagrams</span>
+  </header>
+
+  <main class="wf-content">
+
+    <!-- ── D-01: THE VALUE SHIFT ─────────────────── -->
+    <div class="diagram-block">
+      <div class="diagram-meta">
+        <div class="diagram-id">D-01 — Homepage Hero</div>
+        <h2 class="diagram-name">The Value Shift</h2>
+        <p class="diagram-desc">When the cost of production collapsed, the value of judgment moved up. Makes the hero argument visible — the crossing point is the moment everything changed.</p>
+      </div>
+
+      <div class="diagram-canvas">
+        <svg id="chart-01"
+             viewBox="0 0 880 420"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-label="Chart showing the inverse relationship between cost of production and value of judgment over time">
+
+          <defs>
+
+            <!-- Cost line gradient: visible (left/high) → faded (right/low) -->
+            <linearGradient id="gradCost" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#EDEBD8" stop-opacity="0.75"/>
+              <stop offset="45%"  stop-color="#EDEBD8" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#EDEBD8" stop-opacity="0.18"/>
+            </linearGradient>
+
+            <!-- Judgment line gradient: faded (left/low) → prominent (right/high) -->
+            <linearGradient id="gradJudgment" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#EDEBD8" stop-opacity="0.18"/>
+              <stop offset="55%"  stop-color="#EDEBD8" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#EDEBD8" stop-opacity="0.92"/>
+            </linearGradient>
+
+          </defs>
+
+          <!-- ── BASELINE ── -->
+          <line x1="80" y1="368" x2="800" y2="368"
+                stroke="#EDEBD8" stroke-opacity="0.07" stroke-width="1"/>
+
+          <!-- ── "NOW" VERTICAL MARKER ── -->
+          <g class="now-line">
+            <line x1="440" y1="52" x2="440" y2="368"
+                  stroke="#F15A30" stroke-opacity="0.15" stroke-width="1"
+                  stroke-dasharray="3 6"/>
+          </g>
+
+          <!-- ── COST OF PRODUCTION ──────────────── -->
+          <!-- From high-left (80, 64) through crossing (440, 206) to low-right (800, 356) -->
+          <path id="path-cost"
+                class="line-cost"
+                d="M 80 64
+                   C 210 78, 350 185, 440 206
+                   C 535 228, 672 335, 800 356"
+                fill="none"
+                stroke="url(#gradCost)"
+                stroke-width="1.5"
+                stroke-linecap="round"/>
+
+          <!-- ── VALUE OF JUDGMENT ───────────────── -->
+          <!-- From low-left (80, 356) through crossing (440, 206) to high-right (800, 64) -->
+          <path id="path-judgment"
+                class="line-judgment"
+                d="M 80 356
+                   C 210 340, 350 225, 440 206
+                   C 535 185, 672 85, 800 64"
+                fill="none"
+                stroke="url(#gradJudgment)"
+                stroke-width="1.5"
+                stroke-linecap="round"/>
+
+          <!-- ── INTERSECTION POINT ──────────────── -->
+          <circle class="intersection-pulse"
+                  cx="440" cy="206" r="5"
+                  fill="none"
+                  stroke="#F15A30"
+                  stroke-width="1"
+                  stroke-opacity="0.5"/>
+          <circle class="intersection-pulse"
+                  cx="440" cy="206" r="14"
+                  fill="none"
+                  stroke="#F15A30"
+                  stroke-width="0.5"
+                  stroke-opacity="0.3"
+                  style="animation-delay: 1.7s"/>
+          <circle class="intersection-dot"
+                  cx="440" cy="206" r="4.5"
+                  fill="#F15A30"
+                  style="transform-origin: 440px 206px"/>
+
+          <!-- ── LABELS ──────────────────────────── -->
+
+          <!-- THEN / NOW axis labels -->
+          <text class="chart-label"
+                x="80" y="392"
+                font-family="Inter, sans-serif"
+                font-size="10" font-weight="600"
+                fill="#EDEBD8" fill-opacity="0.2"
+                text-anchor="middle"
+                letter-spacing="0.08em">THEN</text>
+
+          <text class="chart-label"
+                x="440" y="392"
+                font-family="Inter, sans-serif"
+                font-size="10" font-weight="600"
+                fill="#F15A30" fill-opacity="0.75"
+                text-anchor="middle"
+                letter-spacing="0.08em">NOW</text>
+
+          <!-- Right-end line labels -->
+          <text class="chart-label"
+                x="812" y="64"
+                font-family="Inter, sans-serif"
+                font-size="12" font-weight="600"
+                fill="#EDEBD8" fill-opacity="0.88"
+                dominant-baseline="middle">Value of judgment ↑</text>
+
+          <text class="chart-label"
+                x="812" y="356"
+                font-family="Inter, sans-serif"
+                font-size="12" font-weight="400"
+                fill="#EDEBD8" fill-opacity="0.28"
+                dominant-baseline="middle">Cost of production ↓</text>
+
+          <!-- Left-start state labels -->
+          <text class="chart-label"
+                x="68" y="64"
+                font-family="Inter, sans-serif"
+                font-size="12" font-weight="400"
+                fill="#EDEBD8" fill-opacity="0.3"
+                dominant-baseline="middle"
+                text-anchor="end">Cost of production ↑</text>
+
+          <text class="chart-label"
+                x="68" y="356"
+                font-family="Inter, sans-serif"
+                font-size="12" font-weight="400"
+                fill="#EDEBD8" fill-opacity="0.15"
+                dominant-baseline="middle"
+                text-anchor="end">Value of judgment ↓</text>
+
+        </svg>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Set actual path lengths for pixel-perfect line draw animation
+    ['path-cost', 'path-judgment'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const len = el.getTotalLength();
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      el.style.setProperty('--path-len', len);
+    });
+  </script>
+
+</body>
+</html>

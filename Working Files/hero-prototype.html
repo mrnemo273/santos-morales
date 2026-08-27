@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Prototype — Santos-Morales® Working Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────── */
+    :root {
+      --v:         #F15A30;
+      --v-hover:   #D94B26;
+      --c:         #EDEBD8;
+      --o:         #1A1714;
+      --t:         #A29F8B;
+      --fn-disp:   "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --fn-body:   "Inter", sans-serif;
+      --ease-quint: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--v);
+      font-family: var(--fn-body);
+      -webkit-font-smoothing: antialiased;
+      padding: 2vw;
+      min-height: 100vh;
+    }
+
+    /* ── WORKING FILE LABEL ──────────────────────── */
+    .wf-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(237,235,216,0.4);
+      padding: 0 0 16px;
+      display: block;
+    }
+
+    /* ── HERO CANVAS ─────────────────────────────── */
+    .hero {
+      background: var(--o);
+      border-radius: 24px;
+      padding: 96px 72px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* noise texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.028;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      border-radius: 24px;
+    }
+
+    /* ── TOP ROW: (headline + sub) left, CTAs right */
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 56px;
+      align-items: start;
+      margin-bottom: 52px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-headline {
+      font-family: var(--fn-disp);
+      font-size: clamp(38px, 4.2vw, 68px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--c);
+      margin-bottom: 24px;
+    }
+
+    /* Key phrase highlight */
+    .hero-headline em {
+      font-style: normal;
+      color: var(--v);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-top: 8px;
+    }
+
+    .hero-sub {
+      font-family: var(--fn-body);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.72;
+      color: rgba(237,235,216,0.62);
+      margin-top: 20px;
+      max-width: 540px;
+    }
+
+    .btn-primary {
+      background: var(--v);
+      color: var(--c);
+      font-family: var(--fn-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--v-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(237,235,216,0.75);
+      font-family: var(--fn-body);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid rgba(237,235,216,0.2);
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(237,235,216,0.45);
+      color: var(--c);
+    }
+
+    .hero-chart {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(237,235,216,0.1);
+      border-bottom: 1px solid rgba(237,235,216,0.1);
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .hero-chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* ── CHART FIGURE LABEL ─────────────────────── */
+    .chart-figure-label {
+      font-family: var(--fn-body);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(237,235,216,0.28);
+      margin-bottom: 14px;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+
+      .hero-headline {
+        animation: fadeUp 0.9s var(--ease-quint) 0.1s both;
+      }
+      .hero-sub {
+        animation: fadeUp 0.9s var(--ease-quint) 0.3s both;
+      }
+      .hero-ctas {
+        animation: fadeUp 0.9s var(--ease-quint) 0.5s both;
+      }
+      .hero-chart {
+        animation: fadeUp 0.9s var(--ease-quint) 0.25s both;
+      }
+
+      .hero-area-cost     { animation: fadeIn 0.8s ease 0.6s both; }
+      .hero-area-judgment { animation: fadeIn 0.8s ease 0.8s both; }
+
+      .hero-line-cost {
+        animation: drawLine 2s var(--ease-quint) 0.5s both;
+      }
+      .hero-line-judgment {
+        animation: drawLine 2s var(--ease-quint) 0.7s both;
+      }
+      .hero-now-line {
+        animation: fadeIn 0.4s ease 1.3s both;
+      }
+      .hero-dot {
+        animation: dotPop 0.5s var(--ease-quint) 1.4s both;
+        transform-origin: 510px 138px;
+      }
+      .hero-pulse-1 {
+        animation: pulseOut 1.6s ease-out 1.5s both;
+        transform-origin: 510px 138px;
+      }
+      .hero-pulse-2 {
+        animation: pulseOut 1.6s ease-out 1.7s both;
+        transform-origin: 510px 138px;
+      }
+      .hero-chart-label {
+        animation: fadeIn 0.6s ease 1.5s both;
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes drawLine {
+        from { stroke-dashoffset: var(--len, 900); }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes dotPop {
+        from { opacity: 0; transform: scale(0); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes pulseOut {
+        0%   { opacity: 0.6; transform: scale(1); }
+        100% { opacity: 0;   transform: scale(4); }
+      }
+
+    }
+
+    /* ── MOBILE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      body { padding: 3vw; }
+      .hero { padding: 56px 36px 52px; }
+      .hero-top { grid-template-columns: 1fr; gap: 28px; }
+      .hero-ctas { flex-direction: row; flex-wrap: wrap; }
+      .hero-headline { font-size: clamp(32px, 7vw, 52px); }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 44px 24px 44px; }
+      .hero-headline { font-size: clamp(28px, 9vw, 44px); }
+      .hero-sub { font-size: 15px; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <span class="wf-label">Working Files — Hero Prototype</span>
+
+  <section class="hero">
+
+    <!-- Top: (headline + sub) left, CTAs right -->
+    <div class="hero-top">
+      <div class="hero-left">
+        <h1 class="hero-headline">
+          The value of <em>judgment</em> went up the moment the cost of production went down.
+        </h1>
+        <p class="hero-sub">
+          When content is effectively unlimited, someone still has to know which of the hundred generated concepts is right for the brand. That knowledge, in most organizations, lives in a small number of people. When they're not in the room, the work shows it.
+        </p>
+      </div>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">See how we work →</a>
+        <a href="#" class="btn-ghost">View our work →</a>
+      </div>
+    </div>
+
+    <!-- Chart: full width -->
+    <div class="hero-chart">
+
+        <!-- Figure label (reference-style) -->
+        <p class="chart-figure-label">Fig. 01 — Cost of Production vs. Value of Judgment</p>
+
+        <svg id="hero-chart"
+             viewBox="-72 0 1152 268"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+          <defs>
+            <!-- Cost hatch: / direction — cream -->
+            <pattern id="hatchCost" patternUnits="userSpaceOnUse" width="8" height="8"
+                     patternTransform="rotate(-45)">
+              <line x1="0" y1="0" x2="0" y2="8"
+                    stroke="#EDEBD8" stroke-width="1" stroke-opacity="0.22"/>
+            </pattern>
+
+            <!-- Judgment hatch: \ direction — orange (same 8px = perfect crosshatch in overlap) -->
+            <pattern id="hatchJudgment" patternUnits="userSpaceOnUse" width="8" height="8"
+                     patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8"
+                    stroke="#F15A30" stroke-width="1" stroke-opacity="0.2"/>
+            </pattern>
+          </defs>
+
+          <!-- ── AREA FILLS ─────────────────────────────
+               Chart x: 20 → 1000. Intersection at (510, 138).
+               Both fill from curve down to baseline (y=250).
+               Cost: tall left, shrinks right.
+               Judgment: thin left, grows right.
+               Overlap at center = crosshatch zone.
+          ──────────────────────────────────────────────── -->
+
+          <path class="hero-area-cost"
+                d="M 20 30
+                   C 210 46, 390 120, 510 138
+                   C 628 156, 840 226, 1000 242
+                   L 1000 250 L 20 250 Z"
+                fill="#EDEBD8" fill-opacity="0.05"/>
+
+          <path class="hero-area-judgment"
+                d="M 20 242
+                   C 210 226, 390 156, 510 138
+                   C 628 120, 840 46, 1000 30
+                   L 1000 250 L 20 250 Z"
+                fill="url(#hatchJudgment)"/>
+
+          <!-- ── BASELINE ──────────────────────────────── -->
+          <line x1="20" y1="250" x2="1000" y2="250"
+                stroke="#EDEBD8" stroke-opacity="0.12" stroke-width="1"
+                stroke-dasharray="2 5"/>
+
+          <!-- ── NOW MARKER ───────────────────────────── -->
+          <line class="hero-now-line"
+                x1="510" y1="8" x2="510" y2="250"
+                stroke="#F15A30" stroke-opacity="0.18" stroke-width="1"
+                stroke-dasharray="3 5"/>
+
+          <!-- ── STROKES ───────────────────────────────── -->
+
+          <path id="hPathCost" class="hero-line-cost"
+                d="M 20 30
+                   C 210 46, 390 120, 510 138
+                   C 628 156, 840 226, 1000 242"
+                fill="none"
+                stroke="#EDEBD8" stroke-opacity="0.75"
+                stroke-width="1.5" stroke-linecap="round"/>
+
+          <path id="hPathJudgment" class="hero-line-judgment"
+                d="M 20 242
+                   C 210 226, 390 156, 510 138
+                   C 628 120, 840 46, 1000 30"
+                fill="none"
+                stroke="#F15A30"
+                stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- ── INTERSECTION ──────────────────────────── -->
+          <circle class="hero-pulse-1"
+                  cx="510" cy="138" r="6"
+                  fill="none" stroke="#F15A30" stroke-width="1" stroke-opacity="0.5"/>
+          <circle class="hero-pulse-2"
+                  cx="510" cy="138" r="6"
+                  fill="none" stroke="#F15A30" stroke-width="0.5" stroke-opacity="0.3"/>
+          <circle class="hero-dot"
+                  cx="510" cy="138" r="4" fill="#F15A30"/>
+
+          <!-- ── LABELS ────────────────────────────────── -->
+          <g class="hero-chart-label" font-family="Inter, sans-serif">
+
+            <!-- Left: names aligned to line starts -->
+            <text x="14" y="30"
+                  font-size="10" font-weight="500"
+                  fill="#EDEBD8" fill-opacity="0.55"
+                  text-anchor="end" dominant-baseline="middle">Cost</text>
+
+            <text x="14" y="242"
+                  font-size="10" font-weight="600"
+                  fill="#F15A30"
+                  text-anchor="end" dominant-baseline="middle">Judgment</text>
+
+            <!-- Right: arrows aligned to line ends -->
+            <text x="1007" y="30"
+                  font-size="12" font-weight="600"
+                  fill="#F15A30" dominant-baseline="middle">↑</text>
+
+            <text x="1007" y="242"
+                  font-size="12" font-weight="400"
+                  fill="#EDEBD8" fill-opacity="0.45"
+                  dominant-baseline="middle">↓</text>
+
+            <!-- x-axis: THEN / NOW / FUTURE -->
+            <text x="20" y="264"
+                  font-size="9" font-weight="600"
+                  fill="#EDEBD8" fill-opacity="0.2"
+                  letter-spacing="0.1em">THEN</text>
+
+            <text x="510" y="264"
+                  font-size="9" font-weight="600"
+                  fill="#F15A30" fill-opacity="0.75"
+                  text-anchor="middle"
+                  letter-spacing="0.1em">NOW</text>
+
+            <text x="1000" y="264"
+                  font-size="9" font-weight="600"
+                  fill="#EDEBD8" fill-opacity="0.2"
+                  text-anchor="end"
+                  letter-spacing="0.1em">FUTURE</text>
+
+          </g>
+
+        </svg>
+
+    </div><!-- /hero-chart -->
+
+  </section>
+
+  <script>
+    // Draw-in animation: set actual path lengths
+    [
+      { id: 'hPathCost',     el: null },
+      { id: 'hPathJudgment', el: null }
+    ].forEach(item => {
+      item.el = document.getElementById(item.id);
+      if (!item.el) return;
+      const len = item.el.getTotalLength();
+      item.el.style.strokeDasharray = len;
+      item.el.style.strokeDashoffset = len;
+      item.el.style.setProperty('--len', len);
+    });
+  </script>
+
+</body>
+</html>

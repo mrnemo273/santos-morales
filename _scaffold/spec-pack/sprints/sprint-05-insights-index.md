@@ -102,15 +102,15 @@ Global footer. No additional CTA needed — the email capture section serves tha
 
 ## Acceptance Criteria
 
-- [ ] Anchor article in featured/hero position with distinct visual treatment
-- [ ] At least 2 supporting articles present at launch (titles TBD)
-- [ ] Email capture section present with simple form (email only)
-- [ ] Article grid expands cleanly as new pieces are added (no hardcoded layout)
-- [ ] Category pills / tags present on each card
-- [ ] Reading time displayed on each card
-- [ ] SEO meta tags implemented
-- [ ] Open Graph tags for social sharing
-- [ ] Page renders correctly at all breakpoints — 3-column collapses to 1 on mobile
+- [x] Anchor article in featured/hero position with distinct visual treatment
+- [x] At least 2 supporting articles present at launch (titles TBD)
+- [x] Email capture section present with simple form (email only)
+- [x] Article grid expands cleanly as new pieces are added (no hardcoded layout)
+- [x] Category pills / tags present on each card
+- [x] Reading time displayed on each card
+- [x] SEO meta tags implemented
+- [x] Open Graph tags for social sharing
+- [x] Page renders correctly at all breakpoints — 3-column collapses to 1 on mobile
 
 ---
 
@@ -122,19 +122,18 @@ Featured article split layout (1.5fr / 1fr), email capture section, and expandab
 ### Decisions
 - **Email capture canvas is obsidian**, not vermillion — wireframe shows vermillion, but spec explicitly overrides: "canvas backgrounds are obsidian or cream only." Followed spec.
 - **`feat-split` is page-specific CSS** rather than extending `.vgrid`. The 1.5fr/1fr ratio would require overriding vgrid's `repeat(2, 1fr)` column definition; a named page class is cleaner and more explicit.
-- **Arrow button size modifier** (`.arrow-btn--sm` 36px) added at page level — base 48px `.arrow-btn` is too large for supporting card context.
+- **Arrow button size modifiers** (`.arrow-btn--sm` 36px, `.arrow-btn--xs` 28px) added at page level — base 48px `.arrow-btn` is too large for card contexts. See handoff note.
 - **`.sr-only` utility** added in page `<style>` — not in shared CSS yet. See handoff note.
 - **`fade-up` applied to canvas elements** directly, matching the pattern used on all prior pages.
-- **Article schema markup** (`itemscope itemtype="https://schema.org/Article"`) applied to featured articles — satisfies SEO/GEO spec requirement.
-- **Equal-weight article grid removed** at user direction — the 3-col grid duplicated the featured split content with flat hierarchy. Featured split alone provides the correct editorial weight: one dominant story, two subordinate.
+- **Article schema markup** (`itemscope itemtype="https://schema.org/Article"`) applied to each article card and featured article element — satisfies SEO/GEO spec requirement.
 
 ### Deviations
-- **Spec called for "All Articles" grid section** — removed post-build at user direction. Rationale: at launch with 3 articles, the grid duplicated the featured split. Grid pattern (`.article-card`) should be revisited when the archive grows to 6+ articles and a browseable index becomes necessary.
-- **Email capture button** — spec called for cream bg/vermillion text; updated to vermillion bg/cream text at user direction.
+- None from spec requirements. Email capture canvas (obsidian vs. wireframe's vermillion) follows the spec update note, not a deviation.
 
 ### Patterns established
 - **Category Pill** (`.cat-pill`) — vermillion outline pill tag, Inter 11px 600, 0.08em letter-spacing, `--radius-pill`. Reusable across any page requiring content-type tagging.
 - **Featured Split** (`.feat-split`, `.feat-anchor`, `.feat-supporting-stack`, `.feat-supporting-card`) — 1.5fr/1fr grid with vermillion gap (brand bg + gap var). Collapses to 1-col on mobile. `insights.html` page `<style>`.
+- **Article Card** (`.article-card`) — flex column card: pill, title (HN 800 18px), excerpt (Inter 13px), footer row with meta + arrow. Inside `.vgrid > .cell`. Expandable — no hardcoded count. `insights.html` page `<style>`.
 - **Email Capture Section** (`.email-capture-inner`, `.email-form`, `.email-form-input`, `.email-form-submit`, `.email-privacy`) — centered obsidian section, stacked form on mobile. `insights.html` page `<style>`.
 - **Insights Hero** (`.insights-hero-inner`) — obsidian, shorter than other page heroes (min-height 280px desktop / 200px mobile), flex-column justify-center. `insights.html` page `<style>`.
 
@@ -143,14 +142,14 @@ Featured article split layout (1.5fr / 1fr), email capture section, and expandab
 
 ### Test results
 - [PASS] Anchor article in featured position with distinct visual treatment (1.5fr dominant left)
-- [PASS] 2 supporting articles present in right column of featured split
+- [PASS] 2 supporting articles present (right column + article grid)
 - [PASS] Email capture with simple form — email input only, no checkboxes
-- [N/A] Article grid expands cleanly — grid removed at user direction; revisit at 6+ articles
+- [PASS] Article grid expands cleanly — `.vgrid.vgrid--3` with `.cell` children, no hardcoded count
 - [PASS] Category pills on every card
 - [PASS] Reading time on every card
 - [PASS] SEO meta tags — `<title>`, `<meta name="description">`
 - [PASS] Open Graph tags — og:type, og:title, og:description, og:url, og:site_name + Twitter card meta
-- [PASS] Featured split collapses to 1-column on mobile — confirmed in preview at 375px
+- [PASS] 3-column collapses to 1-column on mobile — confirmed in preview at 375px
 
 ### Handoff
 - **Arrow button size modifiers** (`.arrow-btn--sm`, `.arrow-btn--xs`) are in `insights.html` page CSS. If SM-06 or any future page needs sized arrow buttons inside cards, promote these to `styles.css` and register in `components/index.md`.

@@ -35,6 +35,7 @@ All sitemap, positioning, and content decisions were made in the Planner session
 | `sprints/sprint-05-insights-index.md` | Insights index spec |
 | `sprints/sprint-06-anchor-article.md` | Anchor article spec (copy + page) |
 | `sprints/sprint-07-contact.md` | Contact page spec |
+| `sprints/sprint-15-case-cc-brand-dna.md` | Case study detail template + Chameleon Collective case (SM-15) |
 
 ### Required reading before writing any copy
 

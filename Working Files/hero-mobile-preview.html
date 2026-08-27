@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero V1 — Mobile Preview — Santos-Morales® Working Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --v: #F15A30; --v-hover: #D94B26;
+      --c: #EDEBD8; --o: #1A1714; --t: #A29F8B;
+      --fn-disp: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --fn-body: "Inter", sans-serif;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── FRAME ───────────────────────────────────── */
+    body {
+      background: #111;
+      font-family: var(--fn-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px;
+      gap: 32px;
+    }
+
+    .frame-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(237,235,216,0.3);
+      width: 100%;
+      max-width: 430px;
+    }
+
+    /* ── PHONE SHELL ─────────────────────────────── */
+    .phone-shell {
+      width: 390px;
+      background: var(--v);
+      border-radius: 48px;
+      padding: 16px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 32px 80px rgba(0,0,0,0.7),
+        0 8px 24px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    /* notch pill */
+    .phone-shell::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 34px;
+      background: #111;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      background: var(--v);
+      border-radius: 36px;
+      overflow: hidden;
+      /* scrollable so you can preview full content */
+      max-height: 760px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .phone-screen::-webkit-scrollbar { display: none; }
+
+    /* ── STATUS BAR SPACER ───────────────────────── */
+    .status-bar {
+      height: 54px; /* space for notch */
+      flex-shrink: 0;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px 16px;
+    }
+
+    .nav-logo {
+      font-family: var(--fn-disp);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--c);
+    }
+
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: rgba(237,235,216,0.7);
+      border-radius: 1px;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      background: var(--o);
+      border-radius: 20px;
+      margin: 0 8px 8px;
+      padding: 48px 28px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* noise */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.028; mix-blend-mode: screen; pointer-events: none; border-radius: 20px;
+    }
+
+    /* stacked layout */
+    .hero-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── TEXT ────────────────────────────────────── */
+    .hero-headline {
+      font-family: var(--fn-disp);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--c);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--v);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(237,235,216,0.58);
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .btn-primary {
+      background: var(--v);
+      color: var(--c);
+      font-family: var(--fn-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(237,235,216,0.7);
+      font-family: var(--fn-body);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid rgba(237,235,216,0.18);
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* ── CHART ───────────────────────────────────── */
+    .hero-chart {
+      position: relative;
+    }
+
+    .hero-chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-caption {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-caption-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 500;
+      font-family: var(--fn-body);
+      color: rgba(237,235,216,0.32);
+      letter-spacing: 0.04em;
+    }
+
+    .chart-caption-item.is-rising {
+      color: rgba(237,235,216,0.7);
+    }
+
+    .caption-swatch {
+      width: 20px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-headline { animation: fadeUp 0.9s var(--ease) 0.1s both; }
+      .hero-sub      { animation: fadeUp 0.9s var(--ease) 0.3s both; }
+      .hero-ctas     { animation: fadeUp 0.9s var(--ease) 0.5s both; }
+      .hero-chart    { animation: fadeUp 0.9s var(--ease) 0.25s both; }
+
+      .hero-line-cost     { animation: drawLine 2s var(--ease) 0.5s both; }
+      .hero-line-judgment { animation: drawLine 2s var(--ease) 0.7s both; }
+      .hero-now-line      { animation: fadeIn 0.4s ease 1.3s both; }
+      .hero-dot           { animation: dotPop 0.5s var(--ease) 1.4s both; transform-origin: 296px 168px; }
+      .hero-pulse-1       { animation: pulseOut 1.6s ease-out 1.5s both; transform-origin: 296px 168px; }
+      .hero-pulse-2       { animation: pulseOut 1.6s ease-out 1.7s both; transform-origin: 296px 168px; }
+      .hero-chart-label   { animation: fadeIn 0.6s ease 1.5s both; }
+      .chart-caption      { animation: fadeIn 0.6s ease 1.6s both; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes drawLine {
+        from { stroke-dashoffset: var(--len, 900); }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes dotPop {
+        from { opacity: 0; transform: scale(0); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes pulseOut {
+        0%   { opacity: 0.6; transform: scale(1); }
+        100% { opacity: 0;   transform: scale(4); }
+      }
+    }
+
+    /* ── ANNOTATION STRIP ────────────────────────── */
+    .annotation {
+      width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .annotation-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(237,235,216,0.3);
+      margin-bottom: 4px;
+    }
+
+    .annotation-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .ann-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--v);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .annotation-row p {
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(237,235,216,0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frame-label">Working Files — Hero V1: Mobile Preview (390px / iPhone)</div>
+
+  <!-- Phone shell -->
+  <div class="phone-shell">
+    <div class="phone-screen">
+
+      <!-- Status bar spacer (space for notch) -->
+      <div class="status-bar"></div>
+
+      <!-- Nav -->
+      <nav class="nav">
+        <div class="nav-logo">Santos-Morales®</div>
+        <div class="nav-hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-stack">
+
+          <!-- Text first on mobile -->
+          <div class="hero-text">
+            <h1 class="hero-headline">
+              The value of <em>judgment</em> went up the moment the cost of production went down.
+            </h1>
+            <p class="hero-sub">
+              When content is effectively unlimited, someone still has to know which of the hundred generated concepts is right for the brand. That knowledge, in most organizations, lives in a small number of people. When they're not in the room, the work shows it.
+            </p>
+            <div class="hero-ctas">
+              <a href="#" class="btn-primary">See how we work →</a>
+              <a href="#" class="btn-ghost">View our work →</a>
+            </div>
+          </div>
+
+          <!-- Chart second -->
+          <div class="hero-chart">
+            <svg id="hero-chart-m"
+                 viewBox="0 0 480 280"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+              <defs>
+                <!-- V4-style wider gradient feel on the V1 layout -->
+                <linearGradient id="mGradCost" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%"   stop-color="#EDEBD8" stop-opacity="0.70"/>
+                  <stop offset="42%"  stop-color="#EDEBD8" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#EDEBD8" stop-opacity="0.12"/>
+                </linearGradient>
+                <linearGradient id="mGradJudgment" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%"   stop-color="#EDEBD8" stop-opacity="0.12"/>
+                  <stop offset="58%"  stop-color="#EDEBD8" stop-opacity="0.50"/>
+                  <stop offset="100%" stop-color="#EDEBD8" stop-opacity="0.88"/>
+                </linearGradient>
+                <!-- V4-style explicit ellipse glow -->
+                <radialGradient id="mGlow" cx="240" cy="152" r="160" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%"   stop-color="#F15A30" stop-opacity="0.12"/>
+                  <stop offset="60%"  stop-color="#F15A30" stop-opacity="0.04"/>
+                  <stop offset="100%" stop-color="#F15A30" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Ellipse glow (V4 technique) -->
+              <ellipse cx="240" cy="152" rx="180" ry="120" fill="url(#mGlow)"/>
+
+              <!-- Axis lines (V4 technique) -->
+              <line x1="20" y1="252" x2="460" y2="252"
+                    stroke="#EDEBD8" stroke-opacity="0.06" stroke-width="1"/>
+              <line x1="20" y1="28" x2="460" y2="28"
+                    stroke="#EDEBD8" stroke-opacity="0.04" stroke-width="1"/>
+
+              <!-- NOW vertical marker -->
+              <line class="hero-now-line"
+                    x1="240" y1="22" x2="240" y2="252"
+                    stroke="#F15A30" stroke-opacity="0.18" stroke-width="1"
+                    stroke-dasharray="3 5"/>
+
+              <!-- Cost: high-left → low-right through (240, 152) -->
+              <path id="mPathCost" class="hero-line-cost"
+                    d="M 20 38
+                       C 90 50, 168 128, 240 152
+                       C 312 175, 400 222, 460 238"
+                    fill="none"
+                    stroke="url(#mGradCost)"
+                    stroke-width="1.5"
+                    stroke-dasharray="5 5"
+                    stroke-linecap="round"/>
+
+              <!-- Judgment: low-left → high-right through (240, 152) -->
+              <path id="mPathJudgment" class="hero-line-judgment"
+                    d="M 20 238
+                       C 90 222, 168 172, 240 152
+                       C 312 130, 400 58, 460 38"
+                    fill="none"
+                    stroke="url(#mGradJudgment)"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+
+              <!-- Intersection pulse rings -->
+              <circle class="hero-pulse-1"
+                      cx="240" cy="152" r="6"
+                      fill="none" stroke="#F15A30" stroke-width="1" stroke-opacity="0.5"/>
+              <circle class="hero-pulse-2"
+                      cx="240" cy="152" r="6"
+                      fill="none" stroke="#F15A30" stroke-width="0.5" stroke-opacity="0.3"/>
+
+              <!-- Intersection dot -->
+              <circle class="hero-dot"
+                      cx="240" cy="152" r="4.5"
+                      fill="#F15A30"/>
+
+              <!-- THEN / NOW labels -->
+              <g class="hero-chart-label" font-family="Inter, sans-serif">
+                <text x="20" y="268"
+                      font-size="9" font-weight="600"
+                      fill="#EDEBD8" fill-opacity="0.2"
+                      letter-spacing="0.1em">THEN</text>
+                <text x="240" y="268"
+                      font-size="9" font-weight="600"
+                      fill="#F15A30" fill-opacity="0.7"
+                      text-anchor="middle"
+                      letter-spacing="0.1em">NOW</text>
+              </g>
+
+            </svg>
+
+            <div class="chart-caption">
+              <div class="chart-caption-item">
+                <div class="caption-swatch"></div>
+                Cost of production ↓
+              </div>
+              <div class="chart-caption-item is-rising">
+                <div class="caption-swatch"></div>
+                Value of judgment ↑
+              </div>
+            </div>
+
+          </div><!-- /chart -->
+
+        </div><!-- /stack -->
+      </section>
+
+    </div><!-- /screen -->
+  </div><!-- /phone -->
+
+  <!-- Annotations -->
+  <div class="annotation">
+    <p class="annotation-title">What's different here</p>
+    <div class="annotation-row">
+      <div class="ann-dot"></div>
+      <p>Text leads on mobile — headline lands before the chart so the argument is clear without context.</p>
+    </div>
+    <div class="annotation-row">
+      <div class="ann-dot"></div>
+      <p>Chart uses the V4 gradient technique: explicit ellipse glow at intersection + axis structure lines + 0.70 starting opacity on cost line.</p>
+    </div>
+    <div class="annotation-row">
+      <div class="ann-dot"></div>
+      <p>CTAs stack vertically. Chart fills full column width below the text.</p>
+    </div>
+  </div>
+
+  <script>
+    ['mPathCost','mPathJudgment'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const len = el.getTotalLength();
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      el.style.setProperty('--len', len);
+    });
+  </script>
+
+</body>
+</html>

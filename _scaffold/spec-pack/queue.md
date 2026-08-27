@@ -6,7 +6,7 @@ paused: false
 paused_reason: ~
 buffer_threshold: 3
 last_run: ~
-last_activity: "2026-05-25"
+last_activity: "2026-08-27"
 ---
 
 # queue.md — Santos-Morales® Website
@@ -18,13 +18,20 @@ last_activity: "2026-05-25"
 
 ## Active
 
-**SM-05 — Insights Index** — Builder assigned 2026-05-25
+**SM-07 — Contact** — Builder assigned 2026-05-25 · Built 2026-05-25 · **Blocked — Formspree endpoints pending**
 
 ---
 
 ## Ready
 
 Specs written, acceptance criteria defined. Builder can pick these up via `.next()`.
+
+### SM-15 — Case Study: Chameleon Collective Brand System
+**Priority:** 9 · **Builder:** Website · **File:** `sprints/sprint-15-case-cc-brand-dna.md`
+**Dependencies:** SM-02R done ✓ · SM-04 done ✓ (adds a card to `work.html`)
+**Notes:** Builds the reusable case study detail template and ships the first case on it. Copy is written and locked at `Working Files/case-teaching-a-brand-to-build-itself.md` — Builder does not rewrite it. Unblocks SM-10 through SM-13, none of which can start until this template exists.
+**One open item:** **publishing gate.** Client is named. Page must not go live until Chameleon Collective signs off on the case study and the operational details it discloses. Build is not gated; publish is.
+**Builder starts from a freshly fetched `origin/main`** — the local working folder lags GitHub and is not a valid base.
 
 ---
 
@@ -39,30 +46,22 @@ Specs written, acceptance criteria defined. Builder can pick these up via `.next
 
 ---
 
-### SM-05 — Insights Index ⬅ IN PROGRESS
-**Priority:** 5 · **Builder:** Website · **File:** `sprints/sprint-05-insights-index.md`
-**Dependencies:** SM-02R done ✓ required · SM-06 must exist before publishing.
-**Notes:** Email capture required. Article grid must expand cleanly as new pieces publish.
+~~SM-05 — Insights Index~~ → **Done** (see below)
+~~SM-06 — Anchor Article~~ → **Done** (see below)
+~~SM-08 — Supporting Articles~~ → **Done** (see below)
 
 ---
 
-### SM-06 — Anchor Article
-**Priority:** 6 · **Builder:** Copy + Website · **File:** `sprints/sprint-06-anchor-article.md`
-**Dependencies:** SM-02R done ✓ required
-**Notes:** Copy complete — `Working Files/article-the-case-for-brand-systems.md`. Remaining: article page template (HTML). Builder picks up Part B only.
-
----
-
-### SM-07 — Contact
+### SM-07 — Contact ⬅ BLOCKED
 **Priority:** 7 · **Builder:** Website · **File:** `sprints/sprint-07-contact.md`
 **Dependencies:** SM-02R done ✓ required
-**Notes:** Simplest page. Form must be functional and tested before marking done.
+**Notes:** Page built. All HTML, CSS, JS complete. Three forms wired (contact, insights email capture, article email capture). Blocked on Formspree account creation — two placeholder IDs need to be replaced before live testing can confirm end-to-end submission. See Builder Notes for exact swap instructions.
 
 ---
 
 ## Blocked / Stalled
 
-*Nothing blocked.*
+**SM-07 — Contact** — Built, pending Formspree endpoint setup. Replace `REPLACE_CONTACT_FORM_ID` in `contact.html` and `REPLACE_SUBSCRIBE_FORM_ID` in `insights.html`, `insights/the-case-for-brand-systems.html`, `insights/we-stopped-making-brand-guides.html`, and `insights/the-tastemakers-new-job.html`. Create free account at formspree.io → two forms: `contact` + `insights-subscribe`. (SM-08 added two more article pages to the scope — all five files need the swap.)
 
 ---
 
@@ -73,16 +72,37 @@ Not yet approved for build. Waiting on user approval before entering Ready.
 | ID | Item | Type | Notes |
 |---|---|---|---|
 | SM-01R.2 | Homepage — four pillars cycle diagram | Website | The "four pillars as a connected cycle" concept was attempted in SM-01R (SVG approach) and removed — felt wrong. The concept is valid and worth solving deliberately. Needs a design exploration pass before speccing. Not a launch blocker. |
-| SM-08 | Two supporting launch articles | Copy | Must exist before site launches — titles TBD |
-| SM-09 | `/work/[redacted-client]` detail | Website | Full case study detail. Priority post-launch. |
-| SM-10 | `/work/atlantis` detail | Website | System story detail. |
-| SM-11 | `/work/guinness` detail | Website | System story detail. |
-| SM-12 | `/work/powerade` detail | Website | System story detail. |
-| SM-13 | Monthly Insights article #1 | Copy | "We Stopped Making Brand Guides. Here's What We Make Instead." |
+| SM-09 | Diagram mobile refinement | Website | All four inline article diagrams scale SVG text to ~6px at 375px — unreadable. Options: (a) separate mobile viewBox with larger type; (b) HTML/CSS table fallback for comparison tables; (c) supplementary caption text. Spec when Formspree wiring is resolved. |
+| SM-10 | `/work/[redacted-client]` detail | Website | Full case study detail. Priority post-launch. **Blocked on SM-15** — inherits the case study template. First task of SM-10 is promoting the template CSS to `styles.css` Section 15. |
+| SM-11 | `/work/atlantis` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
+| SM-12 | `/work/guinness` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
+| SM-13 | `/work/powerade` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
+| SM-14 | Monthly Insights article #2 | Copy | Next editorial piece. Topic TBD — prior article ideas from idea-kit now shipped as SM-08. |
 
 ---
 
 ## Done
+
+### SM-08 — Supporting Articles
+**Completed:** 2026-05-29 · **Artifacts:** `insights/we-stopped-making-brand-guides.html`, `insights/the-tastemakers-new-job.html`, `styles.css` (Section 14), `insights.html` (article grid), `components/index.md`
+**Builder notes:** `sprints/sprint-08-supporting-articles.md` → Builder Notes section
+**Summary:** All non-Formspree criteria met. Article layout patterns (ArticleHeader, ArticleBody, ArticleFooter) promoted to `styles.css` Section 14 — token bug on SM-06 anchor article corrected as side effect (undefined `--radius-card` and `--color-surface-light` resolved). ArtDiagram component added. Both article pages built from promoted template. Four inline editorial diagrams shipped: A1 (Brand Guide vs. Brand System comparison table), A2 (System Stack horizontal bands), B1 (Inverse Relationship line chart), B2 (Old Model vs. New Model comparison table). `insights.html` article grid added. Formspree endpoints remain pending user action across 5 files. Diagram mobile readability (SVG text ~6px at 375px) queued as SM-09 for a future refine pass.
+
+---
+
+### SM-06 — Anchor Article
+**Completed:** 2026-05-25 · **Artifact:** `insights/the-case-for-brand-systems.html`
+**Builder notes:** `sprints/sprint-06-anchor-article.md` → Builder Notes section
+**Summary:** All 21 criteria met across CSS promotions, copy, and page. `.arrow-btn--sm/xs`, `.sr-only`, and `.cat-pill` all promoted to `styles.css` and registered in `components/index.md`. Article page built as reusable template: obsidian header, 720px reading column, pull quote, related articles, CTA, and email capture. Full SEO/OG/JSON-LD schema. Insights publish gate lifted — `insights.html` now has a live article to link to. Handoff flags: email capture forms site-wide use `action="#"` — SM-07 establishes the form handling pattern all prior email captures should follow. Article layout classes to promote to `styles.css` when SM-08 ships.
+
+---
+
+### SM-05 — Insights Index
+**Completed:** 2026-05-25 · **Artifact:** `/insights.html`
+**Builder notes:** `sprints/sprint-05-insights-index.md` → Builder Notes section
+**Summary:** All 9 acceptance criteria met. Featured split layout (1.5fr/1fr) with anchor piece dominant. Email capture on obsidian canvas (overrides wireframe per spec). 3-col article grid expandable — no hardcoded count. Full SEO + Open Graph tags. Article schema markup on all cards. Two CSS promotions flagged for SM-06: `.arrow-btn--sm/xs` modifiers and `.sr-only` utility currently in page CSS, should move to `styles.css` before Contact page build.
+
+---
 
 ### SM-04 — Work
 **Completed:** 2026-05-25 · **Artifact:** `/work.html`

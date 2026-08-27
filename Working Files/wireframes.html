@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santos-Morales® — Wireframes v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────── */
+:root {
+  --v: #F15A30;          /* Vermillion */
+  --v-dark: #D94B26;     /* Vermillion dark (hover / vermillion canvas) */
+  --c: #EDEBD8;          /* Cream */
+  --o: #1A1714;          /* Obsidian */
+  --t: #A29F8B;          /* Taupe */
+  --border: rgba(241,90,48,0.22);
+  --border-w: 1.5px;
+  --r-lg: 24px;
+  --r-sm: 16px;
+  --r-btn: 8px;
+  --r-pill: 100px;
+
+  /* Noise data URI */
+  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #0e0c0b;
+  color: var(--c);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────────────────
+   TOOL CHROME
+───────────────────────────────────────── */
+.tool-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(14,12,11,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: var(--border-w) solid rgba(241,90,48,0.15);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.tool-logo {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--c);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tool-logo em { color: var(--v); font-style: normal; }
+.tool-meta {
+  font-size: 11px;
+  color: var(--t);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tab-row {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.tab {
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: var(--border-w) solid rgba(237,235,216,0.12);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--t);
+  background: transparent;
+  white-space: nowrap;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.tab:hover { color: var(--c); border-color: rgba(237,235,216,0.3); }
+.tab.active { background: var(--v); border-color: var(--v); color: #fff; }
+
+/* ─────────────────────────────────────────
+   PAGE SPREAD LAYOUT
+───────────────────────────────────────── */
+.wf-pages { }
+.wf-page { display: none; }
+.wf-page.active { display: grid; grid-template-columns: 1fr 340px; gap: 0; min-height: calc(100vh - 56px); }
+
+/* Page comp column */
+.page-comp {
+  background: var(--v);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Annotation column */
+.ann-col {
+  background: #0e0c0b;
+  border-left: var(--border-w) solid rgba(241,90,48,0.12);
+  padding: 28px 24px;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  align-self: start;
+}
+.ann-col::-webkit-scrollbar { width: 4px; }
+.ann-col::-webkit-scrollbar-track { background: transparent; }
+.ann-col::-webkit-scrollbar-thumb { background: rgba(241,90,48,0.3); border-radius: 2px; }
+
+.ann-page-title {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v);
+  margin-bottom: 4px;
+}
+.ann-page-url {
+  font-size: 11px;
+  color: var(--t);
+  font-family: monospace;
+  margin-bottom: 24px;
+}
+.ann-divider {
+  height: var(--border-w);
+  background: rgba(241,90,48,0.12);
+  margin: 20px 0;
+}
+
+.ann-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.ann-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--v);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ann-num.obs { background: var(--o); border: var(--border-w) solid rgba(237,235,216,0.2); }
+.ann-num.crm { background: var(--c); color: var(--o); }
+.ann-body {}
+.ann-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v);
+  margin-bottom: 3px;
+}
+.ann-text {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(237,235,216,0.55);
+}
+.ann-text strong { color: var(--c); font-weight: 600; }
+
+/* ─────────────────────────────────────────
+   CANVAS SYSTEM
+───────────────────────────────────────── */
+.canvas {
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+.canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+  background-image: var(--noise);
+  background-size: 200px 200px;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+.canvas > * { position: relative; z-index: 1; }
+.canvas.cream { background: var(--c); }
+.canvas.obsidian { background: var(--o); }
+.canvas.obsidian::before { mix-blend-mode: screen; opacity: 0.025; }
+.canvas.verm { background: var(--v-dark); }
+.canvas.verm::before { mix-blend-mode: screen; opacity: 0.04; }
+
+/* Canvas inner padding */
+.cp { padding: 40px 44px; }
+.cp-sm { padding: 28px 44px; }
+.cp-lg { padding: 64px 44px; }
+
+/* ─────────────────────────────────────────
+   GLOBAL NAV
+───────────────────────────────────────── */
+.wf-nav {
+  background: var(--o);
+  border-radius: var(--r-lg);
+  padding: 0 32px;
+  height: 60px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: var(--border-w) solid var(--border);
+  flex-shrink: 0;
+}
+.nav-logo {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--c);
+}
+.nav-logo em { color: var(--v); font-style: normal; }
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+.nav-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(237,235,216,0.5);
+  letter-spacing: 0.01em;
+}
+.nav-link.active {
+  color: var(--c);
+  border-bottom: var(--border-w) solid var(--v);
+  padding-bottom: 1px;
+}
+.nav-right { display: flex; justify-content: flex-end; }
+.nav-cta {
+  background: var(--v);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: var(--r-btn);
+  letter-spacing: 0.01em;
+}
+
+/* ─────────────────────────────────────────
+   GLOBAL FOOTER
+───────────────────────────────────────── */
+.wf-footer {
+  background: var(--o);
+  border-radius: var(--r-lg);
+  padding: 24px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: var(--border-w) solid var(--border);
+}
+.footer-logo {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--c);
+  letter-spacing: -0.01em;
+}
+.footer-links { display: flex; gap: 20px; }
+.footer-link { font-size: 11px; color: var(--t); }
+.footer-copy { font-size: 11px; color: rgba(162,159,139,0.5); }
+
+/* ─────────────────────────────────────────
+   TYPE UTILITIES
+───────────────────────────────────────── */
+.eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  margin-bottom: 18px;
+}
+.canvas.obsidian .eyebrow { background: rgba(241,90,48,0.12); color: var(--v); border: var(--border-w) solid rgba(241,90,48,0.2); }
+.canvas.cream .eyebrow { background: rgba(241,90,48,0.08); color: var(--v); border: var(--border-w) solid rgba(241,90,48,0.18); }
+.canvas.verm .eyebrow { background: rgba(26,23,20,0.12); color: rgba(237,235,216,0.85); border: var(--border-w) solid rgba(26,23,20,0.18); }
+
+.d1 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 64px;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  color: var(--c);
+}
+.d2 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 44px;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+.d3 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.d4 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.canvas.obsidian .d1,
+.canvas.obsidian .d2,
+.canvas.obsidian .d3,
+.canvas.obsidian .d4 { color: var(--c); }
+.canvas.cream .d1,
+.canvas.cream .d2,
+.canvas.cream .d3,
+.canvas.cream .d4 { color: var(--o); }
+.canvas.verm .d1,
+.canvas.verm .d2,
+.canvas.verm .d3,
+.canvas.verm .d4 { color: var(--c); }
+.canvas.cream .d2.verm,
+.canvas.cream .d3.verm,
+.canvas.cream .d4.verm { color: var(--v); }
+
+.body-lg {
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.body-md {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.body-sm {
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.canvas.obsidian .body-lg,
+.canvas.obsidian .body-md,
+.canvas.obsidian .body-sm { color: rgba(237,235,216,0.62); }
+.canvas.cream .body-lg,
+.canvas.cream .body-md,
+.canvas.cream .body-sm { color: rgba(26,23,20,0.65); }
+.canvas.verm .body-lg,
+.canvas.verm .body-md,
+.canvas.verm .body-sm { color: rgba(237,235,216,0.78); }
+
+/* Pull quote */
+.pull-quote {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-align: center;
+  padding: 36px 48px;
+  border-top: var(--border-w) solid rgba(237,235,216,0.18);
+  border-bottom: var(--border-w) solid rgba(237,235,216,0.18);
+  color: var(--c);
+}
+.canvas.cream .pull-quote {
+  color: var(--v);
+  border-color: rgba(241,90,48,0.2);
+}
+
+/* Section label (ghost text) */
+.section-num {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 72px;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: rgba(26,23,20,0.1);
+}
+.canvas.obsidian .section-num { color: rgba(237,235,216,0.08); }
+
+/* ─────────────────────────────────────────
+   GRID PATTERNS
+───────────────────────────────────────── */
+.vgrid {
+  display: grid;
+  gap: var(--border-w);
+  background: rgba(241,90,48,0.25);
+  border: var(--border-w) solid rgba(241,90,48,0.25);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.vgrid.g2 { grid-template-columns: 1fr 1fr; }
+.vgrid.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.vgrid.g4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.vgrid.g-split { grid-template-columns: 1.5fr 1fr; }
+
+.vcell {
+  padding: 24px;
+  background: var(--c);
+}
+.canvas.obsidian .vcell { background: var(--o); }
+.canvas.verm .vcell { background: rgba(26,23,20,0.1); }
+
+.vcell-label {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  color: var(--o);
+}
+.canvas.obsidian .vcell-label { color: var(--c); }
+.canvas.verm .vcell-label { color: var(--c); }
+
+.vcell-body { font-size: 12px; line-height: 1.55; color: rgba(26,23,20,0.6); }
+.canvas.obsidian .vcell-body { color: rgba(237,235,216,0.5); }
+.canvas.verm .vcell-body { color: rgba(237,235,216,0.65); }
+
+/* ─────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────── */
+.btn-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--r-btn);
+  letter-spacing: 0.01em;
+  cursor: default;
+}
+.btn-primary { background: var(--v); color: #fff; }
+.btn-ghost-light { border: var(--border-w) solid rgba(237,235,216,0.28); color: rgba(237,235,216,0.7); }
+.btn-ghost-dark { border: var(--border-w) solid rgba(26,23,20,0.2); color: rgba(26,23,20,0.65); }
+.btn-cream { background: var(--c); color: var(--v); }
+.btn-lg { padding: 14px 32px; font-size: 14px; border-radius: 10px; }
+
+/* Circle arrow */
+.arrow-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: var(--border-w) solid rgba(241,90,48,0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--v);
+  flex-shrink: 0;
+}
+.canvas.obsidian .arrow-btn { border-color: rgba(237,235,216,0.2); color: rgba(237,235,216,0.5); }
+
+/* ─────────────────────────────────────────
+   CARDS
+───────────────────────────────────────── */
+.card {
+  background: rgba(26,23,20,0.04);
+  border: var(--border-w) solid rgba(26,23,20,0.1);
+  border-radius: var(--r-sm);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.canvas.obsidian .card {
+  background: rgba(237,235,216,0.04);
+  border-color: rgba(237,235,216,0.08);
+}
+.cat-pill {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v);
+  border: var(--border-w) solid rgba(241,90,48,0.3);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  align-self: flex-start;
+}
+.card-title {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--o);
+  line-height: 1.2;
+}
+.card-excerpt { font-size: 11px; color: rgba(26,23,20,0.55); line-height: 1.5; }
+.card-meta {
+  font-size: 10px;
+  color: var(--t);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+/* ─────────────────────────────────────────
+   FORM ELEMENTS
+───────────────────────────────────────── */
+.form-field {
+  border-radius: 8px;
+  border: var(--border-w) solid rgba(237,235,216,0.22);
+  padding: 12px 16px;
+  font-size: 12px;
+  color: rgba(237,235,216,0.4);
+  background: rgba(237,235,216,0.04);
+  font-family: inherit;
+  width: 100%;
+  display: block;
+}
+.form-field.tall { min-height: 90px; }
+.form-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(237,235,216,0.4);
+  margin-bottom: 5px;
+  display: block;
+}
+.form-group { margin-bottom: 12px; }
+
+/* Stat bar */
+.stat-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(26,23,20,0.12);
+  border: var(--border-w) solid rgba(26,23,20,0.08);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  margin-top: 20px;
+}
+.stat-cell {
+  padding: 20px 24px;
+  background: rgba(26,23,20,0.03);
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 48px;
+  letter-spacing: -0.05em;
+  color: var(--o);
+  line-height: 1;
+}
+.stat-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t); margin-top: 4px; }
+
+/* Pillar block */
+.pillar-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 28px 0;
+  border-top: var(--border-w) solid rgba(26,23,20,0.08);
+}
+.pillar-num {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 60px;
+  letter-spacing: -0.05em;
+  color: rgba(26,23,20,0.1);
+  line-height: 1;
+}
+.pillar-name {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  color: var(--v);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.pillar-desc { font-size: 13px; line-height: 1.6; color: rgba(26,23,20,0.6); margin-bottom: 14px; }
+.dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dim-box {
+  background: rgba(26,23,20,0.04);
+  border: var(--border-w) solid rgba(26,23,20,0.08);
+  border-radius: 8px;
+  padding: 12px;
+}
+.dim-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v); margin-bottom: 4px; }
+.dim-text { font-size: 11px; line-height: 1.5; color: rgba(26,23,20,0.5); }
+
+/* Capability cell */
+.cap-cell {
+  padding: 26px;
+  background: var(--c);
+}
+.cap-name {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--o);
+  margin-bottom: 8px;
+}
+.cap-body { font-size: 12px; line-height: 1.55; color: rgba(26,23,20,0.6); }
+
+/* Phase block */
+.phase-block {
+  background: rgba(237,235,216,0.05);
+  border: var(--border-w) solid rgba(237,235,216,0.1);
+  border-radius: var(--r-sm);
+  padding: 24px;
+}
+.phase-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v); margin-bottom: 8px; }
+.phase-name {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--c);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.phase-desc { font-size: 12px; line-height: 1.55; color: rgba(237,235,216,0.5); }
+
+/* Email capture row */
+.email-row { display: flex; gap: 8px; margin-top: 16px; }
+.email-input {
+  flex: 1;
+  background: rgba(237,235,216,0.06);
+  border: var(--border-w) solid rgba(237,235,216,0.25);
+  border-radius: var(--r-btn);
+  padding: 11px 16px;
+  font-size: 12px;
+  color: rgba(237,235,216,0.45);
+  font-family: inherit;
+}
+.email-input.light {
+  background: rgba(26,23,20,0.04);
+  border-color: rgba(26,23,20,0.15);
+  color: rgba(26,23,20,0.4);
+}
+
+/* Article body */
+.article-col {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 36px 44px;
+}
+.art-section-head {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--v);
+  margin: 24px 0 10px;
+}
+.art-body { font-size: 14px; line-height: 1.75; color: rgba(26,23,20,0.68); margin-bottom: 12px; }
+.art-pullquote {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--v);
+  text-align: center;
+  padding: 24px 32px;
+  border-top: var(--border-w) solid rgba(241,90,48,0.22);
+  border-bottom: var(--border-w) solid rgba(241,90,48,0.22);
+  margin: 24px 0;
+  line-height: 1.25;
+}
+.art-byline {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--t);
+  letter-spacing: 0.04em;
+  margin-top: 16px;
+}
+.art-byline span { opacity: 0.5; }
+
+/* Credentials */
+.creds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cred-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(26,23,20,0.55);
+  border: var(--border-w) solid rgba(26,23,20,0.14);
+  border-radius: 4px;
+  padding: 5px 12px;
+}
+
+/* Confirm state */
+.confirm-box {
+  border: var(--border-w) dashed rgba(237,235,216,0.18);
+  border-radius: var(--r-sm);
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.confirm-head {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--c);
+  letter-spacing: -0.03em;
+}
+.confirm-body { font-size: 13px; color: rgba(237,235,216,0.5); max-width: 280px; }
+
+/* Utility */
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mt20 { margin-top: 20px; }
+.mt24 { margin-top: 24px; }
+.mt32 { margin-top: 32px; }
+.flex-between { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.flex-col { display: flex; flex-direction: column; gap: 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.center { text-align: center; }
+
+</style>
+</head>
+<body>
+
+<!-- ── TOOL HEADER ── -->
+<div class="tool-header">
+  <div class="tool-logo">Santos<em>-</em>Morales®</div>
+  <div class="tool-meta">Wireframes · v2.0 · 2026-05-24 · Builder Reference</div>
+  <div class="tab-row">
+    <button class="tab active" onclick="show('p01',this)">SM-01 Home</button>
+    <button class="tab" onclick="show('p02',this)">SM-02 How We Work</button>
+    <button class="tab" onclick="show('p03',this)">SM-03 About</button>
+    <button class="tab" onclick="show('p04',this)">SM-04 Work</button>
+    <button class="tab" onclick="show('p05',this)">SM-05 Insights</button>
+    <button class="tab" onclick="show('p06',this)">SM-06 Article</button>
+    <button class="tab" onclick="show('p07',this)">SM-07 Contact</button>
+  </div>
+</div>
+
+<div class="wf-pages">
+
+
+<!-- ══════════════════════════════════════════
+     SM-01  HOMEPAGE
+══════════════════════════════════════════ -->
+<div id="p01" class="wf-page active">
+
+  <!-- Page comp -->
+  <div class="page-comp">
+
+    <!-- Nav -->
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link">How We Work</span>
+        <span class="nav-link">Work</span>
+        <span class="nav-link">About</span>
+        <span class="nav-link">Insights</span>
+      </div>
+      <div class="nav-right"><div class="nav-cta">Start a Conversation</div></div>
+    </div>
+
+    <!-- § Hero: obsidian / 100vh -->
+    <div class="canvas obsidian cp-lg" style="min-height: 380px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="eyebrow">Creativity at Scale</div>
+        <div class="d1" style="max-width: 640px;">The demand for creative output keeps growing.<br>Most operations weren't built for it.</div>
+        <div class="body-lg mt16" style="max-width: 520px;">"The value of judgment went up the moment the cost of production went down." — One-sentence thesis, cream 60%.</div>
+      </div>
+      <div class="btn-row">
+        <div class="btn btn-primary">See how we work →</div>
+        <div class="btn btn-ghost-light">View our work →</div>
+      </div>
+    </div>
+
+    <!-- § Problem: cream / 3-col vgrid -->
+    <div class="canvas cream cp">
+      <div class="eyebrow">The Problem</div>
+      <div class="d2" style="max-width: 500px; color: var(--o);">The infrastructure hasn't kept up with the demand.</div>
+      <div class="vgrid g3 mt20">
+        <div class="vcell">
+          <div class="vcell-label">Volume Without Variance</div>
+          <div class="vcell-body">Every channel demands content, constantly. The team is buried in production, not ideas. Most of what gets made never scales.</div>
+        </div>
+        <div class="vcell">
+          <div class="vcell-label">Slow By Design</div>
+          <div class="vcell-body">Briefs, approvals, opinions, handoffs. Each one a chance for the original intention to dilute. The moment has sometimes passed before the work ships.</div>
+        </div>
+        <div class="vcell">
+          <div class="vcell-label">Budget Disappearing</div>
+          <div class="vcell-body">Non-scaling content. Work rebuilt from scratch every time. Dollars going into things with a shelf life measured in days and a return that's hard to demonstrate.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- § Thesis: obsidian / centered -->
+    <div class="canvas obsidian cp" style="display:flex; flex-direction:column; align-items:center;">
+      <div class="pull-quote" style="max-width: 680px;">"The value of judgment went up the moment the cost of production went down."</div>
+      <div class="body-lg mt16 center" style="max-width: 520px;">The demands are not going down — more channels, more fragmentation, more volume. The organizations that figure this out will build systems, not headcount.</div>
+    </div>
+
+    <!-- § Answer: cream / 4 pillars -->
+    <div class="canvas cream cp">
+      <div class="eyebrow">The Answer</div>
+      <div class="d2" style="color: var(--o); max-width: 560px;">Brand Systems — the full infrastructure for creativity at scale.</div>
+      <div class="body-md mt12" style="max-width: 600px;">Templates, components, libraries, AI agents, and the processes that connect them. Not just AI. Not just guidelines. The encoded creative judgment the whole organization can use.</div>
+      <div class="vgrid g4 mt20">
+        <div class="vcell">
+          <div class="vcell-label">The Standard</div>
+          <div class="vcell-body">What "on-brand" means, encoded with enough specificity that anyone can apply it.</div>
+        </div>
+        <div class="vcell">
+          <div class="vcell-label">The Architecture</div>
+          <div class="vcell-body">Figma systems, Canva libraries, Claude skills — the standard deployed across every format.</div>
+        </div>
+        <div class="vcell">
+          <div class="vcell-label">The Engine</div>
+          <div class="vcell-body">Automated pipelines, performance loops. Low-value tasks handled so the team focuses on ideas.</div>
+        </div>
+        <div class="vcell">
+          <div class="vcell-label">The Stewardship</div>
+          <div class="vcell-body">We stay. The engagement doesn't end at delivery. It compounds.</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <div class="btn btn-ghost-dark">See the full methodology →</div>
+      </div>
+    </div>
+
+    <!-- § Proof: vermillion / split -->
+    <div class="canvas verm cp">
+      <div class="eyebrow">Built, Not Theorized</div>
+      <div class="d2" style="max-width: 520px;">The system exists in production. Not a concept.</div>
+      <div class="vgrid g-split mt20" style="gap: var(--border-w);">
+        <div class="vcell" style="background: rgba(26,23,20,0.1);">
+          <div class="vcell-label" style="color: rgba(237,235,216,0.9);">Featured — Two-Year Embedded Engagement</div>
+          <div class="vcell-body" style="color: rgba(237,235,216,0.6); margin-top: 8px;">Large, acquisition-focused organization. Every ad built from scratch. Manual handoffs between managers, writers, designers, and legal.<br><br>Built: Champion templates from performance data · Automated Airtable pipeline with tollgates · AI brief agents (days → minutes) · Copy variation systems · Brand intelligence layer.<br><br>What changed: Faster time to market. Better ad performance. Creative team focused on ideas, not routing.<br><br><em style="opacity:.5; font-size: 11px;">Client name and identifying details redacted.</em></div>
+        </div>
+        <div class="flex-col">
+          <div class="vcell" style="background: rgba(26,23,20,0.1);">
+            <div class="vcell-label" style="color: rgba(237,235,216,0.9);">cc-design-system skill</div>
+            <div class="vcell-body" style="color: rgba(237,235,216,0.55);">A 48-page brand credentials document encoded into a Claude skill. On-brand output without the expert in the room.</div>
+          </div>
+          <div class="vcell" style="background: rgba(26,23,20,0.1);">
+            <div class="vcell-label" style="color: rgba(237,235,216,0.9);">Portfolio</div>
+            <div class="vcell-body" style="color: rgba(237,235,216,0.55);">Figma design systems for Atlantis, Guinness, Powerade — speed, accuracy, brand fidelity at scale.</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row mt16">
+        <div class="btn btn-cream">See the work →</div>
+      </div>
+    </div>
+
+    <!-- § Footer CTA: obsidian -->
+    <div class="canvas obsidian cp center" style="padding-top: 56px; padding-bottom: 56px;">
+      <div class="d2" style="max-width: 540px; margin: 0 auto;">If your creative operation isn't keeping up with the demands on it — this is the conversation to have.</div>
+      <div class="btn-row" style="justify-content: center; margin-top: 28px;">
+        <div class="btn btn-primary btn-lg">Start a Conversation</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-links">
+        <span class="footer-link">How We Work</span>
+        <span class="footer-link">Work</span>
+        <span class="footer-link">About</span>
+        <span class="footer-link">Insights</span>
+        <span class="footer-link">Start a Conversation</span>
+      </div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div><!-- /page-comp -->
+
+  <!-- Annotations -->
+  <div class="ann-col">
+    <div class="ann-page-title">SM-01 · Homepage</div>
+    <div class="ann-page-url">index.html · /</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Nav — Global</div>
+        <div class="ann-text">3-column grid: logo left / links center / CTA right. <strong>Obsidian canvas</strong>, 24px radius. Logo: HN 800, 16px, −0.02em. Links: Inter 500, 13px. CTA: vermillion bg, cream, 8px radius. 1.5px vermillion border-bottom on nav canvas.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Hero — Obsidian Canvas · 100vh</div>
+        <div class="ann-text">Full-height obsidian canvas on vermillion body. Headline: HN 900, ~64–100px (clamp), −0.05em tracking, cream. <strong>Headline direction: creativity at scale as the CMO's structural problem</strong> — see voice-and-tone.md. Sub-copy: Inter 400, 16px, cream 62%. Two CTAs: primary vermillion + ghost outline.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Problem — Cream Canvas · Vermillion-Gap Grid</div>
+        <div class="ann-text"><strong>3-column vermillion-gap grid.</strong> Gap = 1.5px (border-width). Grid background: rgba(241,90,48,0.25). Cell background: cream surface. Cell heads: HN 800, 15px. Body: Inter 400, 12px. No icons — type does the work.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">4</div>
+      <div class="ann-body">
+        <div class="ann-label">Thesis — Obsidian Canvas · Highest Contrast</div>
+        <div class="ann-text">Centered pull quote. HN 900, 36px, cream. Border top + bottom: 1.5px rgba(cream, 0.18). <strong>This is the page's maximum contrast moment</strong> — no CTAs, no grid. Let it breathe. 2–3 lines of support copy below in Inter 400, cream 62%.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">5</div>
+      <div class="ann-body">
+        <div class="ann-label">Answer — Cream Canvas · 4-Col Pillars</div>
+        <div class="ann-text"><strong>4-column vermillion-gap grid.</strong> Brief pillar descriptions only — full detail on /how-we-work. Link "See the full methodology →" at bottom as ghost outline button. Each pillar name: HN 800, 15px. Body: 12px.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background: var(--v-dark);">6</div>
+      <div class="ann-body">
+        <div class="ann-label">Proof — Vermillion Canvas · Split Grid</div>
+        <div class="ann-text"><strong>1.5fr / 1fr split.</strong> Featured case dominant on left — all five system elements listed specifically (champion templates, pipeline, brief agents, copy variation, brand intelligence). Three supporting items stacked right. CTA: cream bg, vermillion text. Client redaction note present.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">7</div>
+      <div class="ann-body">
+        <div class="ann-label">Footer CTA — Obsidian · Centered</div>
+        <div class="ann-text">Headline names the situation specifically — not "ready to get started." Large primary CTA, centered. This is the conversion point. Padding: 56px top/bottom.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">↻</div>
+      <div class="ann-body">
+        <div class="ann-label">Canvas Pattern — All Pages</div>
+        <div class="ann-text">Body background: #F15A30. Canvas padding: 14px. Sections are individual rounded containers (24px radius) separated by 14px of vermillion body. Noise texture on all canvas surfaces (opacity 0.03, multiply). No gradients. No pure black or white.</div>
+      </div>
+    </div>
+
+  </div><!-- /ann-col -->
+</div><!-- /SM-01 -->
+
+
+<!-- ══════════════════════════════════════════
+     SM-02  HOW WE WORK
+══════════════════════════════════════════ -->
+<div id="p02" class="wf-page">
+  <div class="page-comp">
+
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link active">How We Work</span>
+        <span class="nav-link">Work</span>
+        <span class="nav-link">About</span>
+        <span class="nav-link">Insights</span>
+      </div>
+      <div class="nav-right"><div class="nav-cta">Start a Conversation</div></div>
+    </div>
+
+    <!-- Hero -->
+    <div class="canvas obsidian cp" style="min-height: 280px; display: flex; flex-direction: column; justify-content: center;">
+      <div class="eyebrow">The Methodology</div>
+      <div class="d1" style="max-width: 620px;">Creativity at scale requires both judgment and a system. Neither works without the other.</div>
+      <div class="body-lg mt16" style="max-width: 500px;">Two sentences. Sets up the four pillars as the only answer that holds at volume.</div>
+    </div>
+
+    <!-- Four Pillars: cream -->
+    <div class="canvas cream cp">
+      <div class="eyebrow">The Four Pillars</div>
+
+      <div class="pillar-row">
+        <div class="pillar-num">01</div>
+        <div>
+          <div class="pillar-name">The Standard</div>
+          <div class="pillar-desc">What "on-brand" means — encoded with enough specificity that anyone on the team can apply it without asking permission or hunting for the right file. The difference between a brand guideline that gets ignored and a standard that actually governs output is specificity.</div>
+          <div class="dim-grid">
+            <div class="dim-box"><div class="dim-label">Judgment →</div><div class="dim-text">Defining what right looks like. The creative director's taste encoded, not just described.</div></div>
+            <div class="dim-box"><div class="dim-label">Process →</div><div class="dim-text">Building it into executable tools — Claude skills, style guides, brief templates.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar-row">
+        <div class="pillar-num">02</div>
+        <div>
+          <div class="pillar-name">The Architecture</div>
+          <div class="pillar-desc">How the standard deploys across every format, team, and channel. Figma components, Canva libraries, Claude skills, brief frameworks — the full toolkit, built for the specific organization. Nothing rebuilt from scratch.</div>
+          <div class="dim-grid">
+            <div class="dim-box"><div class="dim-label">Judgment →</div><div class="dim-text">Deciding what belongs in the system — reusable vs. always made fresh.</div></div>
+            <div class="dim-box"><div class="dim-label">Process →</div><div class="dim-text">Building, organizing, and maintaining the infrastructure so it's actually used.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar-row">
+        <div class="pillar-num">03</div>
+        <div>
+          <div class="pillar-name">The Engine</div>
+          <div class="pillar-desc">The system that keeps it running and improving. Automated pipelines move work through without manual handoffs. Performance data feeds back into the standard. Low-value tasks handled by the system so the team focuses on the work that matters.</div>
+          <div class="dim-grid">
+            <div class="dim-box"><div class="dim-label">Judgment →</div><div class="dim-text">Reading the signal — which performance data matters and what it means for the standard.</div></div>
+            <div class="dim-box"><div class="dim-label">Process →</div><div class="dim-text">Airtable pipelines, Slack integrations, automated tollgates, copy variation systems.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar-row">
+        <div class="pillar-num">04</div>
+        <div>
+          <div class="pillar-name">The Stewardship</div>
+          <div class="pillar-desc">We stay in the room. Not to bill hours — because the brand evolves, the market shifts, new channels emerge, and a system without someone at the wheel drifts back into a better PDF. The engagement doesn't end at delivery. It compounds.</div>
+          <div class="dim-grid">
+            <div class="dim-box"><div class="dim-label">Judgment →</div><div class="dim-text">Knowing when to hold the standard and when to evolve it.</div></div>
+            <div class="dim-box"><div class="dim-label">Process →</div><div class="dim-text">Ensuring changes propagate correctly across every template, skill, and library.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engagement: obsidian -->
+    <div class="canvas obsidian cp">
+      <div class="eyebrow">The Engagement</div>
+      <div class="d2" style="max-width: 500px;">Not a project. Not a deliverable. A build and a partnership.</div>
+      <div class="grid2 mt24">
+        <div class="phase-block">
+          <div class="phase-tag">Phase 1</div>
+          <div class="phase-name">Build</div>
+          <div class="phase-desc">We design and build the Brand System for your specific organization. Encoded standard, architecture across your tools, automated pipeline, performance infrastructure. Everything custom-built — not a template applied to your situation.</div>
+        </div>
+        <div class="phase-block">
+          <div class="phase-tag">Phase 2</div>
+          <div class="phase-name">Stewardship</div>
+          <div class="phase-desc">We stay. The system gets maintained, refined, and evolved as the brand and market change. Monthly or quarterly engagement cadence. The intelligence stays current.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded: cream -->
+    <div class="canvas cream cp">
+      <div class="eyebrow">How We Work Inside</div>
+      <div class="d3" style="color: var(--o); max-width: 600px;">"Working inside the organization, not delivering to it from outside."</div>
+      <div class="body-lg mt16" style="max-width: 600px;">What embedded actually means — the system gets built for the specific organization's culture, tools, team, and pace. Not installed from a template. Every system is custom-built. Rooted in the Chameleon Collective model. Santos-Morales is not a vendor — we're in the room.</div>
+    </div>
+
+    <!-- CTA: vermillion -->
+    <div class="canvas verm cp center" style="padding-top: 48px; padding-bottom: 48px;">
+      <div class="d2" style="max-width: 480px; margin: 0 auto;">If this is the model that makes sense — let's talk.</div>
+      <div class="btn-row" style="justify-content: center; margin-top: 24px;">
+        <div class="btn btn-cream btn-lg">Start a Conversation</div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div><!-- /page-comp -->
+
+  <div class="ann-col">
+    <div class="ann-page-title">SM-02 · How We Work</div>
+    <div class="ann-page-url">how-we-work.html · /how-we-work</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Hero — Obsidian · Conviction</div>
+        <div class="ann-text">Not "here's our process." A conviction about why systems and judgment together are the only thing that works at scale. HN 900, tall but not full-height (min 280px). No CTA — the pillars section earns the reader's next scroll.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Four Pillars — Cream · Core of Page</div>
+        <div class="ann-text">Each pillar: <strong>ghost number</strong> (HN 300, 60px, 10% opacity — structural marker not focal point) + <strong>pillar name in vermillion</strong> (HN 900, 36px) + 3–4 sentence description + Judgment/Process dimension boxes side by side. Give this section maximum vertical space — it's the core argument. Concrete proof case examples in at least two pillars.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Engagement — Obsidian · Two Phases</div>
+        <div class="ann-text">Phase 1 + Phase 2 in side-by-side cards. Obsidian canvas with cream-tinted card backgrounds. Key line present: "The stewardship model isn't a manufactured retainer. It's inherent to what gets built." Feels like logical conclusion, not an upsell.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">4</div>
+      <div class="ann-body">
+        <div class="ann-label">Embedded — Cream · Prose</div>
+        <div class="ann-text">No grid. 2–3 paragraphs of prose — this section adds texture to the engagement model. Rooted in the Chameleon Collective embedded approach. Should feel like a natural continuation of the philosophy, not a separate section.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background: var(--v-dark);">5</div>
+      <div class="ann-body">
+        <div class="ann-label">CTA — Vermillion Canvas · Centered</div>
+        <div class="ann-text">Headline names the CMO who just read through all four pillars. CTA: cream bg, vermillion text. Centered layout. Generous padding top/bottom (48px+).</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">⚑</div>
+      <div class="ann-body">
+        <div class="ann-label">Acceptance Note</div>
+        <div class="ann-text">All four pillars must have <strong>both dimensions explicitly labeled</strong>. No language implying humans are replaced. AI appears as one component of The Architecture — never the lead.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /SM-02 -->
+
+
+<!-- ══════════════════════════════════════════
+     SM-03  ABOUT
+══════════════════════════════════════════ -->
+<div id="p03" class="wf-page">
+  <div class="page-comp">
+
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link">How We Work</span>
+        <span class="nav-link">Work</span>
+        <span class="nav-link active">About</span>
+        <span class="nav-link">Insights</span>
+      </div>
+      <div class="nav-right"><div class="nav-cta">Start a Conversation</div></div>
+    </div>
+
+    <!-- Hero: special — obsidian canvas on vermillion body (normal) but body extra visible -->
+    <div class="canvas obsidian cp" style="min-height: 300px; display: flex; flex-direction: column; justify-content: center; border: 3px solid var(--v);">
+      <div class="eyebrow">About Santos-Morales®</div>
+      <div class="d1" style="max-width: 640px;">Creativity doesn't scale. The demand for it does. That tension is the problem we were built for.</div>
+      <div class="body-lg mt16" style="max-width: 520px;">A systems-minded design firm. We don't believe systems sacrifice creativity. That tension is the point — it's the source of the best work.</div>
+    </div>
+
+    <!-- Founding Insight: cream -->
+    <div class="canvas cream cp">
+      <div class="eyebrow">Why We Exist</div>
+      <div class="body-lg" style="max-width: 660px;">Working inside enterprise organizations for years — embedded in the creative operation, not delivering to it from outside — the same pattern kept appearing: brilliant creative people buried in production, brands drifting because the judgment that built them lived in someone's head and not in the system, budgets disappearing into work that never scaled.</div>
+      <div class="body-lg mt16" style="max-width: 660px;">The insight wasn't that AI would fix this. It was that the infrastructure was always the problem. The brands that got it right weren't the ones with the best campaigns — they were the ones with the best systems.</div>
+    </div>
+
+    <!-- Philosophy: obsidian -->
+    <div class="canvas obsidian cp">
+      <div class="eyebrow">The Philosophy</div>
+      <div class="d2 mt4" style="max-width: 580px;">"Systems-minded design" — defined, not assumed.</div>
+      <div class="body-lg mt16" style="max-width: 600px;">Not sacrificing creativity for process. Not sacrificing rigor for aesthetics. Holding both — and treating the productive tension between them as the source of the best work. A system without judgment becomes a factory. Judgment without a system stays in one person's head. The combination is what makes creativity at scale possible.</div>
+      <div class="body-lg mt12" style="max-width: 600px; font-style: italic;">The portfolio already proves it — Figma design systems, component libraries, structured creative processes built across hospitality, CPG, performance marketing, and enterprise. Before "Brand Systems" was the frame, this was already the practice.</div>
+    </div>
+
+    <!-- Capabilities: cream 2x2 -->
+    <div class="canvas cream cp">
+      <div class="eyebrow">What We Bring</div>
+      <div class="body-md mt4" style="max-width: 500px;">These aren't separate departments. They're applied together on every engagement.</div>
+      <div class="vgrid g2 mt20" style="grid-template-columns: 1fr 1fr;">
+        <div class="cap-cell">
+          <div class="cap-name">Creative Direction</div>
+          <div class="cap-body">The strategic and aesthetic judgment that defines what right looks like. Brand voice, visual standards, creative frameworks. The tastemaker dimension.</div>
+        </div>
+        <div class="cap-cell">
+          <div class="cap-name">Brand Systems</div>
+          <div class="cap-body">The architecture that makes creative standards executable at scale. Figma systems, component libraries, AI skills, templates — the full toolkit.</div>
+        </div>
+        <div class="cap-cell">
+          <div class="cap-name">Operational Design</div>
+          <div class="cap-body">The process layer. How work flows, how handoffs happen, how quality gets maintained at volume. Airtable pipelines, automated tollgates, brief systems.</div>
+        </div>
+        <div class="cap-cell">
+          <div class="cap-name">AI Integration</div>
+          <div class="cap-body">AI as infrastructure, not identity. Agents, skills, and tools integrated where they add the most value — brief generation, copy variation, brand Q&A.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded + Portfolio: cream (continuation) -->
+    <div class="canvas cream cp" style="border-top: var(--border-w) solid rgba(26,23,20,0.08);">
+      <div class="flex-between">
+        <div style="flex: 1; max-width: 440px;">
+          <div class="eyebrow">How We Engage</div>
+          <div class="body-lg">Rooted in the Chameleon Collective embedded model — working inside the organization, not delivering to it from the outside. The system gets built for the specific organization's culture, team, tools, and pace. Not a template applied to their situation. Every system is custom-built.</div>
+        </div>
+        <div style="flex: 1; max-width: 380px;">
+          <div class="eyebrow">Built Across</div>
+          <div class="body-md" style="margin-bottom: 12px;">The methodology tested across hospitality, CPG, performance marketing, luxury retail, and enterprise — before Brand Systems was the category.</div>
+          <div class="creds">
+            <div class="cred-tag">Atlantis Bahamas</div>
+            <div class="cred-tag">Guinness · Diageo</div>
+            <div class="cred-tag">Powerade</div>
+            <div class="cred-tag">Kyocera</div>
+            <div class="cred-tag">Breeze Airways</div>
+            <div class="cred-tag">Neiman Marcus</div>
+          </div>
+          <div class="btn-row" style="margin-top: 12px;">
+            <div class="btn btn-ghost-dark">See the work →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA: obsidian -->
+    <div class="canvas obsidian cp center" style="padding-top: 48px; padding-bottom: 48px;">
+      <div class="d2" style="max-width: 520px; margin: 0 auto;">If your creative operation isn't keeping up with the demands on it — this is the firm.</div>
+      <div class="btn-row" style="justify-content: center; margin-top: 24px;">
+        <div class="btn btn-primary btn-lg">Start a Conversation</div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div>
+
+  <div class="ann-col">
+    <div class="ann-page-title">SM-03 · About</div>
+    <div class="ann-page-url">about.html · /about</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Hero — Unique Visual Treatment</div>
+        <div class="ann-text"><strong>This page only:</strong> obsidian canvas outlined with 3px vermillion border — the vermillion body becomes a visible frame. This signals firm identity energy, distinct from methodology or portfolio pages. <strong>No founder bios. No headshots.</strong> The headline owns the tension directly.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Founding Insight — Cream · Prose Only</div>
+        <div class="ann-text">No grid, no pillars. This is a founding observation — reads almost like a diary entry. Inter 400, 16px, 1.65 line-height. 2 paragraphs max. Ends on the insight: "infrastructure was always the problem."</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Philosophy — Obsidian · Pull Quote Candidate</div>
+        <div class="ann-text">"A system without judgment becomes a factory" is pull-quote material — consider treating it as such. The philosophy section establishes intellectual position, not a list of services. Italic closing line for the portfolio pre-dating AI.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">4</div>
+      <div class="ann-body">
+        <div class="ann-label">Capabilities — Cream · 2×2 Grid</div>
+        <div class="ann-text"><strong>2×2 vermillion-gap grid.</strong> Each capability: HN 800, 18px + 2–3 sentences. <strong>AI Integration is last, not first</strong> — one capability among four. This order matters: Creative Direction, Brand Systems, Operational Design, AI Integration.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">5</div>
+      <div class="ann-body">
+        <div class="ann-label">Embedded + Portfolio — Cream · Side by Side</div>
+        <div class="ann-text">Two content blocks in a flex-row: Embedded model (prose) left, Portfolio/credentials right. Credentials as styled text tags — <strong>not a logo wall.</strong> Names as text only. Link "See the work →" as ghost outline.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">6</div>
+      <div class="ann-body">
+        <div class="ann-label">CTA — Obsidian · Centered</div>
+        <div class="ann-text">Headline is specifically for the marketing leader whose creative operation isn't keeping up. Primary CTA centered. Generous padding (48px).</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /SM-03 -->
+
+
+<!-- ══════════════════════════════════════════
+     SM-04  WORK
+══════════════════════════════════════════ -->
+<div id="p04" class="wf-page">
+  <div class="page-comp">
+
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link">How We Work</span>
+        <span class="nav-link active">Work</span>
+        <span class="nav-link">About</span>
+        <span class="nav-link">Insights</span>
+      </div>
+      <div class="nav-right"><div class="nav-cta">Start a Conversation</div></div>
+    </div>
+
+    <!-- Hero -->
+    <div class="canvas obsidian cp" style="min-height: 240px; display: flex; flex-direction: column; justify-content: center;">
+      <div class="eyebrow">Systems We've Built</div>
+      <div class="d1" style="max-width: 580px;">Not projects. Systems. Not deliverables. Intelligence.</div>
+      <div class="body-lg mt16" style="max-width: 480px;">The creative work was always there. The systems are what made it scale.</div>
+    </div>
+
+    <!-- Featured Case: cream / dominant -->
+    <div class="canvas cream cp">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+        <div class="eyebrow" style="margin-bottom: 0;">Featured — Brand System Built</div>
+        <div style="font-size: 10px; color: var(--t); font-style: italic;">Client name and identifying details redacted.</div>
+      </div>
+      <div class="d2" style="color: var(--o); max-width: 640px;">Large, acquisition-focused organization — Two-year embedded engagement.</div>
+      <div class="body-md mt12" style="max-width: 600px;">High-volume ad production. Every ad built from scratch. Manual handoffs between managers, writers, designers, and legal. An entire category of roles existed purely to push work from one stage to the next.</div>
+
+      <!-- Stat bar -->
+      <div class="stat-bar">
+        <div class="stat-cell">
+          <div class="stat-num">↑</div>
+          <div class="stat-label">Faster time to market</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">↑</div>
+          <div class="stat-label">Ad performance</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">↓</div>
+          <div class="stat-label">Coordination overhead</div>
+        </div>
+      </div>
+
+      <div class="grid2 mt20">
+        <div>
+          <div class="d4" style="color: var(--o); margin-bottom: 12px;">The System Built</div>
+          <div class="flex-col">
+            <div class="card" style="gap: 6px; padding: 16px;">
+              <div class="vcell-label" style="font-size: 12px; margin-bottom: 0;">Champion Templates</div>
+              <div class="vcell-body">10 proven ad structures from performance data. Rotate and refine — not reinvent.</div>
+            </div>
+            <div class="card" style="gap: 6px; padding: 16px;">
+              <div class="vcell-label" style="font-size: 12px; margin-bottom: 0;">Automated Pipeline (Airtable)</div>
+              <div class="vcell-body">Work moves through with human tollgates. No traffic coordinator required.</div>
+            </div>
+            <div class="card" style="gap: 6px; padding: 16px;">
+              <div class="vcell-label" style="font-size: 12px; margin-bottom: 0;">AI Brief Agents</div>
+              <div class="vcell-body">Days → minutes. Brand rules and legal requirements baked in from the start.</div>
+            </div>
+            <div class="card" style="gap: 6px; padding: 16px;">
+              <div class="vcell-label" style="font-size: 12px; margin-bottom: 0;">Copy Variation Systems</div>
+              <div class="vcell-body">Four distinct angles per piece. Writers focused on ideas, not mechanics.</div>
+            </div>
+            <div class="card" style="gap: 6px; padding: 16px;">
+              <div class="vcell-label" style="font-size: 12px; margin-bottom: 0;">Brand Intelligence Layer</div>
+              <div class="vcell-body">Claude skills encoding brand and operational knowledge for reuse across the company.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="d4" style="color: var(--o); margin-bottom: 12px;">What Changed</div>
+          <div class="body-md" style="line-height: 1.7;">Faster time to market across every format. Better ad performance — starting from proven templates instead of blank slates. Automated coordination eliminated an entire category of labor. Reduced legal friction — compliance baked into briefs, not checked afterward. Creative team spending more time on ideas, less time buried in production mechanics.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supporting Cases: cream 3-col -->
+    <div class="canvas cream cp" style="border-top: var(--border-w) solid rgba(26,23,20,0.08);">
+      <div class="vgrid g3">
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 10px; min-height: 160px;">
+          <div><div class="vcell-label">Atlantis Bahamas</div><div style="font-size: 9px; color: var(--t); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Hospitality · Brand System</div></div>
+          <div class="vcell-body">Brand coherence across hospitality, entertainment, and retail verticals at significant scale. Consistency without individual approval at every step.</div>
+        </div>
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 10px; min-height: 160px;">
+          <div><div class="vcell-label">Guinness · Diageo</div><div style="font-size: 9px; color: var(--t); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">CPG · Brand Stewardship</div></div>
+          <div class="vcell-body">250+ years of brand equity. Encoded judgment: what gets protected, what gets evolved. Brand evolution without the creative director in every room.</div>
+        </div>
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 10px; min-height: 160px;">
+          <div><div class="vcell-label">Powerade · Coca-Cola</div><div style="font-size: 9px; color: var(--t); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">CPG · Performance Marketing</div></div>
+          <div class="vcell-body">High volume, short shelf life, conversion-focused. Systems maintained emotional signal at production volume. Production speed without brand drift.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credentials -->
+    <div class="canvas cream cp" style="border-top: var(--border-w) solid rgba(26,23,20,0.08);">
+      <div class="eyebrow">Extended Portfolio</div>
+      <div class="body-md" style="max-width: 500px; margin-bottom: 12px;">Engagements spanning retail, aviation, enterprise, and consumer brands.</div>
+      <div class="creds">
+        <div class="cred-tag">Breeze Airways</div>
+        <div class="cred-tag">Neiman Marcus</div>
+        <div class="cred-tag">Collective OS</div>
+      </div>
+      <div style="font-size: 11px; color: var(--t); font-style: italic; margin-top: 12px;">Detail pages for individual engagements available post-launch.</div>
+    </div>
+
+    <!-- CTA: vermillion -->
+    <div class="canvas verm cp center" style="padding-top: 48px; padding-bottom: 48px;">
+      <div class="d2" style="max-width: 480px; margin: 0 auto;">If what you've seen here is the kind of problem you're sitting with — let's talk.</div>
+      <div class="btn-row" style="justify-content: center; margin-top: 24px;">
+        <div class="btn btn-cream btn-lg">Start a Conversation</div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div>
+
+  <div class="ann-col">
+    <div class="ann-page-title">SM-04 · Work</div>
+    <div class="ann-page-url">work.html · /work</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Hero — Frame Before Evidence</div>
+        <div class="ann-text">Sets the framing before the reader sees any case. "Not projects. Systems." redefines what they're about to see. No CTA — the cases do the convincing. Min-height 240px, not full-height.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Featured Case — Cream · Most Space on Page</div>
+        <div class="ann-text"><strong>Dominant element — more space than any other section.</strong> Stat bar: HN 300, 48px numbers (directional ↑↓, never invented percentages). All 5 system elements must appear: champion templates, pipeline, brief agents, copy variation, brand intelligence layer. Client redaction note always present.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Supporting Cases — Cream · 3-Col Grid</div>
+        <div class="ann-text">Each case: client name + context tag + situation (1 sentence) + system element + what changed (1 sentence). <strong>No logo wall. No vague outcomes.</strong> Builder drafts from available context — flags what needs confirmation before publish. Kyocera optional if details unavailable.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">4</div>
+      <div class="ann-body">
+        <div class="ann-label">Credentials — Cream · Text Only</div>
+        <div class="ann-text">Client names as styled text tags — never logos. Brief intro copy. Italic note about detail pages post-launch. This section is a pointer to depth, not a gallery.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background: var(--v-dark);">5</div>
+      <div class="ann-body">
+        <div class="ann-label">CTA — Vermillion Canvas</div>
+        <div class="ann-text">Headline references what they've just seen. CTA: cream bg, vermillion text. Centered. This is a warm close after evidence-heavy content — tone drops slightly from commanding to invitational.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /SM-04 -->
+
+
+<!-- ══════════════════════════════════════════
+     SM-05  INSIGHTS INDEX
+══════════════════════════════════════════ -->
+<div id="p05" class="wf-page">
+  <div class="page-comp">
+
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link">How We Work</span>
+        <span class="nav-link">Work</span>
+        <span class="nav-link">About</span>
+        <span class="nav-link active">Insights</span>
+      </div>
+      <div class="nav-right"><div class="nav-cta">Start a Conversation</div></div>
+    </div>
+
+    <!-- Hero: obsidian / shorter -->
+    <div class="canvas obsidian cp" style="min-height: 200px; display: flex; flex-direction: column; justify-content: center;">
+      <div class="eyebrow">Insights</div>
+      <div class="d1" style="max-width: 600px;">Published arguments on creativity at scale, Brand Systems, and the future of creative operations.</div>
+      <div class="body-md mt12" style="max-width: 480px;">Every piece connects back to the same founding argument. This is not a blog — it's a body of thinking.</div>
+    </div>
+
+    <!-- Featured Article: cream / 1.5fr split -->
+    <div class="canvas cream cp">
+      <div class="vgrid g-split" style="align-items: start; gap: var(--border-w);">
+        <div class="vcell" style="padding: 28px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="cat-pill" style="margin-bottom: 14px;">Founding Argument</div>
+            <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.03em; color: var(--o); line-height: 1.1; margin-bottom: 12px;">The Case for Brand Systems</div>
+            <div class="vcell-body" style="font-size: 13px; line-height: 1.6;">Brands have more design needs today than at any point in history. The model the creative industry built to handle this wasn't designed for this scale. Here's what the right answer looks like.</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; color: var(--t); margin-bottom: 14px;">May 2026 · ~10 min read</div>
+            <div class="btn btn-ghost-dark">Read the argument →</div>
+          </div>
+        </div>
+        <div class="flex-col" style="gap: var(--border-w);">
+          <div class="vcell" style="padding: 20px; min-height: 110px;">
+            <div class="cat-pill" style="margin-bottom: 10px;">Supporting Argument</div>
+            <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: var(--o); line-height: 1.2;">We Stopped Making Brand Guides. Here's What We Make Instead.</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;"><span style="font-size: 10px; color: var(--t);">TBD · ~8 min</span><div class="arrow-btn">→</div></div>
+          </div>
+          <div class="vcell" style="padding: 20px; min-height: 110px;">
+            <div class="cat-pill" style="margin-bottom: 10px;">Methodology</div>
+            <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: var(--o); line-height: 1.2;">Supporting Article #2 — Title TBD</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;"><span style="font-size: 10px; color: var(--t);">TBD · ~7 min</span><div class="arrow-btn">→</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email capture: vermillion -->
+    <div class="canvas verm cp" style="text-align: center;">
+      <div class="d3" style="max-width: 480px; margin: 0 auto;">Get the thinking as it develops.</div>
+      <div class="body-md mt12" style="max-width: 380px; margin: 0 auto;">One substantive piece per month on creativity at scale, Brand Systems, and creative operations strategy. No filler.</div>
+      <div class="email-row" style="max-width: 380px; margin: 16px auto 0;">
+        <div class="email-input" style="text-align: left;">your@email.com</div>
+        <div class="btn btn-cream">Get the thinking</div>
+      </div>
+      <div style="font-size: 10px; color: rgba(237,235,216,0.4); margin-top: 10px;">No checkboxes. No fine print beyond standard privacy assurance.</div>
+    </div>
+
+    <!-- Article grid: cream 3-col -->
+    <div class="canvas cream cp">
+      <div class="vgrid g3">
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 10px; min-height: 160px;">
+          <div class="cat-pill">Founding Argument</div>
+          <div class="card-title">The Case for Brand Systems</div>
+          <div class="card-excerpt">The model built to handle creative scale wasn't designed for it.</div>
+          <div class="card-meta">May 2026 · 10 min <div class="arrow-btn" style="width: 28px; height: 28px; font-size: 11px;">→</div></div>
+        </div>
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 10px; min-height: 160px;">
+          <div class="cat-pill">Supporting</div>
+          <div class="card-title">We Stopped Making Brand Guides. Here's What We Make Instead.</div>
+          <div class="card-excerpt">One sentence excerpt about what changed and why this shift matters.</div>
+          <div class="card-meta">TBD · 8 min <div class="arrow-btn" style="width: 28px; height: 28px; font-size: 11px;">→</div></div>
+        </div>
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 10px; min-height: 160px;">
+          <div class="cat-pill">Methodology</div>
+          <div class="card-title">Supporting Article #2 — Title TBD</div>
+          <div class="card-excerpt">One sentence excerpt here, 14px Inter, muted obsidian.</div>
+          <div class="card-meta">TBD · 7 min <div class="arrow-btn" style="width: 28px; height: 28px; font-size: 11px;">→</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div>
+
+  <div class="ann-col">
+    <div class="ann-page-title">SM-05 · Insights Index</div>
+    <div class="ann-page-url">insights.html · /insights</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Hero — Shorter Than Other Pages</div>
+        <div class="ann-text">This is an archive, not a landing page. <strong>Shorter hero (min 200px, not full-height).</strong> Headline names what this section IS — arguments, not articles. Sub-copy: "This is not a blog — it's a body of thinking."</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Featured Article — Cream · 1.5fr / 1fr Split</div>
+        <div class="ann-text">Anchor article dominant on left. Title: HN 800, 28px. Excerpt: 2–3 sentences. CTA: "Read the argument →". Two supporting articles stacked right — each with category pill, title (HN 800, 16px), date/read-time, and circle arrow button (36px, stroke only).</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background: var(--v-dark);">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Email Capture — Vermillion · Full Width</div>
+        <div class="ann-text">Centered layout. <strong>Not "subscribe to our newsletter"</strong> — "Get the thinking as it develops." Email input + single button inline. Cream bg button, vermillion text. No checkboxes. Privacy line in 10px cream 40%.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">4</div>
+      <div class="ann-body">
+        <div class="ann-label">Article Grid — Cream · 3-Col → 1-Col Mobile</div>
+        <div class="ann-text"><strong>Grid must expand cleanly — no hardcoded article count.</strong> Each card: category pill (vermillion outline, 100px radius), title HN 800 16px, 1-sentence excerpt Inter 12px, date + reading time muted, circle arrow bottom right (28px). Vermillion-gap grid at 1.5px.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">⚑</div>
+      <div class="ann-body">
+        <div class="ann-label">Publish Gate</div>
+        <div class="ann-text">Page can be built now. <strong>Do not publish until SM-06 exists</strong> and at least two supporting articles are written (SM-08). The index needs content to populate.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /SM-05 -->
+
+
+<!-- ══════════════════════════════════════════
+     SM-06  ANCHOR ARTICLE PAGE
+══════════════════════════════════════════ -->
+<div id="p06" class="wf-page">
+  <div class="page-comp">
+
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link">How We Work</span>
+        <span class="nav-link">Work</span>
+        <span class="nav-link">About</span>
+        <span class="nav-link active">Insights</span>
+      </div>
+      <div class="nav-right"><div class="nav-cta">Start a Conversation</div></div>
+    </div>
+
+    <!-- Article header: obsidian / tall not full -->
+    <div class="canvas obsidian cp" style="min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 44px;">
+      <div class="eyebrow" style="margin-bottom: 20px;">Founding Argument</div>
+      <div class="d1" style="max-width: 700px; font-size: 56px;">The Case for Brand Systems</div>
+      <div class="body-lg mt12" style="max-width: 600px;">The value of judgment went up the moment the cost of production went down. Here's why that changes everything about how creative operations need to be structured.</div>
+      <div class="art-byline mt16">
+        <span>Santos-Morales®</span>
+        <span>·</span>
+        <span>May 2026</span>
+        <span>·</span>
+        <span>~10 min read</span>
+      </div>
+    </div>
+
+    <!-- Article body: cream / 720px centered -->
+    <div class="canvas cream" style="padding: 0;">
+      <div class="article-col">
+        <div class="art-section-head">The Scale Problem</div>
+        <div class="art-body">Brands have more design needs today than at any point in history. Ads across a dozen platforms, each with its own specs and shelf life. Social content that demands daily production and disappears within 48 hours. Websites, decks, email campaigns, event materials, internal communications…</div>
+        <div class="art-body">The production process compounds the problem. A brief goes out and collects opinions from everyone with a stake in the outcome — and in most organizations, that is more people than it should be. Each handoff is a chance for the original intention to dilute.</div>
+
+        <div class="art-pullquote">"The value of judgment went up the moment the cost of production went down."</div>
+
+        <div class="art-section-head">The Thesis</div>
+        <div class="art-body">When production was expensive, judgment was secondary. Now production is cheap and effectively unlimited. The model that worked under scarcity breaks under abundance. When anyone can generate output in seconds, the question of which output is worth building becomes the most valuable question in the organization.</div>
+
+        <div class="art-section-head">What Brand Systems Are</div>
+        <div class="art-body">A Brand System is not a brand guidelines document. It is not a better PDF. It is not an AI tool. A Brand System is the full infrastructure: Figma design systems, Canva and Creative Cloud libraries, AI agents, brief templates, automated pipelines, performance feedback loops, and the processes that connect them.</div>
+
+        <div class="art-section-head">Why Judgment and Process Matter More at Scale</div>
+        <div class="art-body">At scale, the cost of a wrong judgment call compounds. Getting the brand voice slightly off in one piece of content is a small problem. Getting it off in ten thousand pieces distributed across every channel simultaneously is a brand problem — one that takes longer to fix than it took to create.</div>
+
+        <div class="art-section-head">A Different Kind of Partner</div>
+        <div class="art-body">The firm that builds Brand Systems is not an agency. It is not a management consultancy. It is not an AI studio. What this work requires is a partner that closes the full loop: creative authority that knows what right looks like, operational rigor that knows how to make right happen at scale, and an embedded model that means the system gets built for the specific organization.</div>
+
+        <div style="border-top: var(--border-w) solid rgba(26,23,20,0.1); margin-top: 32px; padding-top: 16px; font-size: 12px; color: var(--t); font-style: italic;">Santos-Morales® builds Brand Systems for organizations navigating creativity at scale.</div>
+      </div>
+    </div>
+
+    <!-- Article footer: cream -->
+    <div class="canvas cream cp" style="border-top: var(--border-w) solid rgba(26,23,20,0.08);">
+      <div class="eyebrow">Related</div>
+      <div class="vgrid g2" style="max-width: 680px; margin: 0 auto 24px;">
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 8px; min-height: 120px;">
+          <div class="cat-pill">Supporting Argument</div>
+          <div class="card-title">We Stopped Making Brand Guides. Here's What We Make Instead.</div>
+          <div class="card-meta">TBD <div class="arrow-btn" style="width: 28px; height: 28px; font-size: 11px;">→</div></div>
+        </div>
+        <div class="vcell" style="display: flex; flex-direction: column; gap: 8px; min-height: 120px;">
+          <div class="cat-pill">Methodology</div>
+          <div class="card-title">Supporting Article #2 — Title TBD</div>
+          <div class="card-meta">TBD <div class="arrow-btn" style="width: 28px; height: 28px; font-size: 11px;">→</div></div>
+        </div>
+      </div>
+      <div style="max-width: 680px; margin: 0 auto;">
+        <div style="background: rgba(26,23,20,0.04); border: var(--border-w) solid rgba(26,23,20,0.08); border-radius: var(--r-sm); padding: 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <div class="d4" style="color: var(--o);">Want to talk about your creative operation?</div>
+          <div class="btn btn-ghost-dark">Start a conversation →</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="body-md" style="white-space: nowrap;">Get future pieces from Santos-Morales</div>
+          <div class="email-row" style="flex: 1; margin-top: 0;">
+            <div class="email-input light">your@email.com</div>
+            <div class="btn btn-primary">Subscribe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div>
+
+  <div class="ann-col">
+    <div class="ann-page-title">SM-06 · Article Page Template</div>
+    <div class="ann-page-url">insights/the-case-for-brand-systems.html</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Article Header — Obsidian · Tall Not Full</div>
+        <div class="ann-text">Content anchored to the bottom (flex-end). Category pill → title → deck → byline reading top-to-bottom. Title: HN 900, ~56px, cream. Deck: Inter 400, 16px, cream 62%. Byline: firm · date · read time in a flex row. <strong>No hero image — the title is the visual.</strong></div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Article Body — Cream · 720px Max Width</div>
+        <div class="ann-text"><strong>Reading width, not page width.</strong> Max-width 680px centered (approximate 720px at actual scale). Body: Inter 400, 14px, line-height 1.75, dark obsidian. Section heads: HN 800, 22px, vermillion, −0.02em. Pull quote: HN 700, 22px, vermillion, bordered top+bottom, centered. <strong>No bullet lists anywhere</strong> — enumerate in prose or numbered paragraphs.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num crm">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Article Footer — Cream · 3 Components</div>
+        <div class="ann-text">All content within same 680px column as body text. Three components: (1) 2-col related articles grid, (2) Contact CTA bar — inline, not a section, (3) Email capture inline. <strong>This template is reused for all future Insights articles</strong> — build for reuse.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">⚑</div>
+      <div class="ann-body">
+        <div class="ann-label">SEO / GEO — Builder Must Implement</div>
+        <div class="ann-text">Title tag · Meta description · Open Graph · Twitter card · Article schema markup. GEO targets: "creativity at scale," "brand systems," "brand consistency AI," "creative operations strategy."</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /SM-06 -->
+
+
+<!-- ══════════════════════════════════════════
+     SM-07  CONTACT
+══════════════════════════════════════════ -->
+<div id="p07" class="wf-page">
+  <div class="page-comp">
+
+    <div class="wf-nav">
+      <div class="nav-logo">Santos<em>-</em>Morales®</div>
+      <div class="nav-links">
+        <span class="nav-link">How We Work</span>
+        <span class="nav-link">Work</span>
+        <span class="nav-link">About</span>
+        <span class="nav-link">Insights</span>
+      </div>
+      <div class="nav-right">
+        <div class="nav-cta" style="background: transparent; border: var(--border-w) solid rgba(237,235,216,0.25); color: rgba(237,235,216,0.7);">Start a Conversation</div>
+      </div>
+    </div>
+
+    <!-- Main: obsidian / full page / 2-col -->
+    <div class="canvas obsidian cp" style="min-height: 480px; border: 3px solid var(--v);">
+      <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start;">
+
+        <!-- Left: copy -->
+        <div>
+          <div class="eyebrow">Let's Talk</div>
+          <div class="d2" style="max-width: 420px;">Tell us what you're working on.</div>
+          <div class="body-lg mt16" style="max-width: 400px;">If your creative operation is under more pressure than it was two years ago and you've started to think the infrastructure might be the problem — that's the conversation to have.</div>
+          <div class="body-lg mt12" style="max-width: 400px;">We'll spend 30 minutes understanding what's happening, and tell you honestly whether we think we can help.</div>
+          <div style="margin-top: 24px;">
+            <div style="font-size: 10px; color: rgba(237,235,216,0.35); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;">Or email directly</div>
+            <div style="font-size: 14px; color: rgba(237,235,216,0.65); text-decoration: underline; text-decoration-color: rgba(237,235,216,0.2);">juan@chameleon.co</div>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div>
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <div class="form-field">Your name</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <div class="form-field">your@email.com</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company</label>
+            <div class="form-field">Your organization</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">What are you working on?</label>
+            <div class="form-field tall">Describe what's happening — the challenge, the scale, where things feel broken.</div>
+          </div>
+          <div class="btn btn-primary" style="width: 100%; justify-content: center; padding: 13px 0; border-radius: var(--r-btn); font-size: 13px; margin-top: 4px;">Send it →</div>
+          <div style="font-size: 10px; color: rgba(237,235,216,0.25); margin-top: 10px;">No required asterisks. No CAPTCHA. No consent checkboxes beyond legal requirement.</div>
+        </div>
+      </div>
+
+      <!-- Confirmation state annotation inline -->
+      <div style="margin-top: 32px; border-top: var(--border-w) solid rgba(237,235,216,0.07); padding-top: 24px;">
+        <div style="font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(237,235,216,0.25); margin-bottom: 12px;">Confirmation state — replaces form on successful submit</div>
+        <div class="confirm-box" style="max-width: 400px;">
+          <div class="confirm-head">We got it.</div>
+          <div class="confirm-body">We'll read what you sent and be back within one business day.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="footer-logo">Santos-Morales® — Brand Systems</div>
+      <div class="footer-copy">juan@chameleon.co · © 2026</div>
+    </div>
+
+  </div>
+
+  <div class="ann-col">
+    <div class="ann-page-title">SM-07 · Contact</div>
+    <div class="ann-page-url">contact.html · /contact</div>
+
+    <div class="ann-item">
+      <div class="ann-num">1</div>
+      <div class="ann-body">
+        <div class="ann-label">Nav — Ghost CTA Variant</div>
+        <div class="ann-text">On this page, the nav CTA changes from filled vermillion to a ghost outline (cream stroke, cream text) — because "Start a Conversation" IS the page. The filled CTA would be redundant. All other nav elements unchanged.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">2</div>
+      <div class="ann-body">
+        <div class="ann-label">Main Section — Unique Treatment</div>
+        <div class="ann-text"><strong>Obsidian canvas outlined with 3px vermillion border</strong> — same technique as About hero. Vermillion body becomes the frame. The page is simple enough to be a single section — no multiple canvases needed. <strong>55% / 45% two-column split</strong> (left copy, right form).</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">3</div>
+      <div class="ann-body">
+        <div class="ann-label">Left Copy — Invitation Between Equals</div>
+        <div class="ann-text">Eyebrow: "Let's Talk." Headline must feel like <strong>an invitation, not a gatekeeping form</strong>. "Tell us what you're working on" or similar — specific, direct. Sub-copy: 2 sentences naming the exact situation the right CMO is in. Fallback email link below (Inter 14px, underlined, cream 65%).</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">4</div>
+      <div class="ann-body">
+        <div class="ann-label">Form — 4 Fields Maximum</div>
+        <div class="ann-text">Name · Email · Company · What are you working on? (textarea, 4 rows). <strong>No required asterisks. No CAPTCHA. No consent checkboxes beyond legal requirement.</strong> Submit: "Send it →" — vermillion bg, cream, full-width. Field labels as questions, not labels. Placeholder: "Describe what's happening — the challenge, the scale, where things feel broken."</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">5</div>
+      <div class="ann-body">
+        <div class="ann-label">Confirmation State</div>
+        <div class="ann-text"><strong>No page refresh on submit.</strong> Replace form in-place with confirmation state. Head: "We got it." Body: "We'll read what you sent and be back within one business day." Error state: inline validation on specific field only — not a page-level error banner.</div>
+      </div>
+    </div>
+    <div class="ann-divider"></div>
+
+    <div class="ann-item">
+      <div class="ann-num">⚑</div>
+      <div class="ann-body">
+        <div class="ann-label">Form Handler Required</div>
+        <div class="ann-text">Form submission via Formspree, Netlify Forms, or equivalent static handler. <strong>Form must be functional and tested before marking sprint done.</strong> Mobile: single column, form moves below heading.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /SM-07 -->
+
+
+</div><!-- /wf-pages -->
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.wf-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
