@@ -18,7 +18,6 @@ last_activity: "2026-08-27"
 
 ## Active
 
-**SM-16 — Findable & Shareable** — Built 2026-08-27 · Awaiting live verification of social cards, plus Nemo's favicon and OG artwork to replace the placeholders
 
 
 **SM-07 — Contact** — Builder assigned 2026-05-25 · Built 2026-05-25 · **Blocked — Formspree endpoints pending**
@@ -99,6 +98,15 @@ Not yet approved for build. Waiting on user approval before entering Ready.
 ---
 
 ## Done
+
+### SM-16 — Findable & Shareable
+**Completed:** 2026-08-27 · **Verified live**
+**Artifacts:** `/og/` (11 cards) · favicon set + `site.webmanifest` · `sitemap.xml` · `robots.txt` · `404.html` · social meta + JSON-LD on all 10 pages
+**Builder notes:** `sprints/sprint-16-findable-shareable.md`
+**Summary:** `og:image` 0 → 10 pages, canonical 1 → 10, JSON-LD 4 → 10. Cards generated headless at 1200×630 from each page's existing h1 and eyebrow — copy was frozen, so nothing new was authored.
+**Live verification:** LinkedIn unfurls correctly · 404 renders · favicon reads in-tab · Slack initially showed no card, traced to Slack's workspace-wide unfurl cache holding a pre-deploy result, confirmed by re-pasting with a `?v=2` query string.
+**Outstanding:** favicon and OG art are placeholders — Nemo is designing replacements. They swap file-for-file in `/og/` and at root, no markup change. `X-Robots-Tag: noindex` on preview deployments assumed but never confirmed.
+
 
 ### SM-15 — Case Study: Chameleon Collective + email links
 **Completed:** 2026-08-27 · **Live:** `/work/teaching-a-brand-to-build-itself.html`

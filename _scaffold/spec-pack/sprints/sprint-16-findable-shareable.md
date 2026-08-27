@@ -1,7 +1,7 @@
 # Sprint 16 — Findable & Shareable
 
 **Spec ID:** SM-16
-**Status:** built — pending live verification of social cards
+**Status:** done — verified live 2026-08-27
 **Priority:** 1
 **Builder type:** Website
 **Dependencies:** None for Parts B–E. Part A is an asset handoff from Nemo; Part B ships with a generated default in the meantime.
@@ -218,7 +218,7 @@ Obsidian canvas, global nav and footer, short display headline, one line of body
 - [x] 11 OG cards render at exactly 1200×630 with no overflow and no collision with the footer rule
 
 ### Blockers
-Device file-staging was denied mid-sprint (`untrusted_device` — stale desktop sign-in), so the **404 page and the favicon were never rendered in a browser**. Static checks pass. Verify visually after deploy.
+None outstanding. Device file-staging was denied mid-sprint (`untrusted_device` — stale desktop sign-in), so the **404 page and the favicon were never rendered in a browser**. Static checks pass. Verify visually after deploy.
 
 ### Handoff — must be done on the live site
 - **Social cards cannot be tested before deploy.** LinkedIn Post Inspector and Slack cannot see preview deployments. Run them against production URLs once merged, and re-scrape in Post Inspector to clear LinkedIn's cache.
