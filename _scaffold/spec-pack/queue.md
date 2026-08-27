@@ -18,7 +18,7 @@ last_activity: "2026-08-27"
 
 ## Active
 
-**SM-15 — Case Study: Chameleon Collective** — Built 2026-08-27 · **Blocked — client sign-off pending before publish**
+**SM-15 — Case Study: Chameleon Collective** — Built 2026-08-27 · Publish gate lifted by Nemo 2026-08-27 · Ready to merge
 
 **SM-07 — Contact** — Builder assigned 2026-05-25 · Built 2026-05-25 · **Blocked — Formspree endpoints pending**
 

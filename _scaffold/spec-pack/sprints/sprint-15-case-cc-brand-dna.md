@@ -1,7 +1,7 @@
 # Sprint 15 — Case Study: Chameleon Collective Brand System
 
 **Spec ID:** SM-15
-**Status:** built — publish gated on client sign-off
+**Status:** built — cleared to publish
 **Priority:** 9
 **Builder type:** Website
 **Dependencies:** SM-02R done — `styles.css` and `scripts.js` must exist at project root. SM-04 done — `work.html` must exist; this sprint adds a card to it. Read the `styles.css` token block and `components/index.md` before writing any page CSS.
@@ -50,7 +50,7 @@ Source: `Working Files/case-teaching-a-brand-to-build-itself.md`
 
 The file is structured section by section in build order and includes the eyebrow, title, deck, meta bar, both pull quotes, the stat bar figures, the SEO title, the meta description, and the GEO keyword targets. It closes with a guardrail check — read it, because it explains why certain phrasings are the way they are.
 
-**Publishing gate:** the client is named. This page must not go live until Chameleon Collective has signed off on the case study and on the specific operational details it discloses. Build it, but flag it in Builder Notes and leave it out of the sitemap until the Planner confirms clearance.
+**Publishing:** the client is named. Nemo lifted the sign-off gate on 2026-08-27 — the page ships with the rest of the branch. If Chameleon later wants the engagement described less specifically, the section to revisit is The Turning Point, which is the only place naming a concrete mistake.
 
 ---
 
@@ -250,7 +250,6 @@ Patterns to register: `CaseHero`, `CaseSituation`, `CasePullquote`, `CaseSystemS
 - [ ] Renders correctly at 375px, 768px, and 1280px
 - [ ] Meta bar collapses correctly at both breakpoints
 - [ ] `fade-up` applied to sections short enough to trigger the 8% IntersectionObserver threshold; **omitted** from any canvas tall enough to make 8% unreachable on a 812px mobile viewport (see SM-06 Builder Notes for the arithmetic)
-- [ ] Publishing gate flagged — page excluded from sitemap pending client clearance
 
 ---
 
@@ -363,7 +362,6 @@ Rendered headless at 1280 / 768 / 375px.
 Four defects found in the render pass and fixed: the governance rule was losing to `.case-turning p` on specificity and rendering at body size; the coda link inherited dark body colour from `.text-link`'s inline-flex; the monotone specimen bands were too cramped to read; the cream swatch was invisible against the cell.
 
 ### Handoff
-- **Publish gate live.** Page is excluded from the sitemap until Chameleon Collective signs off — particularly on the "charcoal" drift account in The Turning Point.
 - Related-case cards link to `../work.html` as placeholders. Point them at real detail pages as SM-10 – SM-13 ship.
 - Formspree was removed site-wide in this branch; contact and all four email captures now compose `mailto:juan@chameleon.co`. Restore proper form handling when Formspree is set up.
 - SM-10's first task is promoting the eleven case-study patterns to `styles.css` Section 16.
