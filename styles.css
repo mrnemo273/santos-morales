@@ -963,3 +963,55 @@ sup { font-size: 0.55em; vertical-align: super; }
   white-space: nowrap;
   border: 0;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   16. ARTICLE DIAGRAMS — HTML VARIANTS (SM-09)
+   Tabular and stacked diagrams were previously drawn as SVG
+   <text>, which scaled to ~6px at 375px and was invisible to
+   search engines. Rebuilt as real markup: responsive by
+   default, selectable, indexable, screen-reader legible.
+   Only genuine charts stay as SVG, with labels in HTML.
+   ═══════════════════════════════════════════════════════════ */
+
+.art-table                 { width: 100%; border-collapse: collapse; font-family: var(--font-ui); }
+.art-table th,
+.art-table td              { text-align: left; vertical-align: top; padding: 16px 18px; font-size: 15px; line-height: 1.55; border-top: 1px solid rgba(26, 23, 20, 0.10); }
+.art-table thead th        { border-top: 0; padding-bottom: 12px; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-surface-dark); }
+.art-table thead th.is-new { color: var(--color-brand); }
+.art-table tbody th        { width: 24%; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(26, 23, 20, 0.5); }
+.art-table td              { color: var(--color-surface-dark); }
+.art-table td.is-new       { background: rgba(241, 90, 48, 0.05); }
+
+.art-stack                 { display: flex; flex-direction: column; gap: 1px; background: rgba(26, 23, 20, 0.10); border: 1px solid rgba(26, 23, 20, 0.10); }
+.art-stack-row             { background: var(--color-surface); display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: baseline; padding: 18px 20px; }
+.art-stack-name            { font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-surface-dark); }
+.art-stack-desc            { font-family: var(--font-ui); font-size: 14.5px; line-height: 1.55; color: rgba(26, 23, 20, 0.75); }
+
+.art-chart                 { position: relative; }
+.art-chart-keys            { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.art-chart-key             { font-family: var(--font-ui); font-size: 12px; font-weight: 500; color: rgba(26, 23, 20, 0.7); }
+.art-chart-key--new        { color: var(--color-brand); font-weight: 600; }
+.art-chart svg             { display: block; width: 100%; height: auto; }
+.art-chart-axis            { position: relative; height: 15px; margin-top: 8px; }
+.art-chart-axis span       { position: absolute; font-family: var(--font-ui); font-size: 11px; color: rgba(26, 23, 20, 0.55); }
+.art-chart-axis .ax-start  { left: 8.3%; transform: translateX(-50%); }
+.art-chart-axis .ax-mid    { left: 50%;  transform: translateX(-50%); }
+.art-chart-axis .ax-end    { left: 91.7%; transform: translateX(-50%); }
+.art-chart-note            { margin-top: 16px; text-align: center; font-family: var(--font-ui); font-size: 13.5px; line-height: 1.55; color: rgba(26, 23, 20, 0.7); }
+
+@media (max-width: 640px) {
+  .art-table, .art-table tbody, .art-table tr,
+  .art-table tbody th, .art-table td { display: block; width: auto; }
+  .art-table thead         { display: none; }
+  .art-table tr            { border-top: 1px solid rgba(26, 23, 20, 0.14); padding: 16px 0; }
+  .art-table tbody th      { padding: 0 0 10px; }
+  /* the .is-new tint is kept on mobile — it is the only thing distinguishing
+     the two columns once the table is stacked */
+  .art-table td            { padding: 8px 10px 10px; border-top: 0; }
+  .art-table td:last-child { padding-bottom: 0; }
+  .art-table td::before    { content: attr(data-col); display: block; margin-bottom: 3px; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(26, 23, 20, 0.45); }
+  .art-table td.is-new::before { color: var(--color-brand); }
+  .art-stack-row           { grid-template-columns: 1fr; gap: 7px; }
+  .art-chart-keys          { flex-direction: column; gap: 4px; }
+  .art-chart-axis span     { font-size: 10px; }
+}

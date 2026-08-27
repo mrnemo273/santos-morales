@@ -82,7 +82,6 @@ Not yet approved for build. Waiting on user approval before entering Ready.
 | ID | Item | Type | Notes |
 |---|---|---|---|
 | SM-01R.2 | Homepage — four pillars cycle diagram | Website | The "four pillars as a connected cycle" concept was attempted in SM-01R (SVG approach) and removed — felt wrong. The concept is valid and worth solving deliberately. Needs a design exploration pass before speccing. Not a launch blocker. |
-| SM-09 | Diagram mobile refinement | Website | All four inline article diagrams scale SVG text to ~6px at 375px. **Solution now known** — SM-15's hero proved the pattern: labels in HTML rather than SVG `<text>`, and two SVGs with separate viewBoxes swapped at 700px. Cheap to apply now. |
 | SM-10 ⏸ | `/work/[redacted-client]` detail | Website | Full case study detail. Priority post-launch. **Blocked on SM-15** — inherits the case study template. First task of SM-10 is promoting the template CSS to `styles.css` Section 16 (Section 15 is Utilities). |
 | SM-11 ⏸ | `/work/atlantis` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
 | SM-12 ⏸ | `/work/guinness` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
@@ -98,6 +97,14 @@ Not yet approved for build. Waiting on user approval before entering Ready.
 ---
 
 ## Done
+
+### SM-09 — Article diagram legibility
+**Completed:** 2026-08-27 · **Artifacts:** `insights/we-stopped-making-brand-guides.html`, `insights/the-tastemakers-new-job.html`, `styles.css` Section 16
+**Summary:** The four inline article diagrams rendered all their labels as SVG `<text>`, which scaled with the viewBox to roughly 6px at 375px. Diagnosis found the deeper problem: **three of the four were not charts at all** — two comparison tables and a layered stack, drawn as pictures. Rebuilt those as real HTML (`.art-table`, `.art-stack`); only the genuine line chart stayed SVG, with its labels moved to HTML (`.art-chart`).
+**Result:** smallest text in any diagram is now 10–11px at 375px, down from ~6px, and no longer scales with the viewport. Tables restack to single-column below 640px, with each cell carrying its column name via `data-col`. **~180 words of substantive content became indexable** — SVG `<text>` is poorly read by search engines, so on a site whose stated job is SEO this content was effectively invisible.
+**Verified:** rendered at 1280px and 375px; no horizontal overflow; tag balance clean; all four figures legible.
+**Note:** no copy was written — every word was moved verbatim from the SVG under the copy freeze.
+
 
 ### SM-16 — Findable & Shareable
 **Completed:** 2026-08-27 · **Verified live**

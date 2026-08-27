@@ -164,44 +164,27 @@
         <h2 class="art-section-head">Why Judgment Becomes More Valuable, Not Less</h2>
 
         <!-- Diagram B1: Line Chart — The Inverse Relationship -->
-        <figure class="art-diagram" role="img" aria-label="Line chart showing production cost declining and judgment value rising over time, crossing at the present moment">
-          <svg viewBox="0 0 720 265" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Background -->
-            <rect width="720" height="265" fill="#EDEBD8"/>
-
-            <!-- Baseline -->
-            <line x1="60" y1="195" x2="660" y2="195" stroke="#1A1714" stroke-opacity="0.18" stroke-width="0.75"/>
-
-            <!-- "Now" vertical marker -->
-            <line x1="360" y1="12" x2="360" y2="195" stroke="#F15A30" stroke-width="0.75" stroke-opacity="0.4" stroke-dasharray="3 4"/>
-
-            <!-- Production Cost line (descending) -->
-            <line x1="60" y1="40" x2="660" y2="165" stroke="#1A1714" stroke-opacity="0.38" stroke-width="1"/>
-
-            <!-- Judgment Value line (ascending, vermillion) -->
-            <line x1="60" y1="165" x2="660" y2="40" stroke="#F15A30" stroke-width="1.5"/>
-
-            <!-- Line labels -->
-            <text x="70" y="29" font-family="Inter, sans-serif" font-size="11" fill="#1A1714" opacity="0.42">Production Cost ↓</text>
-            <text x="650" y="29" text-anchor="end" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#F15A30">Judgment Value ↑</text>
-
-            <!-- Crossing point circle -->
-            <circle cx="360" cy="103" r="4" fill="#F15A30"/>
-
-            <!-- Vertical leader from circle down to annotation -->
-            <line x1="360" y1="108" x2="360" y2="218" stroke="#1A1714" stroke-opacity="0.15" stroke-width="0.75"/>
-
-            <!-- Annotation quote (italic, centered below chart) -->
-            <text x="360" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-style="italic" fill="#1A1714" opacity="0.68">The value of judgment went up the moment</text>
-            <text x="360" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-style="italic" fill="#1A1714" opacity="0.68">the cost of production went down.</text>
-
-            <!-- X-axis labels -->
-            <text x="60" y="208" text-anchor="start" font-family="Inter, sans-serif" font-size="11" fill="#1A1714" opacity="0.38">Before</text>
-            <text x="360" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1714" opacity="0.38">Now</text>
-            <text x="660" y="208" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#1A1714" opacity="0.22">Ahead</text>
-          </svg>
-          <figcaption>The relationship that makes Brand Systems necessary.</figcaption>
-        </figure>
+        <figure class="art-diagram">
+            <div class="art-chart">
+              <div class="art-chart-keys">
+                <span class="art-chart-key">Production Cost &#8595;</span>
+                <span class="art-chart-key art-chart-key--new">Judgment Value &#8593;</span>
+              </div>
+              <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg" role="img"
+                   aria-label="Production cost declines while the value of judgment rises; the two lines cross at the present moment.">
+                <line x1="60" y1="195" x2="660" y2="195" stroke="#1A1714" stroke-opacity="0.18" stroke-width="0.75"/>
+                <line x1="360" y1="12" x2="360" y2="195" stroke="#F15A30" stroke-width="0.75" stroke-opacity="0.4" stroke-dasharray="3 4"/>
+                <line x1="60" y1="40" x2="660" y2="165" stroke="#1A1714" stroke-opacity="0.38" stroke-width="1"/>
+                <line x1="60" y1="165" x2="660" y2="40" stroke="#F15A30" stroke-width="1.5"/>
+                <circle cx="360" cy="103" r="4" fill="#F15A30"/>
+              </svg>
+              <div class="art-chart-axis">
+                <span class="ax-start">Before</span><span class="ax-mid">Now</span><span class="ax-end">Ahead</span>
+              </div>
+              <p class="art-chart-note">The value of judgment went up the moment the cost of production went down.</p>
+            </div>
+            <figcaption>The relationship that makes Brand Systems necessary.</figcaption>
+          </figure>
 
         <p class="art-body">There is a version of this story that ends with the creative director replaced — the standard encoded, the system running, the expert no longer needed. It is a compelling and incorrect version.</p>
         <p class="art-body">The counterintuitive reality is this: as production becomes cheaper and more accessible, creative judgment becomes more valuable, not less. The moment the cost of production went down, the value of knowing what to produce — and what not to — went up.</p>
@@ -213,61 +196,20 @@
         <h2 class="art-section-head">What the New Job Looks Like</h2>
 
         <!-- Diagram B2: Comparison Table — Old Model vs New Model -->
-        <figure class="art-diagram" role="img" aria-label="Comparison table: Old Model versus New Model for the creative director role across five dimensions">
-          <svg viewBox="0 0 720 344" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Background -->
-            <rect width="720" height="344" fill="#EDEBD8"/>
-            <!-- New Model col subtle tint -->
-            <rect x="445" y="0" width="275" height="344" fill="rgba(241,90,48,0.05)"/>
-
-            <!-- Column headers -->
-            <text x="307" y="26" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="0.07em" fill="#1A1714">OLD MODEL</text>
-            <text x="582" y="26" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="0.07em" fill="#F15A30">NEW MODEL</text>
-
-            <!-- Hairline after header -->
-            <line x1="0" y1="40" x2="720" y2="40" stroke="#1A1714" stroke-opacity="0.14" stroke-width="0.75"/>
-
-            <!-- Row 1: y=40-92 — "PRIMARY ACTIVITY" (both single line) -->
-            <text x="16" y="70" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">PRIMARY ACTIVITY</text>
-            <text x="307" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Reviewing and approving work</text>
-            <text x="582" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Encoding the standard that governs work</text>
-            <line x1="170" y1="92" x2="720" y2="92" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 2: y=92-156 — "QUALITY CONTROL" (NM: 2 lines, OLD: 1 line) -->
-            <text x="16" y="129" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">QUALITY CONTROL</text>
-            <text x="307" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Proximity — being in or near the room</text>
-            <text x="582" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Infrastructure — the standard</text>
-            <text x="582" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">built into the tools</text>
-            <line x1="170" y1="156" x2="720" y2="156" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 3: y=156-220 — "TIME INVESTMENT" (OLD: 2 lines, NM: 1 line) -->
-            <text x="16" y="192" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">TIME INVESTMENT</text>
-            <text x="307" y="183" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Continuous, distributed</text>
-            <text x="307" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">across every execution</text>
-            <text x="582" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Front-loaded encoding; compounding returns</text>
-            <line x1="170" y1="220" x2="720" y2="220" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 4: y=220-288 — "LEVERAGE" (both 2 lines) -->
-            <text x="16" y="258" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">LEVERAGE</text>
-            <text x="307" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">As far as the creative director</text>
-            <text x="307" y="265" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">can personally reach</text>
-            <text x="582" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">As far as the tools reach —</text>
-            <text x="582" y="265" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">everywhere, simultaneously</text>
-            <line x1="170" y1="288" x2="720" y2="288" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 5: y=288-344 — "WHAT FAILS AT SCALE" (both 1 line) -->
-            <text x="16" y="321" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">WHAT FAILS AT SCALE</text>
-            <text x="307" y="321" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">The reviewer becomes a bottleneck</text>
-            <text x="582" y="321" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Nothing — the system was built for volume</text>
-
-            <!-- Stub col vertical divider -->
-            <line x1="170" y1="40" x2="170" y2="344" stroke="#1A1714" stroke-opacity="0.06" stroke-width="0.75"/>
-
-            <!-- New Model vermillion left border -->
-            <line x1="445" y1="0" x2="445" y2="344" stroke="#F15A30" stroke-width="1.5"/>
-          </svg>
-          <figcaption>The same job, redefined by the conditions under which it operates.</figcaption>
-        </figure>
+        <figure class="art-diagram">
+            <table class="art-table">
+              <caption class="sr-only">Comparison table: Old Model versus New Model for the creative director role across five dimensions</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Old Model</th><th scope="col" class="is-new">New Model</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Primary activity</th><td data-col="Old Model">Reviewing and approving work</td><td class="is-new" data-col="New Model">Encoding the standard that governs work</td></tr>
+              <tr><th scope="row">Quality control</th><td data-col="Old Model">Proximity — being in or near the room</td><td class="is-new" data-col="New Model">Infrastructure — the standard built into the tools</td></tr>
+              <tr><th scope="row">Time investment</th><td data-col="Old Model">Continuous, distributed across every execution</td><td class="is-new" data-col="New Model">Front-loaded encoding; compounding returns</td></tr>
+              <tr><th scope="row">Leverage</th><td data-col="Old Model">As far as the creative director can personally reach</td><td class="is-new" data-col="New Model">As far as the tools reach — everywhere, simultaneously</td></tr>
+              <tr><th scope="row">What fails at scale</th><td data-col="Old Model">The reviewer becomes a bottleneck</td><td class="is-new" data-col="New Model">Nothing — the system was built for volume</td></tr>
+              </tbody>
+            </table>
+            <figcaption>The same job, redefined by the conditions under which it operates.</figcaption>
+          </figure>
 
         <p class="art-body">The creative director who has made this transition describes the work differently than they used to.</p>
         <p class="art-body">Less: reviewing work to find what's wrong. More: defining the standard with enough precision that wrong becomes rare.</p>

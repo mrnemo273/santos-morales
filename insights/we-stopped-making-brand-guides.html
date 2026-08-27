@@ -151,101 +151,33 @@
         <p class="art-body">This is not an AI story. The skill produces good output because the judgment was encoded first — the specific voice guidelines, the visual parameters, the tonal registers for different content types, the approved positioning. Technology delivers the standard at scale. The standard has to exist first, and has to be encoded with enough specificity to be useful.</p>
 
         <!-- Diagram A1: Comparison Table — Brand Guide vs Brand System -->
-        <figure class="art-diagram" role="img" aria-label="Comparison table: Brand Guide versus Brand System across five dimensions">
-          <svg viewBox="0 0 720 324" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Background -->
-            <rect width="720" height="324" fill="#EDEBD8"/>
-            <!-- Brand System col subtle tint -->
-            <rect x="445" y="0" width="275" height="324" fill="rgba(241,90,48,0.05)"/>
-
-            <!-- Column headers -->
-            <text x="307" y="26" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="0.07em" fill="#1A1714">BRAND GUIDE</text>
-            <text x="582" y="26" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="0.07em" fill="#F15A30">BRAND SYSTEM</text>
-
-            <!-- Hairline after header -->
-            <line x1="0" y1="40" x2="720" y2="40" stroke="#1A1714" stroke-opacity="0.14" stroke-width="0.75"/>
-
-            <!-- Row 1: y=40-92 — "WHAT IT IS" -->
-            <text x="16" y="70" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">WHAT IT IS</text>
-            <text x="307" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">A description of the brand</text>
-            <text x="582" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">The brand, executable</text>
-            <line x1="170" y1="92" x2="720" y2="92" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 2: y=92-144 — "WHO CAN USE IT" -->
-            <text x="16" y="122" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">WHO CAN USE IT</text>
-            <text x="307" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Trained practitioners</text>
-            <text x="582" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Anyone with access to the tools</text>
-            <line x1="170" y1="144" x2="720" y2="144" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 3: y=144-204 — "HOW THE STANDARD TRAVELS" (stub: 2 lines) -->
-            <text x="16" y="166" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">HOW THE STANDARD</text>
-            <text x="16" y="182" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">TRAVELS</text>
-            <text x="307" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Via document and interpretation</text>
-            <text x="582" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Via the tools people already use</text>
-            <line x1="170" y1="204" x2="720" y2="204" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 4: y=204-272 — "WHAT IT REQUIRES" (values: 2 lines) -->
-            <text x="16" y="238" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">WHAT IT REQUIRES</text>
-            <text x="307" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Reading, internalization,</text>
-            <text x="307" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">consistency of judgment</text>
-            <text x="582" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Using the template,</text>
-            <text x="582" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">skill, or component</text>
-            <line x1="170" y1="272" x2="720" y2="272" stroke="#1A1714" stroke-opacity="0.08" stroke-width="0.75"/>
-
-            <!-- Row 5: y=272-324 — "WHAT IT PRODUCES" -->
-            <text x="16" y="302" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="0.06em" fill="#1A1714" opacity="0.5">WHAT IT PRODUCES</text>
-            <text x="307" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Correct output when followed</text>
-            <text x="582" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#1A1714">Correct output by default</text>
-
-            <!-- Stub col vertical divider -->
-            <line x1="170" y1="40" x2="170" y2="324" stroke="#1A1714" stroke-opacity="0.06" stroke-width="0.75"/>
-
-            <!-- Brand System vermillion left border -->
-            <line x1="445" y1="0" x2="445" y2="324" stroke="#F15A30" stroke-width="1.5"/>
-          </svg>
-          <figcaption>The gap between documenting a standard and enforcing one.</figcaption>
-        </figure>
+        <figure class="art-diagram">
+            <table class="art-table">
+              <caption class="sr-only">Comparison table: Brand Guide versus Brand System across five dimensions</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Brand Guide</th><th scope="col" class="is-new">Brand System</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">What it is</th><td data-col="Brand Guide">A description of the brand</td><td class="is-new" data-col="Brand System">The brand, executable</td></tr>
+              <tr><th scope="row">Who can use it</th><td data-col="Brand Guide">Trained practitioners</td><td class="is-new" data-col="Brand System">Anyone with access to the tools</td></tr>
+              <tr><th scope="row">How the standard travels</th><td data-col="Brand Guide">Via document and interpretation</td><td class="is-new" data-col="Brand System">Via the tools people already use</td></tr>
+              <tr><th scope="row">What it requires</th><td data-col="Brand Guide">Reading, internalization, consistency of judgment</td><td class="is-new" data-col="Brand System">Using the template, skill, or component</td></tr>
+              <tr><th scope="row">What it produces</th><td data-col="Brand Guide">Correct output when followed</td><td class="is-new" data-col="Brand System">Correct output by default</td></tr>
+              </tbody>
+            </table>
+            <figcaption>The gap between documenting a standard and enforcing one.</figcaption>
+          </figure>
 
         <h2 class="art-section-head">What We Build</h2>
 
         <!-- Diagram A2: System Stack — four layers of a Brand System -->
-        <figure class="art-diagram" role="img" aria-label="The four layers of a Brand System stacked vertically: Design System, Brief Layer, AI Layer, Process Layer">
-          <svg viewBox="0 0 720 224" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Band 1: Cream -->
-            <rect x="0" y="0" width="720" height="56" fill="#EDEBD8"/>
-            <!-- Band 2: Light vermillion tint -->
-            <rect x="0" y="56" width="720" height="56" fill="rgba(241,90,48,0.08)"/>
-            <!-- Band 3: Cream -->
-            <rect x="0" y="112" width="720" height="56" fill="#EDEBD8"/>
-            <!-- Band 4: Light vermillion tint -->
-            <rect x="0" y="168" width="720" height="56" fill="rgba(241,90,48,0.08)"/>
-
-            <!-- Hairlines between bands -->
-            <line x1="0" y1="56" x2="720" y2="56" stroke="#1A1714" stroke-opacity="0.1" stroke-width="0.75"/>
-            <line x1="0" y1="112" x2="720" y2="112" stroke="#1A1714" stroke-opacity="0.1" stroke-width="0.75"/>
-            <line x1="0" y1="168" x2="720" y2="168" stroke="#1A1714" stroke-opacity="0.1" stroke-width="0.75"/>
-
-            <!-- Spine: 3px vermillion vertical bar -->
-            <rect x="0" y="0" width="3" height="224" fill="#F15A30"/>
-
-            <!-- Band 1 -->
-            <text x="19" y="33" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="0.08em" fill="#1A1714">DESIGN SYSTEM</text>
-            <text x="710" y="33" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#1A1714" opacity="0.55">Components, type, color — built into every tool</text>
-
-            <!-- Band 2 -->
-            <text x="19" y="89" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="0.08em" fill="#1A1714">BRIEF LAYER</text>
-            <text x="710" y="89" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#1A1714" opacity="0.55">Brand rules and legal requirements, embedded at intake</text>
-
-            <!-- Band 3 -->
-            <text x="19" y="145" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="0.08em" fill="#1A1714">AI LAYER</text>
-            <text x="710" y="145" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#1A1714" opacity="0.55">Brand knowledge encoded — available without the expert</text>
-
-            <!-- Band 4 -->
-            <text x="19" y="201" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="0.08em" fill="#1A1714">PROCESS LAYER</text>
-            <text x="710" y="201" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#1A1714" opacity="0.55">Automated routing — work moves without manual handoffs</text>
-          </svg>
-          <figcaption>The four layers of a Brand System. Any one of them alone is insufficient.</figcaption>
-        </figure>
+        <figure class="art-diagram">
+            <div class="art-stack">
+              <div class="art-stack-row"><span class="art-stack-name">Design System</span><span class="art-stack-desc">Components, type, color — built into every tool</span></div>
+              <div class="art-stack-row"><span class="art-stack-name">Brief Layer</span><span class="art-stack-desc">Brand rules and legal requirements, embedded at intake</span></div>
+              <div class="art-stack-row"><span class="art-stack-name">AI Layer</span><span class="art-stack-desc">Brand knowledge encoded — available without the expert</span></div>
+              <div class="art-stack-row"><span class="art-stack-name">Process Layer</span><span class="art-stack-desc">Automated routing — work moves without manual handoffs</span></div>
+            </div>
+            <figcaption>The four layers of a Brand System. Any one of them alone is insufficient.</figcaption>
+          </figure>
 
         <p class="art-body">The organizations we work with usually have the brand thinking already done. Guidelines exist. Visual standards are documented. In many cases, there is already a Figma library and a set of templates. The raw material is there.</p>
         <p class="art-body">What is missing is the infrastructure that makes it executable.</p>
