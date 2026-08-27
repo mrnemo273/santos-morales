@@ -312,6 +312,22 @@ Font Awesome **Free ships only Solid, Brands, and a 163-icon Regular subset** �
 
 **Rule for future pages:** pick icons from the Regular subset first, then write the copy to them — not the reverse. Verify glyphs resolve rather than assuming; a missing Regular variant fails silently as a blank box.
 
+### Revision 4 — 2026-08-27 (Nemo)
+
+Feedback: the hero needs a graphic; use the homepage as the reference.
+
+Added **Fig. 01 — Deviation from the standard, before and after the system**, in the same figure language as `index.html`'s hero chart: rules above and below, a small "Fig. 0X" label, a legend, cream + vermillion at 1.5px, and a diagonal hatch fill.
+
+What it plots: a vermillion horizontal line is the brand standard. To its left, cream dots scatter far from it, each tied back by a hairline — deliverables made by many hands with no system, inside a hatched envelope that narrows left to right. A dashed marker is where the specification lands. To its right, the dots collapse onto the line. Axis reads *many hands, no system → the spec lands → on brand by default*. It states the case study's thesis before a word of body copy.
+
+Two implementation decisions worth carrying forward:
+- **All labels are HTML, not SVG `<text>`.** SVG text scales with the viewBox and lands at ~4px on a 375px screen — exactly the SM-09 defect logged against the article diagrams. HTML labels hold their size at every width, and the axis row restacks vertically below 700px instead of overlapping.
+- **Two SVGs, swapped at 700px.** A single 1000×232 viewBox squashes the plot to ~50px tall on mobile, making the scatter unreadable. The narrow variant is 424×224 with fewer, larger marks. Each carries its own `<pattern>` def, since a def inside a `display:none` SVG is not reliably referenceable.
+
+Honours `prefers-reduced-motion`.
+
+**Verification note:** a Playwright `fullPage` screenshot re-triggers CSS entry animations, so the figure captures blank even after a long wait. That is a test artifact, not a page defect — confirm by reading computed opacity, or capture with `reducedMotion: 'reduce'`.
+
 ### Deviations
 - Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
 - Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.
