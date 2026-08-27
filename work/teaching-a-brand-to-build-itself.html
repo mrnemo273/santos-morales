@@ -100,10 +100,47 @@
     .case-practice-cell   { padding: 40px 32px; }
     .case-practice-name   { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); margin-bottom: 12px; }
     .case-practice-body   { font-family: var(--font-ui); font-size: var(--type-body-md); line-height: 1.6; color: rgba(26, 23, 20, 0.75); }
-    .case-token           { margin-top: 26px; border: var(--border-width) solid var(--color-border); padding: 16px; display: flex; align-items: center; gap: 14px; }
-    .case-token-sw        { width: 34px; height: 34px; flex: none; box-shadow: inset 0 0 0 1px rgba(18, 18, 18, 0.12); }
-    .case-token-name      { display: block; font-family: var(--font-ui); font-size: var(--type-body-sm); font-weight: 700; letter-spacing: 0.02em; color: var(--color-surface-dark); }
-    .case-token-role      { display: block; font-family: var(--font-ui); font-size: var(--type-meta); line-height: 1.5; color: var(--color-text-muted); margin-top: 3px; }
+
+    /* 4c · Practice diagrams ───────────────────────────── */
+    .case-dia             { margin-top: 26px; border: var(--border-width) solid var(--color-border); padding: 20px; }
+    .case-dia-cap         { display: block; margin-top: 14px; font-family: var(--font-ui); font-size: var(--type-label-sm); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+
+    /* d1 — token sheet */
+    .dia-tok              { display: flex; flex-direction: column; gap: 12px; }
+    .dia-tok-row          { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; }
+    .dia-tok-chip         { width: 40px; height: 28px; box-shadow: inset 0 0 0 1px rgba(18, 18, 18, 0.12); display: flex; align-items: center; justify-content: center; }
+    .dia-tok-chip--type   { font-family: var(--font-display); font-weight: 800; font-size: 17px; color: var(--color-surface-dark); box-shadow: none; border: var(--border-width) solid var(--color-border); }
+    .dia-tok-chip--type-b { font-family: var(--font-ui); font-weight: 400; font-size: 15px; color: var(--color-surface-dark); box-shadow: none; border: var(--border-width) solid var(--color-border); }
+    .dia-tok-chip--space  { box-shadow: none; border: var(--border-width) solid var(--color-border); position: relative; }
+    .dia-tok-chip--space::after { content: ""; position: absolute; left: 7px; right: 7px; top: 50%; height: 6px; transform: translateY(-50%); border-top: var(--border-width) solid var(--color-brand); border-bottom: var(--border-width) solid var(--color-brand); }
+    .dia-tok-name         { display: block; font-family: var(--font-ui); font-size: var(--type-body-sm); font-weight: 700; letter-spacing: 0.02em; color: var(--color-surface-dark); }
+    .dia-tok-role         { display: block; line-height: 1.5; font-family: var(--font-ui); font-size: var(--type-meta); color: var(--color-text-muted); margin-top: 1px; }
+
+    /* d2 — one page on top of many */
+    .dia-stack            { display: flex; flex-direction: column; gap: 14px; }
+    .dia-stack-card       { border: var(--border-width) solid var(--color-brand); padding: 12px 14px; }
+    .dia-stack-card-label { font-family: var(--font-ui); font-size: var(--type-label-sm); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brand); margin-bottom: 10px; display: block; }
+    .dia-stack-rule       { height: var(--border-width); background: var(--color-brand); opacity: 0.75; margin-bottom: 7px; }
+    .dia-stack-lines      { display: flex; flex-direction: column; gap: 6px; }
+    .dia-stack-line       { height: var(--border-width); background: var(--color-surface-dark); opacity: 0.28; }
+
+    /* d3 — decision */
+    .dia-dec              { display: flex; flex-direction: column; gap: 10px; }
+    .dia-dec-q            { font-family: var(--font-ui); font-size: var(--type-body-sm); font-weight: 700; color: var(--color-surface-dark); border-bottom: var(--border-width) solid var(--color-border); padding-bottom: 10px; }
+    .dia-dec-row          { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline; font-family: var(--font-ui); font-size: var(--type-body-sm); color: rgba(26, 23, 20, 0.78); }
+    .dia-dec-mark         { font-weight: 700; color: var(--color-brand); }
+    .dia-dec-row--no      { color: var(--color-text-muted); text-decoration: line-through; }
+    .dia-dec-row--no .dia-dec-mark { color: var(--color-text-muted); text-decoration: none; }
+
+    /* d4 — checklist */
+    .dia-check            { display: flex; flex-direction: column; gap: 9px; }
+    .dia-check-row        { display: grid; grid-template-columns: 16px 1fr; gap: 11px; align-items: center; font-family: var(--font-ui); font-size: var(--type-body-sm); color: rgba(26, 23, 20, 0.78); }
+    .dia-check-box        { width: 16px; height: 16px; border: var(--border-width) solid var(--color-brand); display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--color-brand); }
+    .dia-check-ship       { margin-top: 4px; padding-top: 11px; border-top: var(--border-width) solid var(--color-border); font-family: var(--font-ui); font-size: var(--type-meta); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brand); }
+
+    /* Outcome icons ────────────────────────────────────── */
+    .case-outcome         { display: grid; grid-template-columns: 34px 1fr; gap: 20px; align-items: start; }
+    .case-outcome-icon    { font-size: 22px; color: var(--color-brand); line-height: 1.3; }
 
     /* 5 · Turning point (obsidian — cream type only) ────── */
     .case-turning-head    { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-lg); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-text-on-dark); margin: 20px 0 40px; max-width: 20ch; }
@@ -353,28 +390,84 @@
           <div class="cell case-practice-cell">
             <h3 class="case-practice-name">Tokens carry roles, not values</h3>
             <p class="case-practice-body">A token named for its job survives a rebrand. One named for its colour does not. Every value in the vocabulary is tagged with what it is <em>for</em> — which is what lets someone who has never met the brand team make the right call.</p>
-            <div class="case-token">
-              <span class="case-token-sw" style="background:#EA633F" aria-hidden="true"></span>
-              <span>
-                <span class="case-token-name">brand · primary</span>
-                <span class="case-token-role">Primary interactive colour — calls to action, active states, focus rings. Never decorative.</span>
-              </span>
+            <div class="case-dia">
+              <div class="dia-tok">
+                <div class="dia-tok-row">
+                  <span class="dia-tok-chip" style="background:#EA633F" aria-hidden="true"></span>
+                  <span><span class="dia-tok-name">brand · primary</span><span class="dia-tok-role">Interactive only — calls to action, active states, focus rings. Never decorative.</span></span>
+                </div>
+                <div class="dia-tok-row">
+                  <span class="dia-tok-chip" style="background:#121212" aria-hidden="true"></span>
+                  <span><span class="dia-tok-name">surface · dark</span><span class="dia-tok-role">Full section wash. Everything inside resolves to its inverse.</span></span>
+                </div>
+                <div class="dia-tok-row">
+                  <span class="dia-tok-chip dia-tok-chip--type" aria-hidden="true">Aa</span>
+                  <span><span class="dia-tok-name">type · display</span><span class="dia-tok-role">Headings, figures, labels. One face, one job.</span></span>
+                </div>
+                <div class="dia-tok-row">
+                  <span class="dia-tok-chip dia-tok-chip--type-b" aria-hidden="true">Aa</span>
+                  <span><span class="dia-tok-name">type · body</span><span class="dia-tok-role">Running copy and captions. Never headings.</span></span>
+                </div>
+                <div class="dia-tok-row">
+                  <span class="dia-tok-chip dia-tok-chip--space" aria-hidden="true"></span>
+                  <span><span class="dia-tok-name">space · section</span><span class="dia-tok-role">Vertical rhythm between modules. Not a free number.</span></span>
+                </div>
+              </div>
+              <span class="case-dia-cap">The vocabulary — read by role, not by value</span>
             </div>
           </div>
 
           <div class="cell case-practice-cell">
             <h3 class="case-practice-name">A short list you can hold in your head</h3>
             <p class="case-practice-body">The full specification is exhaustive by design. Sitting on top of it is a single page of non-negotiables — the handful of rules that define the look. The long version settles arguments. The short version prevents them.</p>
+            <div class="case-dia">
+              <div class="dia-stack">
+                <div class="dia-stack-card">
+                  <span class="dia-stack-card-label">Non-negotiables · 1 page</span>
+                  <div class="dia-stack-rule"></div>
+                  <div class="dia-stack-rule"></div>
+                  <div class="dia-stack-rule" style="width:62%;margin-bottom:0;"></div>
+                </div>
+                <div class="dia-stack-lines" aria-hidden="true">
+                  <div class="dia-stack-line"></div><div class="dia-stack-line"></div><div class="dia-stack-line"></div>
+                  <div class="dia-stack-line"></div><div class="dia-stack-line"></div><div class="dia-stack-line"></div>
+                  <div class="dia-stack-line"></div><div class="dia-stack-line"></div><div class="dia-stack-line"></div>
+                  <div class="dia-stack-line"></div><div class="dia-stack-line"></div><div class="dia-stack-line" style="width:48%"></div>
+                </div>
+              </div>
+              <span class="case-dia-cap">One page sitting on top of the full specification</span>
+            </div>
           </div>
 
           <div class="cell case-practice-cell">
             <h3 class="case-practice-name">Nothing gets invented</h3>
             <p class="case-practice-body">Where the specification is silent, the instruction is to stop and ask — never to fill the gap with something plausible. Almost all brand drift starts as a reasonable-looking invention that nobody thought to flag.</p>
+            <div class="case-dia">
+              <div class="dia-dec">
+                <div class="dia-dec-q">Is it in the specification?</div>
+                <div class="dia-dec-row"><span class="dia-dec-mark">Y</span><span>Build it. The answer is already settled.</span></div>
+                <div class="dia-dec-row"><span class="dia-dec-mark">N</span><span>Stop and ask. The gap gets written down.</span></div>
+                <div class="dia-dec-row dia-dec-row--no"><span class="dia-dec-mark">N</span><span>Fill it with something that looks about right.</span></div>
+              </div>
+              <span class="case-dia-cap">The third branch is where drift begins</span>
+            </div>
           </div>
 
           <div class="cell case-practice-cell">
             <h3 class="case-practice-name">Every deliverable gets checked</h3>
             <p class="case-practice-body">A pre-delivery checklist anyone can run without a designer present: type roles, shape rules, colour, tokens, contrast, and copy against the banned-words list. Judgment is what goes into the system; the checklist is how it comes back out.</p>
+            <div class="case-dia">
+              <div class="dia-check">
+                <div class="dia-check-row"><span class="dia-check-box" aria-hidden="true">&#10003;</span><span>Type roles — one face, one job</span></div>
+                <div class="dia-check-row"><span class="dia-check-box" aria-hidden="true">&#10003;</span><span>Shape rules and spacing</span></div>
+                <div class="dia-check-row"><span class="dia-check-box" aria-hidden="true">&#10003;</span><span>Colour within the locked set</span></div>
+                <div class="dia-check-row"><span class="dia-check-box" aria-hidden="true">&#10003;</span><span>Every value a token, no raw hex</span></div>
+                <div class="dia-check-row"><span class="dia-check-box" aria-hidden="true">&#10003;</span><span>Contrast and focus states</span></div>
+                <div class="dia-check-row"><span class="dia-check-box" aria-hidden="true">&#10003;</span><span>Copy against the banned-words list</span></div>
+                <div class="dia-check-ship">Then it ships</div>
+              </div>
+              <span class="case-dia-cap">Runnable by anyone, with no designer present</span>
+            </div>
           </div>
         </div>
       </div>
@@ -408,10 +501,22 @@
         <span class="label label--vermillion">What Changed</span>
         <h2 class="case-head" id="changed-head">The brand is right by default, not by vigilance.</h2>
 
-        <div class="case-outcome"><strong>Consistency stopped depending on memory.</strong>The same output whether the work is made by a partner, by a practitioner in their first week, or by a tool running at midnight.</div>
-        <div class="case-outcome"><strong>On-brand output without a designer on every task.</strong>A deck, a document, a screen, or a post lands in the brand on the first pass. The design leads spend their time on the decisions that need judgment instead of catching rounded corners in someone else's proposal.</div>
-        <div class="case-outcome"><strong>It reproduces.</strong>Two people building the same thing get the same result, because there are no judgment calls left to improvise.</div>
-        <div class="case-outcome"><strong>It practices what the brand preaches.</strong>Chameleon's promise to its clients is that it builds capacity, not dependency. The system does exactly that for the brand — it makes the collective stronger without requiring anyone to keep the lights on.</div>
+        <div class="case-outcome">
+          <i class="fa-solid fa-shield-halved case-outcome-icon" aria-hidden="true"></i>
+          <div><strong>Consistency stopped depending on memory.</strong>The same output whether the work is made by a partner, by a practitioner in their first week, or by a tool running at midnight.</div>
+        </div>
+        <div class="case-outcome">
+          <i class="fa-solid fa-users case-outcome-icon" aria-hidden="true"></i>
+          <div><strong>On-brand output without a designer on every task.</strong>A deck, a document, a screen, or a post lands in the brand on the first pass. The design leads spend their time on the decisions that need judgment instead of catching rounded corners in someone else's proposal.</div>
+        </div>
+        <div class="case-outcome">
+          <i class="fa-solid fa-clone case-outcome-icon" aria-hidden="true"></i>
+          <div><strong>It reproduces.</strong>Two people building the same thing get the same result, because there are no judgment calls left to improvise.</div>
+        </div>
+        <div class="case-outcome">
+          <i class="fa-solid fa-seedling case-outcome-icon" aria-hidden="true"></i>
+          <div><strong>It practices what the brand preaches.</strong>Chameleon's promise to its clients is that it builds capacity, not dependency. The system does exactly that for the brand — it makes the collective stronger without requiring anyone to keep the lights on.</div>
+        </div>
 
         <div class="case-stats">
           <div>

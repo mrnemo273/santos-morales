@@ -286,6 +286,15 @@ Changes:
 
 The governing principle, recorded for future case studies: **a case study shows the framework, not the inventory.** Enumerating a client's tokens reads as a systems audit; showing the shape the tokens hang on lets a prospective client recognise their own brand in it.
 
+### Revision 2 — 2026-08-27 (Nemo)
+
+Feedback: add a diagram to each of the four practice cells — "for the first one you can show some of the elements, color swatches, fonts" — and put icons on the main bullets of the "brand is right by default" section.
+
+- **Four CSS diagrams added**, one per practice cell: a token sheet (colour swatches, type specimens and a spacing mark, each labelled by role); a short card sitting on a body of faint rules; a decision flow whose third branch — invent something plausible — is struck through; and a ticked pre-delivery checklist closing on "then it ships."
+- **Drawn in CSS from design-system tokens, not screenshotted.** Screenshots of the specification would be markdown files rendered as pictures — illegible at cell width, stale the moment the spec changes, and they leak internal file structure. The diagrams carry the same information and stay correct.
+- Reconciles with Revision 1: the token sheet is richer than the single exhibit it replaces, but every row is still keyed to a **role** rather than presented as a palette inventory. Raw values appear only inside `DiaTokenSheet`.
+- **Outcome icons** on the four What Changed blocks — shield, users, clone, seedling — vermillion at 22px in a 34px column. Deliberately brighter than the muted icons on `index.html`, since these sit in the same element group as the vermillion lead phrase.
+
 ### Deviations
 - Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
 - Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.
