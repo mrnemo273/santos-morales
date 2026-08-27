@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Hero Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1714; --cream:#EDEBD8; --cream-2:#E5E3D0; --brand:#F15A30;
+    --taupe:#A29F8B; --taupe-dk:#6B6860;
+    --disp:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --line:1.5px solid rgba(241,90,48,.22);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--brand);color:var(--ink);font-family:var(--ui);
+       -webkit-font-smoothing:antialiased;padding:2vw;display:flex;flex-direction:column;gap:2vw}
+  .canvas{background:var(--cream);border-radius:24px;padding:56px}
+  h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.03em;text-wrap:balance}
+  p{margin:0}
+
+  /* masthead */
+  .mast h1{font-size:clamp(38px,5.4vw,74px);font-weight:900;line-height:.98;letter-spacing:-.045em;max-width:16ch}
+  .eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:22px}
+  .mast .lede{font-size:18px;line-height:1.65;max-width:62ch;margin-top:26px;color:rgba(26,23,20,.8)}
+  .criteria{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(241,90,48,.22);
+            border:var(--line);margin-top:44px}
+  .criteria div{background:var(--cream);padding:26px 24px}
+  .criteria b{display:block;font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--brand);margin-bottom:9px}
+  .criteria p{font-size:14.5px;line-height:1.6;color:rgba(26,23,20,.75)}
+
+  /* study */
+  .study-head{display:grid;grid-template-columns:88px 1fr;gap:24px;align-items:start;margin-bottom:34px}
+  .num{font-family:var(--disp);font-size:46px;font-weight:300;line-height:.9;color:rgba(26,23,20,.16);letter-spacing:-.03em}
+  .study h2{font-size:34px;font-weight:800;color:var(--brand)}
+  .thesis{font-family:var(--disp);font-size:23px;font-weight:800;letter-spacing:-.025em;margin-top:8px;max-width:30ch}
+
+  .mockwrap{overflow-x:auto;padding-bottom:4px}
+  .mock{min-width:760px;background:var(--ink);border-radius:16px;padding:44px 44px 40px;
+        display:flex;flex-direction:column}
+  .pill{align-self:flex-start;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+        color:var(--brand);border:1px solid rgba(241,90,48,.5);border-radius:100px;padding:5px 12px;margin-bottom:22px}
+  .mock-h1{font-size:44px;font-weight:900;line-height:.97;letter-spacing:-.04em;color:var(--cream);max-width:15ch}
+  .mock-deck{font-size:14.5px;line-height:1.6;color:rgba(237,235,216,.62);max-width:56ch;margin-top:16px}
+  .gfx{display:block;width:100%;height:auto;margin:34px 0 30px}
+  .s-name{font-family:var(--ui);font-size:14px;font-weight:700}
+  .s-meta{font-family:var(--ui);font-size:11.5px;font-weight:500}
+  .s-lab{font-family:var(--ui);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .mock-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;border-top:1px solid rgba(237,235,216,.12);padding-top:22px}
+  .mock-meta div{font-size:12.5px;color:var(--cream)}
+  .mock-meta span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--taupe-dk);margin-bottom:6px}
+
+  /* study 04 */
+  .mock--typo{position:relative}
+  .mock--typo::before,.mock--typo::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid rgba(241,90,48,.55)}
+  .mock--typo::before{top:18px;left:18px;border-right:0;border-bottom:0}
+  .mock--typo::after{bottom:18px;right:18px;border-left:0;border-top:0}
+  .typo{margin:32px 0 30px}
+  .typo-rule{height:1px;background:rgba(237,235,216,.14);margin-bottom:28px}
+  .typo-statement{font-family:var(--disp);font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1.2;
+                  color:rgba(237,235,216,.55);max-width:24ch}
+  .typo-statement em{font-style:normal;color:var(--cream)}
+  .typo-marks{display:flex;gap:26px;margin-top:26px}
+  .typo-marks span{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe-dk)}
+
+  /* notes */
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(241,90,48,.22);
+         border:var(--line);margin-top:32px}
+  .notes>div{background:var(--cream);padding:24px}
+  .lab{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:11px}
+  .notes p{font-size:14.5px;line-height:1.62;color:rgba(26,23,20,.78)}
+  .notes em{font-style:italic}
+
+  /* close */
+  .close{background:var(--ink);color:var(--cream)}
+  .close h2{font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.035em;color:var(--cream);max-width:22ch}
+  .close p{font-size:16px;line-height:1.7;color:rgba(237,235,216,.72);max-width:60ch;margin-top:20px}
+  .close .eyebrow{color:var(--brand)}
+  .close ol{margin:26px 0 0;padding-left:20px;color:rgba(237,235,216,.72);font-size:15px;line-height:1.85}
+
+  @media (max-width:900px){
+    .canvas{padding:36px 24px}
+    .criteria,.notes{grid-template-columns:1fr}
+    .study-head{grid-template-columns:1fr;gap:10px}
+    .mock-meta{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="canvas mast">
+  <span class="eyebrow">Santos-Morales® · SM-15 · Hero direction</span>
+  <h1>Five ways into the case study.</h1>
+  <p class="lede">The chart is out. These are five different arguments the hero could make instead, each drawn in the Santos-Morales system and shown in place with the real headline, deck and meta bar — so the graphic is judged the way a visitor will meet it, not in isolation.</p>
+  <div class="criteria">
+    <div><b>Does it say something true?</b><p>A hero graphic earns its place by stating the argument before the copy does. Decoration is worse than nothing on a page about discipline.</p></div>
+    <div><b>Does it survive a phone?</b><p>Roughly half the traffic will meet this at 375px. Anything that depends on fine detail or small labels is already compromised.</p></div>
+    <div><b>Does it fight the headline?</b><p>"Teaching a Brand to Build Itself" is doing real work. The graphic supports it or competes with it — there is no neutral.</p></div>
+  </div>
+</header>
+
+  <section class="canvas study">
+    <div class="study-head">
+      <span class="num">01</span>
+      <div>
+        <h2>Strata</h2>
+        <p class="thesis">The system has a floor.</p>
+      </div>
+    </div>
+    <div class="mockwrap"><div class="mock "><span class="pill">Case Study — Brand System Built</span>
+        <h3 class="mock-h1">Teaching a Brand to Build Itself</h3>
+        <p class="mock-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.</p>
+        <svg class="gfx" viewBox="0 0 1000 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three stacked bands: Patterns on top, Surfaces in the middle, and Core as a solid foundation beneath both.">
+          <rect x="176" y="8" width="648" height="58" fill="none" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <text x="196" y="42" class="s-name" fill="#EDEBD8" fill-opacity="0.55">Patterns</text>
+          <text x="804" y="42" class="s-meta" fill="#EDEBD8" fill-opacity="0.3" text-anchor="end">13 · pulled as needed</text>
+
+          <rect x="88" y="82" width="824" height="58" fill="none" stroke="#EDEBD8" stroke-opacity="0.5" stroke-width="1.5"/>
+          <text x="108" y="116" class="s-name" fill="#EDEBD8" fill-opacity="0.8">Surfaces</text>
+          <text x="892" y="116" class="s-meta" fill="#EDEBD8" fill-opacity="0.4" text-anchor="end">4 · one per task</text>
+
+          <rect x="0" y="156" width="1000" height="68" fill="#F15A30"/>
+          <text x="20" y="196" class="s-name" fill="#1A1714">Core</text>
+          <text x="980" y="196" class="s-meta" fill="#1A1714" fill-opacity="0.7" text-anchor="end">3 · loaded every task</text>
+
+          <line x1="88" y1="66" x2="88" y2="82" stroke="#EDEBD8" stroke-opacity="0.18"/>
+          <line x1="912" y1="66" x2="912" y2="82" stroke="#EDEBD8" stroke-opacity="0.18"/>
+          <line x1="0" y1="140" x2="0" y2="156" stroke="#EDEBD8" stroke-opacity="0.18"/>
+          <line x1="1000" y1="140" x2="1000" y2="156" stroke="#EDEBD8" stroke-opacity="0.18"/>
+        </svg>
+        <div class="mock-meta">
+          <div><span>Client</span>Chameleon Collective</div>
+          <div><span>Engagement</span>Brand system architecture</div>
+          <div><span>Year</span>2026</div>
+          <div><span>Surfaces</span>Product, presentation, document, marketing</div>
+        </div>
+      </div></div>
+    <div class="notes">
+      <div><span class="lab">What it is</span><p>Three tiers as physical bands — Patterns resting on Surfaces resting on Core. The widest, solid, vermillion band is the thing everything else defers to.</p></div>
+      <div><span class="lab">Where it's strong</span><p>Architectural and calm. Says <em>foundation</em> instantly, and it is the only study that shows the load order without explaining it.</p></div>
+      <div><span class="lab">Where it's weak</span><p>Abstract. It rewards a reader who already knows the case study is about structure — a cold visitor may read it as decoration.</p></div>
+    </div>
+  </section>
+
+  <section class="canvas study">
+    <div class="study-head">
+      <span class="num">02</span>
+      <div>
+        <h2>Fan-out</h2>
+        <p class="thesis">One source, four surfaces.</p>
+      </div>
+    </div>
+    <div class="mockwrap"><div class="mock "><span class="pill">Case Study — Brand System Built</span>
+        <h3 class="mock-h1">Teaching a Brand to Build Itself</h3>
+        <p class="mock-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.</p>
+        <svg class="gfx" viewBox="0 0 1000 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One specification on the left, connected by lines to four surface frames: product interface, presentation, document and marketing.">
+          <rect x="10" y="90" width="64" height="64" fill="#F15A30"/>
+          <text x="42" y="176" class="s-name" fill="#EDEBD8" fill-opacity="0.8" text-anchor="middle">One spec</text>
+          <path d="M 78 122 C 210 122, 250 29, 392 29" fill="none" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M 78 122 C 210 122, 250 89, 392 89" fill="none" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M 78 122 C 210 122, 250 149, 392 149" fill="none" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M 78 122 C 210 122, 250 209, 392 209" fill="none" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1.5"/>
+          <rect x="392" y="6" width="150" height="46" fill="none" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1.5"/><rect x="392" y="6" width="150" height="10" fill="#EDEBD8" fill-opacity="0.2"/><rect x="402" y="22" width="40" height="22" fill="#EDEBD8" fill-opacity="0.12"/><rect x="450" y="22" width="82" height="22" fill="#EDEBD8" fill-opacity="0.12"/>
+          <rect x="392" y="66" width="150" height="46" fill="none" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1.5"/><rect x="404" y="76" width="72" height="8" fill="#F15A30"/><rect x="404" y="92" width="126" height="5" fill="#EDEBD8" fill-opacity="0.18"/><rect x="404" y="100" width="104" height="5" fill="#EDEBD8" fill-opacity="0.18"/>
+          <rect x="392" y="126" width="150" height="46" fill="none" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1.5"/><rect x="404" y="135" width="126" height="4" fill="#EDEBD8" fill-opacity="0.2"/><rect x="404" y="143" width="118" height="4" fill="#EDEBD8" fill-opacity="0.2"/><rect x="404" y="151" width="126" height="4" fill="#EDEBD8" fill-opacity="0.2"/><rect x="404" y="159" width="96" height="4" fill="#EDEBD8" fill-opacity="0.2"/>
+          <rect x="392" y="186" width="150" height="46" fill="none" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1.5"/><rect x="404" y="195" width="60" height="28" fill="#F15A30" opacity="0.75"/><rect x="474" y="199" width="56" height="5" fill="#EDEBD8" fill-opacity="0.2"/><rect x="474" y="209" width="40" height="5" fill="#EDEBD8" fill-opacity="0.2"/>
+          <text x="562" y="35" class="s-name" fill="#EDEBD8" fill-opacity="0.7">Product interface</text>
+          <text x="562" y="95" class="s-name" fill="#EDEBD8" fill-opacity="0.7">Presentation</text>
+          <text x="562" y="155" class="s-name" fill="#EDEBD8" fill-opacity="0.7">Document</text>
+          <text x="562" y="215" class="s-name" fill="#EDEBD8" fill-opacity="0.7">Marketing</text>
+        </svg>
+        <div class="mock-meta">
+          <div><span>Client</span>Chameleon Collective</div>
+          <div><span>Engagement</span>Brand system architecture</div>
+          <div><span>Year</span>2026</div>
+          <div><span>Surfaces</span>Product, presentation, document, marketing</div>
+        </div>
+      </div></div>
+    <div class="notes">
+      <div><span class="lab">What it is</span><p>A single vermillion square on the left, connected to four wireframe surfaces: a product screen, a slide, a document, a marketing asset.</p></div>
+      <div><span class="lab">Where it's strong</span><p>The most literal and the easiest to grasp in two seconds. It shows reach, which is the commercial argument a CMO cares about.</p></div>
+      <div><span class="lab">Where it's weak</span><p>The most conventional of the five. Diagrams like this appear in a lot of consulting decks, and the site's whole thesis is not looking like everyone else.</p></div>
+    </div>
+  </section>
+
+  <section class="canvas study">
+    <div class="study-head">
+      <span class="num">03</span>
+      <div>
+        <h2>Field</h2>
+        <p class="thesis">The standard propagates.</p>
+      </div>
+    </div>
+    <div class="mockwrap"><div class="mock "><span class="pill">Case Study — Brand System Built</span>
+        <h3 class="mock-h1">Teaching a Brand to Build Itself</h3>
+        <p class="mock-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.</p>
+        <svg class="gfx" viewBox="0 0 992 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grid of module tiles; hairline outlines on the left fill solid from left to right as the standard propagates across the system.">
+            <rect x="0" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="40" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.13" stroke-width="1"/>
+            <rect x="80" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.23" stroke-width="1"/>
+            <rect x="120" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.13" stroke-width="1"/>
+            <rect x="160" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.15" stroke-width="1"/>
+            <rect x="200" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.18" stroke-width="1"/>
+            <rect x="240" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="280" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.19" stroke-width="1"/>
+            <rect x="320" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.23" stroke-width="1"/>
+            <rect x="360" y="0" width="32" height="32" fill="#F15A30" opacity="0.67"/>
+            <rect x="400" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.12" stroke-width="1"/>
+            <rect x="440" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.19" stroke-width="1"/>
+            <rect x="480" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.15" stroke-width="1"/>
+            <rect x="520" y="0" width="32" height="32" fill="#F15A30" opacity="0.99"/>
+            <rect x="560" y="0" width="32" height="32" fill="#F15A30" opacity="0.89"/>
+            <rect x="600" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.17" stroke-width="1"/>
+            <rect x="640" y="0" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="680" y="0" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="720" y="0" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="760" y="0" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="800" y="0" width="32" height="32" fill="#F15A30" opacity="0.53"/>
+            <rect x="840" y="0" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="880" y="0" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="920" y="0" width="32" height="32" fill="#F15A30" opacity="0.61"/>
+            <rect x="960" y="0" width="32" height="32" fill="#F15A30" opacity="0.88"/>
+            <rect x="0" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="40" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="80" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.12" stroke-width="1"/>
+            <rect x="120" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.12" stroke-width="1"/>
+            <rect x="160" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="200" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.17" stroke-width="1"/>
+            <rect x="240" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.21" stroke-width="1"/>
+            <rect x="280" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.19" stroke-width="1"/>
+            <rect x="320" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="360" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="400" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.17" stroke-width="1"/>
+            <rect x="440" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="480" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="520" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="560" y="40" width="32" height="32" fill="#F15A30" opacity="0.91"/>
+            <rect x="600" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="640" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.23" stroke-width="1"/>
+            <rect x="680" y="40" width="32" height="32" fill="#F15A30" opacity="0.51"/>
+            <rect x="720" y="40" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.22" stroke-width="1"/>
+            <rect x="760" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="800" y="40" width="32" height="32" fill="#F15A30" opacity="0.90"/>
+            <rect x="840" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="880" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="920" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="960" y="40" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="0" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="40" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="80" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.23" stroke-width="1"/>
+            <rect x="120" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.13" stroke-width="1"/>
+            <rect x="160" y="80" width="32" height="32" fill="#F15A30" opacity="0.58"/>
+            <rect x="200" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="240" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="280" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.22" stroke-width="1"/>
+            <rect x="320" y="80" width="32" height="32" fill="#F15A30" opacity="0.57"/>
+            <rect x="360" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.15" stroke-width="1"/>
+            <rect x="400" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.12" stroke-width="1"/>
+            <rect x="440" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="480" y="80" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="520" y="80" width="32" height="32" fill="#F15A30" opacity="0.92"/>
+            <rect x="560" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.18" stroke-width="1"/>
+            <rect x="600" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.22" stroke-width="1"/>
+            <rect x="640" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="680" y="80" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="720" y="80" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="760" y="80" width="32" height="32" fill="#F15A30" opacity="0.49"/>
+            <rect x="800" y="80" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="840" y="80" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="880" y="80" width="32" height="32" fill="#F15A30" opacity="0.73"/>
+            <rect x="920" y="80" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="960" y="80" width="32" height="32" fill="#F15A30" opacity="0.79"/>
+            <rect x="0" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="40" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="80" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.11" stroke-width="1"/>
+            <rect x="120" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="160" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="200" y="120" width="32" height="32" fill="#F15A30" opacity="0.64"/>
+            <rect x="240" y="120" width="32" height="32" fill="#F15A30" opacity="0.46"/>
+            <rect x="280" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="320" y="120" width="32" height="32" fill="#F15A30" opacity="0.73"/>
+            <rect x="360" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="400" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="440" y="120" width="32" height="32" fill="#F15A30" opacity="0.91"/>
+            <rect x="480" y="120" width="32" height="32" fill="#F15A30" opacity="0.66"/>
+            <rect x="520" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.16" stroke-width="1"/>
+            <rect x="560" y="120" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="600" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.22" stroke-width="1"/>
+            <rect x="640" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="680" y="120" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="720" y="120" width="32" height="32" fill="#F15A30" opacity="0.64"/>
+            <rect x="760" y="120" width="32" height="32" fill="#F15A30" opacity="0.67"/>
+            <rect x="800" y="120" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="840" y="120" width="32" height="32" fill="#F15A30" opacity="0.51"/>
+            <rect x="880" y="120" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="920" y="120" width="32" height="32" fill="#F15A30" opacity="0.89"/>
+            <rect x="960" y="120" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="0" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="40" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="80" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="120" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.13" stroke-width="1"/>
+            <rect x="160" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.17" stroke-width="1"/>
+            <rect x="200" y="160" width="32" height="32" fill="#F15A30" opacity="0.48"/>
+            <rect x="240" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="280" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="320" y="160" width="32" height="32" fill="#F15A30" opacity="0.77"/>
+            <rect x="360" y="160" width="32" height="32" fill="#F15A30" opacity="0.71"/>
+            <rect x="400" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.16" stroke-width="1"/>
+            <rect x="440" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.16" stroke-width="1"/>
+            <rect x="480" y="160" width="32" height="32" fill="#F15A30" opacity="0.81"/>
+            <rect x="520" y="160" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="560" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="600" y="160" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="640" y="160" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="680" y="160" width="32" height="32" fill="#F15A30" opacity="0.98"/>
+            <rect x="720" y="160" width="32" height="32" fill="#F15A30" opacity="0.78"/>
+            <rect x="760" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="800" y="160" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.23" stroke-width="1"/>
+            <rect x="840" y="160" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="880" y="160" width="32" height="32" fill="#F15A30" opacity="0.80"/>
+            <rect x="920" y="160" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="960" y="160" width="32" height="32" fill="#F15A30" opacity="0.98"/>
+            <rect x="0" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.18" stroke-width="1"/>
+            <rect x="40" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="80" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="120" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="160" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.21" stroke-width="1"/>
+            <rect x="200" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.10" stroke-width="1"/>
+            <rect x="240" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.11" stroke-width="1"/>
+            <rect x="280" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.20" stroke-width="1"/>
+            <rect x="320" y="200" width="32" height="32" fill="#F15A30" opacity="0.68"/>
+            <rect x="360" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.24" stroke-width="1"/>
+            <rect x="400" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.17" stroke-width="1"/>
+            <rect x="440" y="200" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="480" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.18" stroke-width="1"/>
+            <rect x="520" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <rect x="560" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.22" stroke-width="1"/>
+            <rect x="600" y="200" width="32" height="32" fill="#F15A30" opacity="0.59"/>
+            <rect x="640" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.19" stroke-width="1"/>
+            <rect x="680" y="200" width="32" height="32" fill="none" stroke="#EDEBD8" stroke-opacity="0.23" stroke-width="1"/>
+            <rect x="720" y="200" width="32" height="32" fill="#F15A30" opacity="0.70"/>
+            <rect x="760" y="200" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="800" y="200" width="32" height="32" fill="#F15A30" opacity="0.49"/>
+            <rect x="840" y="200" width="32" height="32" fill="#F15A30" opacity="0.92"/>
+            <rect x="880" y="200" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="920" y="200" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+            <rect x="960" y="200" width="32" height="32" fill="#F15A30" opacity="1.00"/>
+        </svg>
+        <div class="mock-meta">
+          <div><span>Client</span>Chameleon Collective</div>
+          <div><span>Engagement</span>Brand system architecture</div>
+          <div><span>Year</span>2026</div>
+          <div><span>Surfaces</span>Product, presentation, document, marketing</div>
+        </div>
+      </div></div>
+    <div class="notes">
+      <div><span class="lab">What it is</span><p>A field of module tiles. Hairline outlines on the left fill solid vermillion from left to right — the standard spreading across everything the brand touches.</p></div>
+      <div><span class="lab">Where it's strong</span><p>The most striking at a glance and the most distinctive. It is texture rather than diagram, which suits a hero. Scales down to mobile better than any other option.</p></div>
+      <div><span class="lab">Where it's weak</span><p>It states a feeling, not a fact. Nothing in it names the tiers, the surfaces, or the governance rule — the copy has to carry all of the meaning.</p></div>
+    </div>
+  </section>
+
+  <section class="canvas study">
+    <div class="study-head">
+      <span class="num">04</span>
+      <div>
+        <h2>Registration</h2>
+        <p class="thesis">No graphic. The type is the graphic.</p>
+      </div>
+    </div>
+    <div class="mockwrap"><div class="mock mock--typo"><span class="pill">Case Study — Brand System Built</span>
+        <h3 class="mock-h1">Teaching a Brand to Build Itself</h3>
+        <p class="mock-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.</p>
+        <div class="typo">
+          <div class="typo-rule"></div>
+          <p class="typo-statement">If the code disagrees, <em>the code is what is wrong.</em></p>
+          <div class="typo-marks">
+            <span>Governing rule</span><span>Non-negotiable</span><span>v1.0</span>
+          </div>
+        </div>
+        <div class="mock-meta">
+          <div><span>Client</span>Chameleon Collective</div>
+          <div><span>Engagement</span>Brand system architecture</div>
+          <div><span>Year</span>2026</div>
+          <div><span>Surfaces</span>Product, presentation, document, marketing</div>
+        </div>
+      </div></div>
+    <div class="notes">
+      <div><span class="lab">What it is</span><p>Corner registration marks, hairline rules, technical labels in the margin, and the governing rule set as a second statement beneath the headline.</p></div>
+      <div><span class="lab">Where it's strong</span><p>Truest to the Santos-Morales identity, where display type does the emotional work and photography is secondary. Cheapest to build and impossible to date.</p></div>
+      <div><span class="lab">Where it's weak</span><p>It asks the headline to carry the entire hero. If the page later needs a visual anchor for social sharing or a thumbnail, there isn't one.</p></div>
+    </div>
+  </section>
+
+  <section class="canvas study">
+    <div class="study-head">
+      <span class="num">05</span>
+      <div>
+        <h2>Containment</h2>
+        <p class="thesis">Everything is made inside the constraints.</p>
+      </div>
+    </div>
+    <div class="mockwrap"><div class="mock "><span class="pill">Case Study — Brand System Built</span>
+        <h3 class="mock-h1">Teaching a Brand to Build Itself</h3>
+        <p class="mock-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.</p>
+        <svg class="gfx" viewBox="0 0 1000 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four concentric frames: Core contains Surface, which contains Pattern, which contains the finished Output.">
+          <rect x="1" y="1" width="998" height="234" fill="none" stroke="#F15A30" stroke-width="1.5"/>
+          <text x="18" y="26" class="s-lab" fill="#F15A30">Core</text>
+
+          <rect x="92" y="30" width="816" height="176" fill="none" stroke="#EDEBD8" stroke-opacity="0.5" stroke-width="1.5"/>
+          <text x="109" y="53" class="s-lab" fill="#EDEBD8" fill-opacity="0.6">Surface</text>
+
+          <rect x="188" y="60" width="624" height="116" fill="none" stroke="#EDEBD8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <text x="205" y="83" class="s-lab" fill="#EDEBD8" fill-opacity="0.42">Pattern</text>
+
+          <rect x="284" y="92" width="432" height="52" fill="#F15A30"/>
+          <text x="500" y="124" class="s-name" fill="#1A1714" text-anchor="middle">The deliverable</text>
+        </svg>
+        <div class="mock-meta">
+          <div><span>Client</span>Chameleon Collective</div>
+          <div><span>Engagement</span>Brand system architecture</div>
+          <div><span>Year</span>2026</div>
+          <div><span>Surfaces</span>Product, presentation, document, marketing</div>
+        </div>
+      </div></div>
+    <div class="notes">
+      <div><span class="lab">What it is</span><p>Four concentric frames — Core containing Surface containing Pattern containing the finished deliverable at the centre.</p></div>
+      <div><span class="lab">Where it's strong</span><p>The single clearest statement of the argument: nothing gets produced outside the system. Reads correctly even at thumbnail size.</p></div>
+      <div><span class="lab">Where it's weak</span><p>Static. Where Strata implies a stack you can build on and Field implies motion, this one just sits there — accurate but inert.</p></div>
+    </div>
+  </section>
+
+<section class="canvas close">
+  <span class="eyebrow">What I'd do</span>
+  <h2>Strata for the argument, Field for the eye.</h2>
+  <p><strong>03 · Field</strong> is the one I'd build. It is the only study that is genuinely distinctive rather than diagrammatic, it holds up at any width, and "the standard spreading until it covers everything" is exactly what the engagement did. Its weakness — that it states a feeling rather than a fact — is repaired two screens later, where the Architecture section names the tiers explicitly.</p>
+  <p><strong>01 · Strata</strong> is the safer pick if you'd rather the hero carry the argument on its own, and <strong>04 · Registration</strong> is the one most in keeping with the rest of the site.</p>
+  <ol>
+    <li>Reply with a number, or a combination — Field's texture behind Strata's bands is a real option.</li>
+    <li>I'll build it into the page, verify it at 1440 through 375, and commit.</li>
+    <li>The current chart hero is checkpointed on the branch, so nothing is lost by changing course.</li>
+  </ol>
+</section>
+
+</html>

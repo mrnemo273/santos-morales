@@ -328,6 +328,18 @@ Honours `prefers-reduced-motion`.
 
 **Verification note:** a Playwright `fullPage` screenshot re-triggers CSS entry animations, so the figure captures blank even after a long wait. That is a test artifact, not a page defect — confirm by reading computed opacity, or capture with `reducedMotion: 'reduce'`.
 
+### Revision 6 — 2026-08-27 (Nemo)
+
+The chart was abandoned. Five alternative hero directions were built and compared on one page (`Working Files/hero-studies.html`): Strata, Fan-out, Field, Registration, Containment. Nemo chose **Fan-out**, with four changes: lighter strokes, the subject moved to the centre with elements fanning both ways, more of the brand's elements shown, and the node relabelled **Brand DNA**.
+
+Final graphic: a vermillion "Brand DNA" block at the centre. Six elements fan left — Type, Colour, Imagery, Voice, Motion, Logo — and four surfaces fan right — Product interface, Presentation, Document, Marketing. End captions read *What it holds* / *What it makes*. It states the architecture in a single glance without duplicating the Architecture section's detail.
+
+Craft notes:
+- **Everything is 1px** at 0.14–0.45 opacity except the node, which is the only solid element on the page above the fold. The earlier 1.5px strokes read as heavy at hero scale.
+- **Left icons are right-aligned on a common edge** (x=286) rather than centred, so every fan line leaves from the same x. Each icon is authored in a box whose right edge is the origin, which makes that alignment automatic.
+- Two icons were revised on inspection: the colour chips were touching and read as one control, and the logo drawn as two adjacent squares read as a column grid — it is now a mark inside dashed clear space.
+- The narrow variant drops all labels rather than scaling them; the end captions carry in HTML.
+
 ### Deviations
 - Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
 - Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.

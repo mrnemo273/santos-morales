@@ -70,38 +70,22 @@
 
     /* 1b · Hero figure (mirrors index.html hero-chart) ──── */
     .case-fig             { border-top: 1px solid var(--color-border-dark); border-bottom: 1px solid var(--color-border-dark); padding: 26px 0 20px; margin-bottom: 44px; animation: caseFigIn 0.9s var(--ease-out-quint) 0.2s both; }
-    .case-fig-head        { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
-    .chart-figure-label   { font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(237, 235, 216, 0.3); }
-    .case-fig-legend      { display: flex; gap: 20px; }
-    .case-fig-legend span { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-ui); font-size: var(--type-meta); color: rgba(237, 235, 216, 0.45); }
-    .case-fig-key         { display: inline-block; }
-    .case-fig-key--line   { width: 16px; height: 0; border-top: 1.5px solid var(--color-brand); }
-    .case-fig-key--el     { width: 13px; height: 9px; background: var(--color-brand); }
+    .chart-figure-label   { font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(237, 235, 216, 0.3); margin-bottom: 18px; }
     .case-fig-svg         { display: block; width: 100%; height: auto; overflow: visible; }
     .case-fig-svg--narrow { display: none; }
-    .case-fig-axis        { position: relative; height: 14px; margin-top: 16px; }
-    .case-fig-axis-item   { position: absolute; top: 0; font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(237, 235, 216, 0.24); white-space: nowrap; }
-    .case-fig-axis-item--start { left: 0; }
-    .case-fig-axis-item--mid   { left: 54.5%; transform: translateX(-50%); color: rgba(241, 90, 48, 0.8); }
-    .case-fig-axis-item--end   { right: 0; }
+    .case-fig-axis        { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; }
+    .case-fig-axis-item   { font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(237, 235, 216, 0.24); }
 
-    .case-fig-band        { animation: caseFade 1.1s var(--ease-out-quint) 0.5s both; }
-    .case-fig-std--narrow { stroke-dasharray: 400; stroke-dashoffset: 400; }
-    .case-fig-std         { stroke-dasharray: 980; stroke-dashoffset: 980; animation: caseDraw 1.5s var(--ease-out-quint) 0.45s forwards; }
-    .case-fig-before      { animation: caseFade 0.9s ease 0.9s both; }
-    .case-fig-after       { animation: caseFade 0.9s ease 1.35s both; }
-    .case-fig-mark        { animation: caseFade 0.7s ease 1.2s both; }
-    .case-fig-pulse--narrow { transform-origin: 230px 116px; }
-    .case-fig-pulse       { transform-origin: 545px 118px; animation: casePulse 3s ease-out 1.9s infinite; }
+    .fan-line             { stroke-dasharray: 340; stroke-dashoffset: 340; animation: fanDraw 1.5s var(--ease-out-quint) 0.5s forwards; }
+    .fan-node             { animation: caseFade 0.7s var(--ease-out-quint) 0.3s both; }
+    .fan-el               { animation: caseFade 0.8s ease 1.15s both; }
 
     @keyframes caseFigIn  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
     @keyframes caseFade   { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes caseDraw   { to { stroke-dashoffset: 0; } }
-    @keyframes casePulse  { 0% { transform: scale(0.6); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+    @keyframes fanDraw    { to { stroke-dashoffset: 0; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .case-fig, .case-fig-band, .case-fig-std, .case-fig-before,
-      .case-fig-after, .case-fig-mark, .case-fig-pulse { animation: none; opacity: 1; stroke-dashoffset: 0; }
+      .case-fig, .fan-line, .fan-node, .fan-el { animation: none; opacity: 1; stroke-dashoffset: 0; }
     }
 
     /* 2 · Pull quote band ───────────────────────────────── */
@@ -223,12 +207,9 @@
       .case-related .vgrid--2  { grid-template-columns: 1fr; }
     }
     @media (max-width: 700px) {
+      .case-fig             { margin-bottom: 28px; }
       .case-fig-svg--wide   { display: none; }
       .case-fig-svg--narrow { display: block; }
-      .case-fig             { margin-bottom: 28px; }
-      .case-fig-axis        { position: static; height: auto; display: flex; flex-direction: column; gap: 7px; }
-      .case-fig-axis-item   { position: static; transform: none; left: auto; right: auto; }
-      .case-fig-axis-item::before { content: "— "; }
     }
     @media (max-width: 560px) {
       .case-sec           { padding: 64px 24px; }
@@ -287,113 +268,72 @@
         <h1 class="case-title" id="case-title">Teaching a Brand to Build Itself</h1>
         <p class="case-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from — so the brand comes out right on the first pass instead of the third.</p>
         <div class="case-fig">
-          <div class="case-fig-head">
-            <p class="chart-figure-label">Fig. 01 — Deviation from the standard, before and after the system</p>
-            <div class="case-fig-legend">
-              <span><i class="case-fig-key case-fig-key--line" aria-hidden="true"></i>The standard</span>
-              <span><i class="case-fig-key case-fig-key--el" aria-hidden="true"></i>Brand elements</span>
-            </div>
-          </div>
+          <p class="chart-figure-label">Fig. 01 — What the Brand DNA holds, and what it produces</p>
 
-          <svg class="case-fig-svg case-fig-svg--wide" viewBox="0 0 1000 232" xmlns="http://www.w3.org/2000/svg" role="img"
-               aria-label="Elements of a brand guideline — colour swatches, type, cards, rules — drift loose and rotated while work is made by many hands with no system. Where the specification lands, the same elements settle into an even row resting on the brand standard.">
-            <defs>
-              <pattern id="caseHatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#EDEBD8" stroke-width="1" stroke-opacity="0.13"/>
-              </pattern>
-              <g id="el-swatch"><rect x="-13" y="-9" width="26" height="18" fill="currentColor"/></g>
-              <g id="el-card"><rect x="-16" y="-11" width="32" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
-              <g id="el-rule" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M -17 -4 H 17"/><path d="M -17 4 H 5"/></g>
-              <g id="el-text" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M -15 -7 H 15"/><path d="M -15 0 H 8"/><path d="M -15 7 H 12"/></g>
-              <g id="el-type"><text x="0" y="7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="currentColor">Aa</text></g>
-              <g id="el-dots" fill="currentColor"><circle cx="-9" cy="0" r="2.6"/><circle cx="0" cy="0" r="2.6"/><circle cx="9" cy="0" r="2.6"/></g>
-            </defs>
-
-            <path class="case-fig-band"
-                  d="M 20 20 C 180 40, 340 56, 545 86 C 720 104, 880 112, 1000 114 L 1000 126 C 880 128, 720 134, 545 150 C 340 180, 180 196, 20 216 Z"
-                  fill="url(#caseHatch)"/>
-
-            <g class="case-fig-before">
-              <line x1="70" y1="118" x2="70" y2="54" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="140" y1="118" x2="140" y2="176" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="208" y1="118" x2="208" y2="46" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="276" y1="118" x2="276" y2="168" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="344" y1="118" x2="344" y2="76" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="408" y1="118" x2="408" y2="170" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="462" y1="118" x2="462" y2="90" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="512" y1="118" x2="512" y2="148" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <use href="#el-swatch" transform="translate(70,54) rotate(-12)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-type" transform="translate(140,176) rotate(9)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-card" transform="translate(208,46) rotate(-7)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-rule" transform="translate(276,168) rotate(13)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-text" transform="translate(344,76) rotate(-10)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-dots" transform="translate(408,170) rotate(6)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-swatch" transform="translate(462,90) rotate(11)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-card" transform="translate(512,148) rotate(-5)" style="color:#EDEBD8" opacity="0.42"/>
-            </g>
-
-            <line class="case-fig-std" x1="20" y1="118" x2="1000" y2="118"
-                  stroke="#F15A30" stroke-width="1.5" stroke-linecap="round"/>
-
-            <line class="case-fig-mark" x1="545" y1="8" x2="545" y2="216"
-                  stroke="#F15A30" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5"/>
-            <circle class="case-fig-pulse" cx="545" cy="118" r="6" fill="none" stroke="#F15A30" stroke-width="1"/>
-            <circle class="case-fig-mark" cx="545" cy="118" r="5" fill="#F15A30" stroke="#1A1714" stroke-width="2"/>
-
-            <g class="case-fig-after">
-              <use href="#el-swatch" transform="translate(602,107)" style="color:#F15A30"/>
-              <use href="#el-type" transform="translate(665,104)" style="color:#F15A30"/>
-              <use href="#el-card" transform="translate(728,105)" style="color:#F15A30"/>
-              <use href="#el-text" transform="translate(791,109)" style="color:#F15A30"/>
-              <use href="#el-rule" transform="translate(854,112)" style="color:#F15A30"/>
-              <use href="#el-dots" transform="translate(917,113)" style="color:#F15A30"/>
-              <use href="#el-swatch" transform="translate(975,107)" style="color:#F15A30"/>
-            </g>
+          <svg class="case-fig-svg case-fig-svg--wide" viewBox="0 0 1000 340" xmlns="http://www.w3.org/2000/svg" role="img"
+               aria-label="A central Brand DNA block. Fanning out to the left, the elements it holds: type, colour, imagery, voice, motion and logo. Fanning out to the right, the surfaces it produces: product interface, presentation, document and marketing.">
+            <path d="M 286 30 C 376 30, 356 170, 436 170" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 286 86 C 376 86, 356 170, 436 170" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 286 142 C 376 142, 356 170, 436 170" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 286 198 C 376 198, 356 170, 436 170" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 286 254 C 376 254, 356 170, 436 170" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 286 310 C 376 310, 356 170, 436 170" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 568 170 C 648 170, 672 68, 729 68" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 568 170 C 648 170, 672 142, 729 142" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 568 170 C 648 170, 672 216, 729 216" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 568 170 C 648 170, 672 290, 729 290" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <g class="fan-el" transform="translate(286,30)"><text x="0" y="8" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#EDEBD8" fill-opacity="0.45">Aa</text></g>
+            <g class="fan-el" transform="translate(286,86)"><rect x="-46" y="-7" width="14" height="14" fill="#F15A30" opacity="0.85"/><rect x="-30" y="-7" width="14" height="14" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><rect x="-14" y="-7" width="14" height="14" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/></g>
+            <g class="fan-el" transform="translate(286,142)"><rect x="-46" y="-14" width="46" height="28" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="-38" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-30" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-22" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-14" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-6" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-38" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-30" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-22" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-14" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-6" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-38" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-30" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-22" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-14" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-6" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/></g>
+            <g class="fan-el" transform="translate(286,198)"><path d="M -46 -9 H 0" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><path d="M -46 0 H -18" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><path d="M -46 9 H -8" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><path d="M -46 0 H -14" stroke="#F15A30" stroke-opacity="0.8" stroke-width="1"/></g>
+            <g class="fan-el" transform="translate(286,254)"><path d="M -46 11 C -30 11, -20 -11, -5 -11" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="-3" cy="-11" r="2.8" fill="#F15A30" opacity="0.9"/></g>
+            <g class="fan-el" transform="translate(286,310)"><rect x="-46" y="-13" width="46" height="26" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4" fill="none"/><rect x="-31" y="-7" width="16" height="14" fill="#EDEBD8" fill-opacity="0.45"/></g>
+            <g class="fan-el" transform="translate(762,68)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -33 -13 H 33" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><rect x="-27" y="-6" width="17" height="19" fill="#EDEBD8" fill-opacity="0.13"/><rect x="-6" y="-6" width="35" height="19" fill="#EDEBD8" fill-opacity="0.08"/></g>
+            <g class="fan-el" transform="translate(762,142)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><rect x="-26" y="-11" width="27" height="4" fill="#F15A30" opacity="0.8"/><path d="M -26 3 H 22" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 11 H 11" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/></g>
+            <g class="fan-el" transform="translate(762,216)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 -11 H 26" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 -4 H 20" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 3 H 26" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 10 H 12" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/></g>
+            <g class="fan-el" transform="translate(762,290)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><rect x="-26" y="-11" width="25" height="23" fill="#F15A30" opacity="0.5"/><path d="M 5 -5 H 26" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M 5 4 H 19" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/></g>
+            <g class="fan-node"><rect x="436" y="146" width="132" height="48" fill="#F15A30"/>
+            <text x="502" y="175.25" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#1A1714">Brand DNA</text></g>
+            <text x="212" y="34.5" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.5">Type</text>
+            <text x="212" y="90.5" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.5">Colour</text>
+            <text x="212" y="146.5" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.5">Imagery</text>
+            <text x="212" y="202.5" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.5">Voice</text>
+            <text x="212" y="258.5" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.5">Motion</text>
+            <text x="212" y="314.5" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.5">Logo</text>
+            <text x="812" y="72.5" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.62">Product interface</text>
+            <text x="812" y="146.5" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.62">Presentation</text>
+            <text x="812" y="220.5" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.62">Document</text>
+            <text x="812" y="294.5" font-family="Inter, sans-serif" font-size="13.5" font-weight="500" fill="#EDEBD8" fill-opacity="0.62">Marketing</text>
           </svg>
 
-          <svg class="case-fig-svg case-fig-svg--narrow" viewBox="0 0 424 224" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <pattern id="caseHatchN" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#EDEBD8" stroke-width="1" stroke-opacity="0.13"/>
-              </pattern>
-              <g id="el-swatch"><rect x="-13" y="-9" width="26" height="18" fill="currentColor"/></g>
-              <g id="el-card"><rect x="-16" y="-11" width="32" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
-              <g id="el-rule" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M -17 -4 H 17"/><path d="M -17 4 H 5"/></g>
-              <g id="el-text" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M -15 -7 H 15"/><path d="M -15 0 H 8"/><path d="M -15 7 H 12"/></g>
-              <g id="el-type"><text x="0" y="7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" text-anchor="middle" fill="currentColor">Aa</text></g>
-              <g id="el-dots" fill="currentColor"><circle cx="-9" cy="0" r="2.6"/><circle cx="0" cy="0" r="2.6"/><circle cx="9" cy="0" r="2.6"/></g>
-            </defs>
-            <path class="case-fig-band"
-                  d="M 12 20 C 90 44, 170 62, 230 86 C 300 104, 370 110, 412 112 L 412 122 C 370 124, 300 130, 230 146 C 170 170, 90 188, 12 212 Z"
-                  fill="url(#caseHatchN)"/>
-            <g class="case-fig-before">
-              <line x1="48" y1="116" x2="48" y2="52" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="100" y1="116" x2="100" y2="172" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="152" y1="116" x2="152" y2="56" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <line x1="206" y1="116" x2="206" y2="158" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
-              <use href="#el-swatch" transform="translate(48,52) rotate(-11)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-type" transform="translate(100,172) rotate(8)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-card" transform="translate(152,56) rotate(-6)" style="color:#EDEBD8" opacity="0.42"/>
-              <use href="#el-text" transform="translate(206,158) rotate(12)" style="color:#EDEBD8" opacity="0.42"/>
-            </g>
-            <line class="case-fig-std case-fig-std--narrow" x1="12" y1="116" x2="412" y2="116"
-                  stroke="#F15A30" stroke-width="2" stroke-linecap="round"/>
-            <line class="case-fig-mark" x1="230" y1="8" x2="230" y2="212"
-                  stroke="#F15A30" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5"/>
-            <circle class="case-fig-pulse case-fig-pulse--narrow" cx="230" cy="116" r="6" fill="none" stroke="#F15A30" stroke-width="1"/>
-            <circle class="case-fig-mark" cx="230" cy="116" r="6" fill="#F15A30" stroke="#1A1714" stroke-width="2"/>
-            <g class="case-fig-after">
-              <use href="#el-swatch" transform="translate(266,105)" style="color:#F15A30"/>
-              <use href="#el-type" transform="translate(313,105)" style="color:#F15A30"/>
-              <use href="#el-card" transform="translate(360,103)" style="color:#F15A30"/>
-              <use href="#el-dots" transform="translate(392,111)" style="color:#F15A30"/>
-            </g>
+          <svg class="case-fig-svg case-fig-svg--narrow" viewBox="0 0 424 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M 82 26 C 172 26, 70 156, 150 156" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 82 78 C 172 78, 70 156, 150 156" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 82 130 C 172 130, 70 156, 150 156" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 82 182 C 172 182, 70 156, 150 156" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 82 234 C 172 234, 70 156, 150 156" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 82 286 C 172 286, 70 156, 150 156" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 274 156 C 354 156, 258 52, 315 52" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 274 156 C 354 156, 258 130, 315 130" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 274 156 C 354 156, 258 208, 315 208" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <path d="M 274 156 C 354 156, 258 286, 315 286" class="fan-line" fill="none" stroke="#EDEBD8" stroke-opacity="0.14" stroke-width="1"/>
+            <g class="fan-el" transform="translate(82,26)"><text x="0" y="8" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#EDEBD8" fill-opacity="0.45">Aa</text></g>
+            <g class="fan-el" transform="translate(82,78)"><rect x="-46" y="-7" width="14" height="14" fill="#F15A30" opacity="0.85"/><rect x="-30" y="-7" width="14" height="14" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><rect x="-14" y="-7" width="14" height="14" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/></g>
+            <g class="fan-el" transform="translate(82,130)"><rect x="-46" y="-14" width="46" height="28" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="-38" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-30" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-22" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-14" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-6" cy="-5" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-38" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-30" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-22" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-14" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-6" cy="1" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-38" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-30" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-22" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-14" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/><circle cx="-6" cy="7" r="1.5" fill="#EDEBD8" fill-opacity="0.45"/></g>
+            <g class="fan-el" transform="translate(82,182)"><path d="M -46 -9 H 0" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><path d="M -46 0 H -18" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><path d="M -46 9 H -8" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><path d="M -46 0 H -14" stroke="#F15A30" stroke-opacity="0.8" stroke-width="1"/></g>
+            <g class="fan-el" transform="translate(82,234)"><path d="M -46 11 C -30 11, -20 -11, -5 -11" stroke="#EDEBD8" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="-3" cy="-11" r="2.8" fill="#F15A30" opacity="0.9"/></g>
+            <g class="fan-el" transform="translate(82,286)"><rect x="-46" y="-13" width="46" height="26" stroke="#EDEBD8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4" fill="none"/><rect x="-31" y="-7" width="16" height="14" fill="#EDEBD8" fill-opacity="0.45"/></g>
+            <g class="fan-el" transform="translate(348,52)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -33 -13 H 33" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><rect x="-27" y="-6" width="17" height="19" fill="#EDEBD8" fill-opacity="0.13"/><rect x="-6" y="-6" width="35" height="19" fill="#EDEBD8" fill-opacity="0.08"/></g>
+            <g class="fan-el" transform="translate(348,130)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><rect x="-26" y="-11" width="27" height="4" fill="#F15A30" opacity="0.8"/><path d="M -26 3 H 22" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 11 H 11" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/></g>
+            <g class="fan-el" transform="translate(348,208)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 -11 H 26" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 -4 H 20" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 3 H 26" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M -26 10 H 12" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/></g>
+            <g class="fan-el" transform="translate(348,286)"><rect x="-33" y="-23" width="66" height="46" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><rect x="-26" y="-11" width="25" height="23" fill="#F15A30" opacity="0.5"/><path d="M 5 -5 H 26" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/><path d="M 5 4 H 19" stroke="#EDEBD8" stroke-opacity="0.32" stroke-width="1" fill="none"/></g>
+            <g class="fan-node"><rect x="150" y="134" width="124" height="44" fill="#F15A30"/>
+            <text x="212" y="160.55" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1A1714">Brand DNA</text></g>
           </svg>
 
           <div class="case-fig-axis">
-            <span class="case-fig-axis-item case-fig-axis-item--start">Many hands, no system</span>
-            <span class="case-fig-axis-item case-fig-axis-item--mid">The spec lands</span>
-            <span class="case-fig-axis-item case-fig-axis-item--end">On brand by default</span>
+            <span class="case-fig-axis-item case-fig-axis-item--start">What it holds</span>
+            <span class="case-fig-axis-item case-fig-axis-item--end">What it makes</span>
           </div>
         </div>
 
