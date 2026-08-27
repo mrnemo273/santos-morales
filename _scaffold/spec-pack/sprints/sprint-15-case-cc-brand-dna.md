@@ -295,6 +295,23 @@ Feedback: add a diagram to each of the four practice cells — "for the first on
 - Reconciles with Revision 1: the token sheet is richer than the single exhibit it replaces, but every row is still keyed to a **role** rather than presented as a palette inventory. Raw values appear only inside `DiaTokenSheet`.
 - **Outcome icons** on the four What Changed blocks — shield, users, clone, seedling — vermillion at 22px in a 34px column. Deliberately brighter than the muted icons on `index.html`, since these sit in the same element group as the vermillion lead phrase.
 
+### Revision 3 — 2026-08-27 (Nemo)
+
+Feedback: use Font Awesome at a thinner weight.
+
+Font Awesome **Free ships only Solid, Brands, and a 163-icon Regular subset** — Light (`fa-light`) and Thin (`fa-thin`) require a Pro licence. Regular is the outline style and is genuinely lighter, so the outcome icons moved to it. Only one of the original four (`clone`) had a Regular variant, so the set was reselected from what Free actually offers:
+
+| Outcome | Was | Now |
+|---|---|---|
+| Consistency stopped depending on memory | `fa-solid fa-shield-halved` | `fa-regular fa-circle-check` |
+| On-brand output without a designer | `fa-solid fa-users` | `fa-regular fa-pen-to-square` |
+| It reproduces | `fa-solid fa-clone` | `fa-regular fa-clone` |
+| It practices what the brand preaches | `fa-solid fa-seedling` | `fa-regular fa-circle-up` |
+
+`fa-regular fa-handshake` was tried first for the fourth and rejected on inspection — at 23px its interlocking fingers render as a dense blob against three clean geometric outlines, working against the whole point of the change. Size nudged 22px → 23px, since outline glyphs carry less visual weight at the same size.
+
+**Rule for future pages:** pick icons from the Regular subset first, then write the copy to them — not the reverse. Verify glyphs resolve rather than assuming; a missing Regular variant fails silently as a blank box.
+
 ### Deviations
 - Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
 - Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.
