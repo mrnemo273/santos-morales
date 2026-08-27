@@ -18,6 +18,8 @@ last_activity: "2026-08-27"
 
 ## Active
 
+**SM-16 — Findable & Shareable** — Built 2026-08-27 · Awaiting live verification of social cards, plus Nemo's favicon and OG artwork to replace the placeholders
+
 
 **SM-07 — Contact** — Builder assigned 2026-05-25 · Built 2026-05-25 · **Blocked — Formspree endpoints pending**
 
@@ -26,14 +28,6 @@ last_activity: "2026-08-27"
 ## Ready
 
 Specs written, acceptance criteria defined. Builder can pick these up via `.next()`.
-
-### SM-16 — Findable & Shareable ⬅ NEXT
-**Priority:** 1 · **Builder:** Website · **File:** `sprints/sprint-16-findable-shareable.md`
-**Dependencies:** none for the code. Part A (favicon master + OG artwork) is Nemo's; the build ships generated in-brand defaults and swaps his files in when they land.
-**Copy footprint:** effectively none — everything is head-of-document, and `og:description` reuses each page's existing meta description verbatim. The one exception is the 404 page, which needs a headline and one line. Minimal functional wording for now; revisit with the rest of the copy.
-**Notes:** og:image on 0 of 10 pages, favicon on 0 of 10, canonical on 1 of 10, no sitemap, no robots.txt, no 404. The homepage, About, How We Work and Work carry **no social tags at all** — a link to santos-morales.com currently renders as a bare text row. Highest-value work available now that the case study is live and getting shared.
-
----
 
 
 ~~SM-01R — Homepage Refine~~ → **Done** (see below)

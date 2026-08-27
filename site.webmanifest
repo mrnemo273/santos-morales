@@ -1,0 +1,11 @@
+{
+  "name": "Santos-Morales®",
+  "short_name": "Santos-Morales",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#1A1714",
+  "background_color": "#EDEBD8",
+  "display": "browser"
+}

@@ -1,7 +1,7 @@
 # Sprint 16 — Findable & Shareable
 
 **Spec ID:** SM-16
-**Status:** ready
+**Status:** built — pending live verification of social cards
 **Priority:** 1
 **Builder type:** Website
 **Dependencies:** None for Parts B–E. Part A is an asset handoff from Nemo; Part B ships with a generated default in the meantime.
@@ -195,4 +195,37 @@ Obsidian canvas, global nav and footer, short display headline, one line of body
 
 ## Builder Notes
 
-*(Builder fills this in. Sections: Decisions · Deviations · Blockers · Test results · Handoff · Artifact.)*
+### Decisions
+- **OG cards generated, not written.** Copy is frozen, so every card uses its page's existing `<h1>` and eyebrow verbatim — nothing new was authored. Rendered headless at exactly 1200×630 on obsidian: vermillion eyebrow, cream display headline, wordmark and domain beneath a hairline rule.
+- **Type size and measure scale with headline length** (84px/17ch down to 48px/27ch). A fixed measure forced the two longest headlines — About at 97 characters, Insights at 99 — into a narrow six-line column with half the card empty.
+- **Liberation Sans** is the render face. It is metric-compatible with Arial and stands in closely for Helvetica Neue, which is not installable in the render environment. Acceptable for interim cards that Nemo's artwork replaces.
+- **Google Fonts dropped from the card templates.** Fetching Inter per card pushed the render past a two-minute timeout; a system stack renders deterministically and instantly.
+- **Favicon placeholders shipped** so the markup does not point at 404s. At 16px only one shape survives, so `favicon.svg` and the 16/32px `.ico` frames are the vermillion hyphen alone — the accent `BRAND.md` already singles out. Larger sizes carry "SM" plus the hyphen. **These are placeholders; replace file-for-file when Nemo's master lands. No markup change needed.**
+- `og:title` strips the "— Santos-Morales®" suffix, since `og:site_name` already carries it and repeating it wastes the card's most valuable line.
+- JSON-LD: `Organization` on the homepage, `WebPage` elsewhere. No `sameAs`, founder names or addresses — nothing that is not on the visible page.
+
+### Deviations
+- Sitemap `lastmod` values come from each file's last git commit, so they read May 2026 for the older pages rather than today. That is deliberate: a meta-tag addition is not a significant content change, and `lastmod` is meant to reflect content.
+- The 404 page needed a headline and one line of body, which is copy. Written minimally and functionally under the freeze — flag for revision when SM-19 lifts it.
+
+### Test results
+- [x] All 10 pages: exactly one canonical, one og:image, one twitter:card, one favicon block — no duplicates from the strip-and-reinsert
+- [x] Every `og:image`, `og:url` and `twitter:image` is an absolute URL — 0 relative
+- [x] JSON-LD now on 10 of 10 pages (was 4)
+- [x] Tag balance clean on all 11 pages including 404
+- [x] Every referenced local asset resolves — 0 missing
+- [x] All 10 sitemap URLs map to real files, `.html` extensions included
+- [x] 11 OG cards render at exactly 1200×630 with no overflow and no collision with the footer rule
+
+### Blockers
+Device file-staging was denied mid-sprint (`untrusted_device` — stale desktop sign-in), so the **404 page and the favicon were never rendered in a browser**. Static checks pass. Verify visually after deploy.
+
+### Handoff — must be done on the live site
+- **Social cards cannot be tested before deploy.** LinkedIn Post Inspector and Slack cannot see preview deployments. Run them against production URLs once merged, and re-scrape in Post Inspector to clear LinkedIn's cache.
+- **Confirm `X-Robots-Tag: noindex` on a preview deployment** by inspecting response headers. Assumed, not verified.
+- Replace the placeholder favicon set with Nemo's master.
+- Swap OG artwork file-for-file into `/og/` as it arrives.
+- Check the 404 page renders at 375px and 1280px.
+
+### Artifact
+`/og/` (11 cards) · favicon set + `site.webmanifest` · `sitemap.xml` · `robots.txt` · `404.html` · social meta and JSON-LD across all 10 pages.
