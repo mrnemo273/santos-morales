@@ -295,7 +295,7 @@
 
         <div class="art-email-row">
           <span class="art-email-label">Get future pieces from Santos-Morales</span>
-          <form class="art-email-form" id="art1-email-form" action="https://formspree.io/f/REPLACE_SUBSCRIBE_FORM_ID" method="POST" aria-label="Email subscription">
+          <form class="art-email-form" id="art1-email-form" action="mailto:juan@chameleon.co" method="POST" aria-label="Email subscription">
             <input type="hidden" name="_subject" value="New subscriber — Santos-Morales® Insights">
             <label for="art1-email" class="sr-only">Email address</label>
             <input
@@ -309,7 +309,7 @@
             >
             <button type="submit" class="art-email-submit">Subscribe</button>
           </form>
-          <div id="art1-email-confirm" hidden style="font-size:13px;color:rgba(26,23,20,0.55);margin-top:8px;">You're on the list.</div>
+          <div id="art1-email-confirm" hidden style="font-size:13px;color:rgba(26,23,20,0.55);margin-top:8px;">Your email app should have opened — send it and you're on the list.</div>
         </div>
 
       </div>
@@ -341,25 +341,18 @@
       var form    = document.getElementById('art1-email-form');
       var confirm = document.getElementById('art1-email-confirm');
       if (!form) return;
-      form.addEventListener('submit', async function (e) {
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var btn = form.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        try {
-          var resp = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-          });
-          if (resp.ok) {
-            form.hidden = true;
-            confirm.hidden = false;
-          } else {
-            btn.disabled = false;
-          }
-        } catch (_) {
-          btn.disabled = false;
-        }
+        var btn   = form.querySelector('button[type="submit"]');
+        var field = form.querySelector('input[type="email"]');
+        var addr  = field ? field.value.trim() : '';
+        if (!addr) { if (field) field.focus(); return; }
+        window.location.href = 'mailto:juan@chameleon.co'
+          + '?subject=' + encodeURIComponent('Subscribe — Santos-Morales® Insights')
+          + '&body='    + encodeURIComponent('Please add ' + addr + ' to the Insights list.');
+        if (btn) btn.disabled = true;
+        form.hidden    = true;
+        confirm.hidden = false;
       });
     })();
   </script>

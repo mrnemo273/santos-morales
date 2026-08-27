@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching a Brand to Build Itself — Santos-Morales®</title>
+  <meta name="description" content="How Santos-Morales turned Chameleon Collective's brand from a static PDF into an executable system — design tokens, a component library, and a specification that any contributor can build from.">
+  <link rel="canonical" href="https://santos-morales.com/work/teaching-a-brand-to-build-itself.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Teaching a Brand to Build Itself — Santos-Morales®">
+  <meta property="og:description" content="Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.">
+  <meta property="og:url" content="https://santos-morales.com/work/teaching-a-brand-to-build-itself.html">
+  <meta property="og:site_name" content="Santos-Morales®">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Teaching a Brand to Build Itself — Santos-Morales®">
+  <meta name="twitter:description" content="Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from.">
+
+  <!-- Case Study Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "headline": "Teaching a Brand to Build Itself",
+    "description": "A token-backed core library and an executable brand specification, built so that anyone in a distributed collective can produce on-brand work on the first pass.",
+    "author":    { "@type": "Organization", "name": "Santos-Morales", "url": "https://santos-morales.com" },
+    "publisher": { "@type": "Organization", "name": "Santos-Morales", "url": "https://santos-morales.com" },
+    "about":     { "@type": "Organization", "name": "Chameleon Collective" },
+    "datePublished": "2026-08-27",
+    "keywords": "brand system case study, design tokens, executable brand guidelines, brand consistency at scale, brand system governance, encoding brand standards",
+    "url": "https://santos-morales.com/work/teaching-a-brand-to-build-itself.html",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://santos-morales.com/work/teaching-a-brand-to-build-itself.html" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* ══ CASE STUDY TEMPLATE ══════════════════════════════
+       Page-level for SM-15. Promote to styles.css Section 16
+       as the first task of SM-10. See components/index.md.   */
+
+    /* 1 · Case Hero ─────────────────────────────────────── */
+    .case-hero            { min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end; padding: 100px 56px 56px; }
+    .case-hero-inner      { max-width: 1600px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; }
+    .case-hero .cat-pill  { align-self: flex-start; margin-bottom: 32px; }
+    .case-title           { font-family: var(--font-display); font-weight: 900; font-size: var(--type-display-lg); letter-spacing: -0.04em; line-height: 0.95; color: var(--color-text-on-dark); margin-bottom: 28px; max-width: 15ch; }
+    .case-deck            { font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.6; color: rgba(237, 235, 216, 0.7); max-width: 640px; margin-bottom: 64px; }
+    .case-meta            { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: var(--border-width) solid var(--color-border-dark); padding-top: 28px; }
+    .case-meta-label      { font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted-dark); display: block; margin-bottom: 8px; }
+    .case-meta-value      { font-family: var(--font-ui); font-size: var(--type-body-sm); color: var(--color-text-on-dark); }
+
+    /* Shared section furniture ──────────────────────────── */
+    .case-sec             { padding: 120px 56px; }
+    .case-sec-inner       { max-width: 1600px; margin: 0 auto; }
+    .case-split           { display: grid; grid-template-columns: 240px 1fr; gap: 80px; align-items: start; }
+    /* NB: .canvas has overflow:hidden, so position:sticky never engages here —
+       it only introduced an unintended top offset. Labels align to section top. */
+    .case-sticky          { align-self: start; }
+    .case-head            { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-lg); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-surface-dark); margin: 20px 0 56px; max-width: 20ch; }
+    .case-prose p         { font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.7; color: var(--color-surface-dark); margin-bottom: 24px; max-width: 640px; }
+    .case-prose p:last-child { margin-bottom: 0; }
+
+    /* 2 · Pull quote band ───────────────────────────────── */
+    .case-pullquote       { padding: 0 56px; }
+    .case-pullquote-inner { max-width: 900px; margin: 0 auto; padding: 72px 0; text-align: center; border-top: var(--border-width) solid var(--color-border-strong); border-bottom: var(--border-width) solid var(--color-border-strong); }
+    .case-pullquote p     { font-family: var(--font-display); font-weight: 700; font-size: var(--type-heading-md); letter-spacing: -0.02em; line-height: 1.25; color: var(--color-brand); }
+
+    /* 3 · Numbered system stack ─────────────────────────── */
+    .case-step            { display: grid; grid-template-columns: 100px 1fr; gap: 32px; align-items: start; padding: 48px 0; border-top: var(--border-width) solid var(--color-border); }
+    .case-step-num        { font-family: var(--font-display); font-size: var(--type-display-stat-sm); font-weight: 300; color: rgba(26, 23, 20, 0.14); line-height: 1; letter-spacing: -0.02em; }
+    .case-step-name       { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-md); letter-spacing: -0.02em; color: var(--color-brand); margin-bottom: 16px; }
+    .case-step-body       { font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.7; color: var(--color-surface-dark); max-width: 760px; }
+    .case-coda            { margin-top: 48px; padding-top: 32px; border-top: var(--border-width) solid var(--color-border); font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.7; color: rgba(26, 23, 20, 0.7); max-width: 760px; }
+
+    .case-inline-link     { color: var(--color-brand); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(241, 90, 48, 0.35); transition: border-color 0.2s ease; }
+    .case-inline-link:hover { border-bottom-color: var(--color-brand); }
+
+    /* 4 · Pattern language + specimen frames ────────────── */
+    .case-patterns        { background: var(--color-surface-elevated); }
+    .case-pattern-cell    { padding: 40px 32px; }
+    .case-pattern-name    { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); margin-bottom: 12px; }
+    .case-pattern-body    { font-family: var(--font-ui); font-size: var(--type-body-md); line-height: 1.6; color: rgba(26, 23, 20, 0.75); }
+    .case-specimen        { margin-top: 28px; border: var(--border-width) solid var(--color-border); padding: 18px; }
+    .case-specimen cap,
+    .case-specimen-caption { display: block; margin-top: 14px; font-family: var(--font-ui); font-size: var(--type-label-sm); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+    .cc-swatches          { display: flex; }
+    .cc-swatch            { flex: 1; height: 46px; box-shadow: inset 0 0 0 1px rgba(18, 18, 18, 0.10); }
+    .cc-corners           { display: flex; gap: 14px; align-items: center; }
+    .cc-corner            { width: 46px; height: 46px; background: var(--color-surface-dark); }
+    .cc-corner--round     { border-radius: 12px; opacity: 0.25; }
+    .cc-corner-note       { font-family: var(--font-ui); font-size: var(--type-meta); color: var(--color-text-muted); }
+    .cc-bands             { display: flex; flex-direction: column; }
+    .cc-band              { height: 28px; display: flex; align-items: center; padding-left: 10px; font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* 5 · Turning point (obsidian — cream type only) ────── */
+    .case-turning-head    { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-lg); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-text-on-dark); margin: 20px 0 40px; max-width: 20ch; }
+    .case-turning p       { font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.7; color: rgba(237, 235, 216, 0.8); margin-bottom: 24px; max-width: 720px; }
+    .case-turning p.case-rule { margin: 40px 0; padding-left: var(--space-6); border-left: var(--border-width) solid var(--color-border-dark-strong); font-family: var(--font-display); font-weight: 700; font-size: var(--type-heading-sm); line-height: 1.4; color: var(--color-text-on-dark); max-width: 720px; }
+
+    /* 6 · Outcomes + stat bar ───────────────────────────── */
+    .case-outcome         { padding: 36px 0; border-top: var(--border-width) solid var(--color-border); font-family: var(--font-ui); font-size: var(--type-body-lg); line-height: 1.7; color: rgba(26, 23, 20, 0.8); max-width: 900px; }
+    .case-outcome strong  { display: block; margin-bottom: 10px; font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); }
+    .case-stats           { margin-top: 80px; padding-top: 56px; border-top: var(--border-width) solid var(--color-border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .case-stat-num        { font-family: var(--font-display); font-weight: 400; font-size: var(--type-display-stat); color: var(--color-brand); line-height: 1; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .case-stat-label      { font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); line-height: 1.6; }
+    .case-stats-note      { margin-top: 32px; font-family: var(--font-ui); font-size: var(--type-meta); font-style: italic; color: var(--color-text-muted); }
+
+    /* 7 · What's next ───────────────────────────────────── */
+    .case-next            { background: var(--color-surface-elevated); }
+
+    /* 8 · Related cases ─────────────────────────────────── */
+    .case-related-card    { padding: 40px 32px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: inherit; }
+    .case-related-client  { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-brand); }
+    .case-related-desc    { font-family: var(--font-ui); font-size: var(--type-body-md); line-height: 1.6; color: rgba(26, 23, 20, 0.75); }
+    .case-related-card .arrow-btn { margin-top: 8px; color: var(--color-surface-dark); }
+
+    /* 9 · CTA heading (mirrors work.html / about.html) ─── */
+    .footer-cta-heading   { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--color-text-on-dark); margin-bottom: 40px; }
+
+    /* Responsive ────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .case-split         { grid-template-columns: 200px 1fr; gap: 48px; }
+    }
+    @media (max-width: 900px) {
+      .case-sec           { padding: 88px 40px; }
+      .case-hero          { padding: 88px 40px 44px; min-height: 380px; }
+      .case-split         { grid-template-columns: 1fr; gap: 28px; }
+      .case-head,
+      .case-turning-head  { margin-top: 0; }
+      .case-meta          { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .case-pullquote     { padding: 0 40px; }
+      .case-stats         { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .case-patterns .vgrid--3 { grid-template-columns: 1fr; }
+      .case-related .vgrid--2  { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .case-sec           { padding: 64px 24px; }
+      .case-hero          { padding: 72px 24px 36px; min-height: 320px; }
+      .case-hero .case-title { font-size: 40px; }
+      .case-meta          { grid-template-columns: 1fr; gap: 20px; }
+      .case-pullquote     { padding: 0 24px; }
+      .case-pullquote-inner { padding: 48px 0; }
+      .case-pullquote p   { font-size: var(--type-heading-sm); }
+      .case-step          { grid-template-columns: 1fr; gap: 16px; padding: 36px 0; }
+      .case-pattern-cell  { padding: 32px 24px; }
+      .case-related-card  { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!-- NAV ─────────────────────────────────────────────── -->
+    <nav class="nav" id="nav" role="navigation" aria-label="Main">
+      <div class="nav-inner">
+        <a href="../index.html" class="logo" aria-label="Santos-Morales Studio home">
+          <span class="logo-full">Santos<span class="logo-hyphen">-</span>Morales</span>
+          <span class="logo-short">S<span class="logo-hyphen">-</span>M</span>
+        </a>
+        <div class="nav-links" role="list">
+          <a href="../how-we-work.html" class="nav-link" role="listitem">How We Work</a>
+          <a href="../work.html" class="nav-link nav-link--active" role="listitem" aria-current="section">Work</a>
+          <a href="../about.html" class="nav-link" role="listitem">About</a>
+          <a href="../insights.html" class="nav-link" role="listitem">Insights</a>
+        </div>
+        <div class="nav-right">
+          <a href="../contact.html" class="btn btn--primary nav-cta">
+            <span class="nav-cta-label">Start a Conversation</span>
+            <i class="fa-regular fa-envelope nav-cta-icon" aria-hidden="true"></i>
+          </a>
+          <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="nav-mobile-menu" id="nav-mobile-menu">
+        <a href="../how-we-work.html" class="nav-mobile-link">How We Work</a>
+        <a href="../work.html" class="nav-mobile-link nav-mobile-link--active">Work</a>
+        <a href="../about.html" class="nav-mobile-link">About</a>
+        <a href="../insights.html" class="nav-mobile-link">Insights</a>
+        <a href="../contact.html" class="nav-mobile-link--cta nav-mobile-link">Start a Conversation</a>
+      </div>
+    </nav>
+
+    <!-- 1. CASE HERO ────────────────────────────────────── -->
+    <header class="canvas canvas--dark case-hero" role="banner" aria-labelledby="case-title">
+      <div class="case-hero-inner">
+        <span class="cat-pill">Case Study — Brand System Built</span>
+        <h1 class="case-title" id="case-title">Teaching a Brand to Build Itself</h1>
+        <p class="case-deck">Chameleon Collective's brand lived in a PDF. We rebuilt it as a system the whole collective can execute from — so the brand comes out right on the first pass instead of the third.</p>
+        <div class="case-meta">
+          <div><span class="case-meta-label">Client</span><span class="case-meta-value">Chameleon Collective</span></div>
+          <div><span class="case-meta-label">Engagement</span><span class="case-meta-value">Brand system architecture</span></div>
+          <div><span class="case-meta-label">Year</span><span class="case-meta-value">2026</span></div>
+          <div><span class="case-meta-label">Surfaces</span><span class="case-meta-value">Product, presentation, document, marketing</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. THE SITUATION ────────────────────────────────── -->
+    <section class="canvas canvas--light case-sec fade-up" aria-labelledby="situation-head">
+      <div class="case-sec-inner case-split">
+        <div class="case-sticky"><span class="label label--vermillion" id="situation-head">The Situation</span></div>
+        <div class="case-prose">
+          <p>Chameleon Collective is a network of independent practitioners who embed with clients and then hand off. That model is the entire value proposition. It is also the hardest possible condition for brand consistency.</p>
+          <p>Work gets made by many hands, in many tools, usually with no designer present. A pitch deck, a proposal, a product interface, and a social post can each land close to the brand without being it — a slightly-off orange, a rounded corner, a headline that could belong to anyone. None of that is a failure of care. It is the arithmetic of a distributed model: the more hands that make the work, the less any single standard survives contact with it.</p>
+          <p>The brand had documentation. Most brands do. What it did not have was documentation that could execute. A guideline describes what right looks like. It cannot make right happen on a Tuesday afternoon, in a proposal nobody thought to show the brand team.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PULL QUOTE A ─────────────────────────────────── -->
+    <section class="canvas canvas--light case-pullquote fade-up">
+      <div class="case-pullquote-inner">
+        <p>Most brand guidelines die in a PDF. They describe the brand beautifully, then sit in a folder while the work drifts.</p>
+      </div>
+    </section>
+
+    <!-- 4. THE SYSTEM BUILT ─────────────────────────────── -->
+    <section class="canvas canvas--light case-sec fade-up" aria-labelledby="system-head">
+      <div class="case-sec-inner">
+        <span class="label label--vermillion">The System Built</span>
+        <h2 class="case-head" id="system-head">Two connected pieces, built so that everything else defers to them.</h2>
+
+        <div class="case-step">
+          <div class="case-step-num">01</div>
+          <div>
+            <h3 class="case-step-name">The core library</h3>
+            <p class="case-step-body">Design tokens, React components, and Storybook stories. Every visual decision resolves to a named token — color, spacing, radius, shadow, type. If a value is not a token, it does not ship. The rules stop being described and start being enforced.</p>
+          </div>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-num">02</div>
+          <div>
+            <h3 class="case-step-name">The Brand DNA</h3>
+            <p class="case-step-body">A specification written once, in a structure a person and a machine can both read. Not prose about the brand — the brand itself, expressed as rules. Hard constraints that never bend. A complete token vocabulary in which each token carries its meaning, not only its value. A voice guide with an actual banned-words list. Surface guides for product interfaces, presentations, documents, and marketing. And a pattern language: the moves that make the brand recognizably itself.</p>
+          </div>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-num">03</div>
+          <div>
+            <h3 class="case-step-name">The installable capability</h3>
+            <p class="case-step-body">Roughly twenty reference files across three core rule sets, four surfaces, and thirteen patterns, packaged so that any contributor — or any AI agent working on the brand's behalf — loads the whole brand in one step. Once loaded, it reads the constraints, the tokens, and the voice on every task, then pulls in the surface and the patterns the job requires. Ask it for a credentials deck, a proposal, a product screen, a landing page, or a line of copy, and it builds from the same brain a senior designer would.</p>
+          </div>
+        </div>
+
+        <p class="case-coda">The agent is one component of the system, not the system. The tokens, the component library, the surface guides, and the governance rule are what make its output trustworthy — the same argument we make at length in <a class="case-inline-link" href="../insights/the-case-for-brand-systems.html">The Case for Brand Systems</a>.</p>
+      </div>
+    </section>
+
+    <!-- 5. THE PATTERN LANGUAGE ─────────────────────────── -->
+    <section class="canvas canvas--light case-sec case-patterns fade-up" aria-labelledby="patterns-head">
+      <div class="case-sec-inner">
+        <span class="label label--vermillion">The Pattern Language</span>
+        <h2 class="case-head" id="patterns-head">Six moves that make the brand recognizable before the logo appears.</h2>
+
+        <div class="vgrid vgrid--3">
+          <div class="cell case-pattern-cell">
+            <h3 class="case-pattern-name">Four fonts, four jobs</h3>
+            <p class="case-pattern-body">IBM Plex Sans for structure, Inter for reading, IBM Plex Serif for pull quotes, and the wordmark for the mark. No font does two jobs.</p>
+          </div>
+
+          <div class="cell case-pattern-cell">
+            <h3 class="case-pattern-name">Five hues, locked</h3>
+            <p class="case-pattern-body">Orange, green, cyan, black, and two creams. No close-to colors, no gradients. When a project needs a new color, the answer is one of the five.</p>
+            <div class="case-specimen">
+              <div class="cc-swatches" role="img" aria-label="Chameleon Collective palette: orange, green, cyan, black, cream">
+                <span class="cc-swatch" style="background:#EA633F"></span>
+                <span class="cc-swatch" style="background:#E8EB74"></span>
+                <span class="cc-swatch" style="background:#88E8F0"></span>
+                <span class="cc-swatch" style="background:#121212"></span>
+                <span class="cc-swatch" style="background:#F5F2E8"></span>
+              </div>
+              <span class="case-specimen-caption">Specimen — Chameleon Collective</span>
+            </div>
+          </div>
+
+          <div class="cell case-pattern-cell">
+            <h3 class="case-pattern-name">Sharp corners as signature</h3>
+            <p class="case-pattern-body">Square by default. Rounding is a deliberate exception, never a default.</p>
+            <div class="case-specimen">
+              <div class="cc-corners">
+                <span class="cc-corner" aria-hidden="true"></span>
+                <span class="cc-corner cc-corner--round" aria-hidden="true"></span>
+                <span class="cc-corner-note">Default / exception</span>
+              </div>
+              <span class="case-specimen-caption">Specimen — Chameleon Collective</span>
+            </div>
+          </div>
+
+          <div class="cell case-pattern-cell">
+            <h3 class="case-pattern-name">Monotone modules</h3>
+            <p class="case-pattern-body">Every section is a single color wash, and everything inside it resolves to black or the inverted section color. Rhythm comes from one section wearing a different color than the next — never from decoration inside a section.</p>
+            <div class="case-specimen">
+              <div class="cc-bands" role="img" aria-label="Three stacked sections, each a single color wash">
+                <span class="cc-band" style="background:#F5F2E8;color:#121212">Section</span>
+                <span class="cc-band" style="background:#121212;color:#F5F2E8">Section</span>
+                <span class="cc-band" style="background:#EA633F;color:#121212">Section</span>
+              </div>
+              <span class="case-specimen-caption">Specimen — Chameleon Collective</span>
+            </div>
+          </div>
+
+          <div class="cell case-pattern-cell">
+            <h3 class="case-pattern-name">Dots as DNA</h3>
+            <p class="case-pattern-body">Imagery is grayscaled and rebuilt from a fine halftone of dots. A network of individual practitioners, rendered as a network of individual points.</p>
+          </div>
+
+          <div class="cell case-pattern-cell">
+            <h3 class="case-pattern-name">A voice with a spine</h3>
+            <p class="case-pattern-body">The client is the hero. Outcomes before activities. Build capacity, not dependency.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE TURNING POINT ────────────────────────────── -->
+    <section class="canvas canvas--dark case-sec case-turning fade-up" aria-labelledby="turning-head">
+      <div class="case-sec-inner case-split">
+        <div class="case-sticky"><span class="label label--cream">The Turning Point</span></div>
+        <div>
+          <h2 class="case-turning-head" id="turning-head">The most consequential part of this engagement was not a feature.</h2>
+          <p>It was a governance decision.</p>
+          <p>Partway through, the drift came back. A color called “charcoal” appeared where it had no business being. Buttons went soft at the corners. The cause was instructive: the system had been reconciled against the implementation code rather than the brand's intent — and the code had quietly drifted from where the brand was going. Compounding it, two copies of the specification existed in different places, and the older one was being read as the reference.</p>
+          <p class="case-rule">The Brand DNA is the source of truth. If the code disagrees, the code is what is wrong.</p>
+          <p>We rebuilt from the authoritative specification, synced the copies so they cannot diverge again, and left an explicit instruction for anyone — or anything — working on it later: do not correct the brand against the implementation.</p>
+          <p>It is a small decision, and it is the one that holds the rest up.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PULL QUOTE B ─────────────────────────────────── -->
+    <section class="canvas canvas--light case-pullquote fade-up">
+      <div class="case-pullquote-inner">
+        <p>A brand system is only as good as its answer to a single question: which version wins?</p>
+      </div>
+    </section>
+
+    <!-- 8. WHAT CHANGED + STATS ─────────────────────────── -->
+    <section class="canvas canvas--light case-sec fade-up" aria-labelledby="changed-head">
+      <div class="case-sec-inner">
+        <span class="label label--vermillion">What Changed</span>
+        <h2 class="case-head" id="changed-head">The brand is right by default, not by vigilance.</h2>
+
+        <div class="case-outcome"><strong>Consistency stopped depending on memory.</strong>The same output whether the work is made by a partner, by a practitioner in their first week, or by a tool running at midnight.</div>
+        <div class="case-outcome"><strong>On-brand output without a designer on every task.</strong>A deck, a document, a screen, or a post lands in the brand on the first pass. The design leads spend their time on the decisions that need judgment instead of catching rounded corners in someone else's proposal.</div>
+        <div class="case-outcome"><strong>It reproduces.</strong>Two people building the same thing get the same result, because there are no judgment calls left to improvise.</div>
+        <div class="case-outcome"><strong>It practices what the brand preaches.</strong>Chameleon's promise to its clients is that it builds capacity, not dependency. The system does exactly that for the brand — it makes the collective stronger without requiring anyone to keep the lights on.</div>
+
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">20</div>
+            <div class="case-stat-label">Reference files — 3 core rule sets, 4 surfaces, 13 patterns</div>
+          </div>
+          <div>
+            <div class="case-stat-num">5</div>
+            <div class="case-stat-label">Locked hues — no close-to colors, no gradients</div>
+          </div>
+          <div>
+            <div class="case-stat-num">1</div>
+            <div class="case-stat-label">Step to load the entire brand</div>
+          </div>
+        </div>
+        <p class="case-stats-note">Figures are counts of the delivered system. No performance metrics are claimed.</p>
+      </div>
+    </section>
+
+    <!-- 9. WHAT'S NEXT ──────────────────────────────────── -->
+    <section class="canvas canvas--light case-sec case-next fade-up" aria-labelledby="next-head">
+      <div class="case-sec-inner case-split">
+        <div class="case-sticky"><span class="label label--vermillion" id="next-head">What's Next</span></div>
+        <div class="case-prose">
+          <p>A brand system earns its keep by staying alive. The specification is versioned, governed, and built to take new patterns as the brand grows.</p>
+          <p>The current prototype is a chain drawn from the mark itself — the two interlocking C's extended into a woven chain that can meander through a layout. It introduces curves as a counterpoint to the sharp corners, and makes the idea of connection literal. It gets built, it gets lived with, and if it earns its place, it becomes part of the language.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RELATED CASES ───────────────────────────────── -->
+    <section class="canvas canvas--light case-sec case-related fade-up" aria-labelledby="related-head">
+      <div class="case-sec-inner">
+        <span class="label label--vermillion" id="related-head">More Systems</span>
+        <h2 class="case-head">Other engagements, same premise.</h2>
+        <div class="vgrid vgrid--2">
+          <a class="cell case-related-card" href="../work.html">
+            <span class="case-related-client">Performance Marketing Client</span>
+            <span class="case-related-desc">Two years embedded. Champion templates from performance data, an automated pipeline with human tollgates, and a brand intelligence layer.</span>
+            <span class="arrow-btn arrow-btn--sm" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="cell case-related-card" href="../work.html">
+            <span class="case-related-client">Atlantis Bahamas</span>
+            <span class="case-related-desc">Brand coherence across hospitality, entertainment, and retail — without requiring individual approval at every step.</span>
+            <span class="arrow-btn arrow-btn--sm" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTA ─────────────────────────────────────────── -->
+    <section class="canvas canvas--dark footer-cta fade-up">
+      <div class="footer-cta-inner">
+        <h2 class="footer-cta-heading">Your brand is probably already written down. The question is whether it can execute.</h2>
+        <a href="../contact.html" class="btn btn--primary-lg">Start a Conversation</a>
+      </div>
+    </section>
+
+    <!-- FOOTER ──────────────────────────────────────────── -->
+    <footer class="canvas canvas--dark site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">Santos<span class="logo-hyphen">-</span>Morales</a>
+          <span class="footer-tagline">Brand Systems</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../how-we-work.html" class="footer-nav-link">How We Work</a>
+          <a href="../work.html" class="footer-nav-link">Work</a>
+          <a href="../about.html" class="footer-nav-link">About</a>
+          <a href="../insights.html" class="footer-nav-link">Insights</a>
+          <a href="../contact.html" class="footer-nav-link">Contact</a>
+        </nav>
+        <span class="footer-copy">© 2026 Santos-Morales®</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script src="../scripts.js"></script>
+</body>
+</html>

@@ -18,6 +18,8 @@ last_activity: "2026-08-27"
 
 ## Active
 
+**SM-15 — Case Study: Chameleon Collective** — Built 2026-08-27 · **Blocked — client sign-off pending before publish**
+
 **SM-07 — Contact** — Builder assigned 2026-05-25 · Built 2026-05-25 · **Blocked — Formspree endpoints pending**
 
 ---
@@ -26,14 +28,6 @@ last_activity: "2026-08-27"
 
 Specs written, acceptance criteria defined. Builder can pick these up via `.next()`.
 
-### SM-15 — Case Study: Chameleon Collective Brand System
-**Priority:** 9 · **Builder:** Website · **File:** `sprints/sprint-15-case-cc-brand-dna.md`
-**Dependencies:** SM-02R done ✓ · SM-04 done ✓ (adds a card to `work.html`)
-**Notes:** Builds the reusable case study detail template and ships the first case on it. Copy is written and locked at `Working Files/case-teaching-a-brand-to-build-itself.md` — Builder does not rewrite it. Unblocks SM-10 through SM-13, none of which can start until this template exists.
-**One open item:** **publishing gate.** Client is named. Page must not go live until Chameleon Collective signs off on the case study and the operational details it discloses. Build is not gated; publish is.
-**Builder starts from a freshly fetched `origin/main`** — the local working folder lags GitHub and is not a valid base.
-
----
 
 ~~SM-01R — Homepage Refine~~ → **Done** (see below)
 ~~SM-01 — Homepage~~ → **Done** (see below)

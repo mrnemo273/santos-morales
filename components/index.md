@@ -302,4 +302,30 @@ All tokens defined in `styles.css` Section 1 (`:root`).
 
 ---
 
-*Updated: SM-08 — Supporting Articles · 2026-05-26*
+
+### Case Study Template
+**File:** `work/teaching-a-brand-to-build-itself.html` — page `<style>`
+**Status:** page-level. Promote to `styles.css` Section 16 as the first task of SM-10.
+
+Reusable structure for all `/work/[slug]` detail pages. Section order: Case Hero → Situation → Pull Quote → System Stack → *Pattern Language* → Turning Point → Pull Quote → What Changed + Stats → *What's Next* → Related → CTA → Footer. Sections in italics are optional and can be dropped without leaving a layout gap.
+
+| Pattern | Classes | Notes |
+|---|---|---|
+| CaseHero | `.case-hero`, `.case-hero-inner`, `.case-title`, `.case-deck`, `.case-meta`, `.case-meta-label`, `.case-meta-value` | Obsidian canvas, content bottom-anchored, min-height 480px / 380px / 320px. `.cat-pill` needs `align-self: flex-start` or it stretches. Meta bar 4-col → 2-col at 900px → 1-col at 560px. |
+| CaseSplit | `.case-sec`, `.case-sec-inner`, `.case-split`, `.case-sticky`, `.case-head`, `.case-prose` | 240px label column + prose. **Do not use `position: sticky` here** — `.canvas` sets `overflow: hidden`, so sticky never engages and only adds a phantom top offset. `.case-sticky` is `align-self: start`. |
+| CasePullquote | `.case-pullquote`, `.case-pullquote-inner` | Full-width band between sections, vermillion on cream, rules top and bottom. Never inside a prose column. |
+| CaseSystemStack | `.case-step`, `.case-step-num`, `.case-step-name`, `.case-step-body`, `.case-coda` | Vertical numbered stack, variable block count — not hardcoded. Numbers HN 300. Coda is a bordered closing paragraph. |
+| CasePatternGrid | `.case-patterns`, `.case-pattern-cell`, `.case-pattern-name`, `.case-pattern-body` | `.vgrid--3` on an elevated surface. Heading sits above the grid, not beside it. |
+| CaseSpecimen | `.case-specimen`, `.case-specimen-caption`, `.cc-swatches`, `.cc-swatch`, `.cc-corners`, `.cc-corner`, `.cc-bands`, `.cc-band` | Framed exhibit for showing a **client's** visual language inside an SM page. The only place non-token hex is permitted. Always captioned `SPECIMEN — <CLIENT>`. Swatches carry an inset hairline so light values stay visible. |
+| CaseTurningPoint | `.case-turning`, `.case-turning-head`, `.case-rule` | Obsidian canvas, cream type only — vermillion appears solely on the eyebrow label. `.case-rule` must be written `.case-turning p.case-rule` to beat `.case-turning p` on specificity. |
+| CaseChanged | `.case-outcome` | Vertical stack of bordered outcome blocks; `strong` is the vermillion lead phrase. |
+| CaseStats | `.case-stats`, `.case-stat-num`, `.case-stat-label`, `.case-stats-note` | 3-col → 1-col at 900px. Numbers HN **400**, not a display weight. Counts only — no invented metrics. |
+| CaseNext | `.case-next` | Optional. Elevated surface, short. |
+| CaseRelated | `.case-related`, `.case-related-card`, `.case-related-client`, `.case-related-desc` | `.vgrid--2` of linked cards. |
+| CaseInlineLink | `.case-inline-link` | Inline prose link. Use instead of `.text-link`, which is `display: inline-flex` and breaks inline flow. |
+
+**First used:** SM-15 (`work/teaching-a-brand-to-build-itself.html`)
+
+---
+
+*Updated: SM-15 — Case Study Template · 2026-08-27*

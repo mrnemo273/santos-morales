@@ -305,17 +305,10 @@
             <!-- Right: form -->
             <div class="contact-form-col fade-up">
 
-              <!--
-                FORMSPREE SETUP REQUIRED:
-                1. Create a free account at formspree.io
-                2. Create a new form named "contact"
-                3. Replace REPLACE_CONTACT_FORM_ID with your form's unique ID (e.g. xpwzabcd)
-                   Action should be: https://formspree.io/f/REPLACE_CONTACT_FORM_ID
-              -->
               <form
                 class="contact-form"
                 id="contact-form"
-                action="https://formspree.io/f/REPLACE_CONTACT_FORM_ID"
+                action="mailto:juan@chameleon.co"
                 method="POST"
                 novalidate
                 aria-label="Contact form"
@@ -373,13 +366,13 @@
                 </div>
 
                 <button type="submit" class="contact-submit">Send it →</button>
-                <p class="form-note">No required asterisks. No CAPTCHA. No consent checkboxes beyond legal requirement.</p>
+                <p class="form-note">No required asterisks. No CAPTCHA. No consent checkboxes beyond legal requirement. Prefer your own email? Write to <a class="text-link" href="mailto:juan@chameleon.co">juan@chameleon.co</a>.</p>
 
               </form>
 
               <div class="contact-confirm" id="contact-confirm" role="status" aria-live="polite">
-                <div class="confirm-head">We got it.</div>
-                <p class="confirm-body">We'll read what you sent and be back within one business day.</p>
+                <div class="confirm-head">Your email app is open.</div>
+                <p class="confirm-body">Send the message that just opened and we'll be back within one business day. If nothing opened, write to <a class="text-link" href="mailto:juan@chameleon.co">juan@chameleon.co</a>.</p>
               </div>
 
             </div><!-- /contact-form-col -->
@@ -472,40 +465,28 @@
       });
 
       /* ── Submission ── */
-      form.addEventListener('submit', async function (e) {
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
 
         if (!validateForm()) return;
 
-        submit.disabled = true;
-        submit.textContent = 'Sending…';
+        var val = function (id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        };
 
-        try {
-          const resp = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-          });
+        var NL = String.fromCharCode(10);
+        var body = 'Name: '    + val('cf-name')    + NL
+                 + 'Email: '   + val('cf-email')   + NL
+                 + 'Company: ' + val('cf-company') + NL + NL
+                 + val('cf-message');
 
-          if (resp.ok) {
-            form.hidden = true;
-            confirm.classList.add('is-visible');
-          } else {
-            const json = await resp.json().catch(function () { return {}; });
-            if (json.errors && json.errors.length) {
-              json.errors.forEach(function (err) {
-                if (err.field === 'email') setError('cf-email', err.message);
-              });
-            }
-            submit.disabled = false;
-            submit.textContent = 'Send it →';
-          }
-        } catch (_) {
-          /* Network failure — let user try again */
-          submit.disabled = false;
-          submit.textContent = 'Send it →';
-          setError('cf-message', 'Something went wrong. Please try again or email us directly.');
-        }
+        window.location.href = 'mailto:juan@chameleon.co'
+          + '?subject=' + encodeURIComponent('New inquiry — Santos-Morales®')
+          + '&body='    + encodeURIComponent(body);
+
+        form.hidden = true;
+        confirm.classList.add('is-visible');
       });
     })();
   </script>

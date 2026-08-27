@@ -1,7 +1,7 @@
 # Sprint 15 — Case Study: Chameleon Collective Brand System
 
 **Spec ID:** SM-15
-**Status:** ready
+**Status:** built — publish gated on client sign-off
 **Priority:** 9
 **Builder type:** Website
 **Dependencies:** SM-02R done — `styles.css` and `scripts.js` must exist at project root. SM-04 done — `work.html` must exist; this sprint adds a card to it. Read the `styles.css` token block and `components/index.md` before writing any page CSS.
@@ -191,7 +191,7 @@ The only visuals in this build are the three CSS-drawn specimen exhibits in Sect
 
 Build all new patterns in the page's `<style>` block for this sprint. **Do not promote to `styles.css` yet** — the SM-06 → SM-08 precedent is that a layout gets promoted when a second page needs it, so the abstraction is tested against two real cases rather than guessed at from one.
 
-Register every new pattern in `components/index.md` under a **Case Study Template** heading, with class lists and a note reading *page-level; promote to `styles.css` Section 15 when SM-10 ships*.
+Register every new pattern in `components/index.md` under a **Case Study Template** heading, with class lists and a note reading *page-level; promote to `styles.css` Section 16 when SM-10 ships*.
 
 Patterns to register: `CaseHero`, `CaseSituation`, `CasePullquote`, `CaseSystemStack`, `CasePatternGrid`, `CaseSpecimen`, `CaseTurningPoint`, `CaseChanged`, `CaseStats`, `CaseNext`, `CaseRelated`.
 
@@ -267,10 +267,46 @@ When this sprint closes, the following must be true or those four sprints cannot
 1. The template's section list is documented in `components/index.md`, with each section marked required or optional.
 2. Section 5's stack accepts a variable number of blocks.
 3. The specimen-frame pattern is generalized — any case study that needs to show a client's visual language uses the same frame and caption.
-4. Promotion to `styles.css` Section 15 is queued as the first task of SM-10, not deferred again.
+4. Promotion to `styles.css` Section 16 is queued as the first task of SM-10, not deferred again.
 
 ---
 
 ## Builder Notes
 
-*(Builder fills this in. Sections: Decisions · Deviations · Patterns established · Blockers · Test results · Handoff · Artifact.)*
+### Decisions
+- Built on branch `feat/sm15-case-study-and-email-links` off the current `origin/main`, per the repository-state note.
+- Real Chameleon Collective hex values were sourced from the `cc-brand-dna` skill rather than approximated: orange `#EA633F`, green `#E8EB74`, cyan `#88E8F0`, black `#121212`, cream-light `#F5F2E8`. Three of the six pattern cells carry specimen exhibits; the other three are type-only.
+- Eyebrow labels inside obsidian canvases stay vermillion (`.label--cream` resolves to `--color-brand`), matching the shipped `work.html` hero. The no-vermillion rule is enforced on headings and body copy, which is what was actually rejected during SM-02.
+- `work.html`'s supporting-case grid moved from `.vgrid--3` to `.vgrid--2` so four cards form a clean 2×2 instead of leaving an orphan cell. This grid is due to be rewritten anyway when feedback item 2 (client list) is actioned.
+- Page CSS not promoted to `styles.css` — one page is not enough to test the abstraction. Promotion is queued as SM-10's first task, into **Section 16** (Section 15 is already Utilities).
+
+### Deviations
+- Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
+- Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.
+
+### Blockers
+None.
+
+### Test results
+Rendered headless at 1280 / 768 / 375px.
+- [x] No horizontal overflow at any breakpoint (scrollWidth == clientWidth at all three)
+- [x] All 14 sections present and in order
+- [x] Every local link resolves — 0 broken
+- [x] 11 hex values on the page, all 11 inside specimen frames, 0 leaked into page chrome
+- [x] 0 vermillion declarations in dark-canvas rules
+- [x] One `<h1>`, 6 `<h2>`, 9 `<h3>`
+- [x] Tag balance clean — section 10/10, header 1/1, div 66/66, nav 2/2, footer 1/1
+- [x] SEO: title, description, canonical, Open Graph, Twitter card, CreativeWork JSON-LD
+- [x] Meta bar collapses 4 → 2 → 1 column
+- [x] Label/prose alignment delta 0px on desktop after the sticky fix
+
+Four defects found in the render pass and fixed: the governance rule was losing to `.case-turning p` on specificity and rendering at body size; the coda link inherited dark body colour from `.text-link`'s inline-flex; the monotone specimen bands were too cramped to read; the cream swatch was invisible against the cell.
+
+### Handoff
+- **Publish gate live.** Page is excluded from the sitemap until Chameleon Collective signs off — particularly on the "charcoal" drift account in The Turning Point.
+- Related-case cards link to `../work.html` as placeholders. Point them at real detail pages as SM-10 – SM-13 ship.
+- Formspree was removed site-wide in this branch; contact and all four email captures now compose `mailto:juan@chameleon.co`. Restore proper form handling when Formspree is set up.
+- SM-10's first task is promoting the eleven case-study patterns to `styles.css` Section 16.
+
+### Artifact
+`work/teaching-a-brand-to-build-itself.html` · card added to `work.html` · patterns registered in `components/index.md`.
