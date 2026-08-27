@@ -30,19 +30,8 @@ Specs written, acceptance criteria defined. Builder can pick these up via `.next
 ### SM-16 — Findable & Shareable ⬅ NEXT
 **Priority:** 1 · **Builder:** Website · **File:** `sprints/sprint-16-findable-shareable.md`
 **Dependencies:** none for the code. Part A (favicon master + OG artwork) is Nemo's; the build ships generated in-brand defaults and swaps his files in when they land.
+**Copy footprint:** effectively none — everything is head-of-document, and `og:description` reuses each page's existing meta description verbatim. The one exception is the 404 page, which needs a headline and one line. Minimal functional wording for now; revisit with the rest of the copy.
 **Notes:** og:image on 0 of 10 pages, favicon on 0 of 10, canonical on 1 of 10, no sitemap, no robots.txt, no 404. The homepage, About, How We Work and Work carry **no social tags at all** — a link to santos-morales.com currently renders as a bare text row. Highest-value work available now that the case study is live and getting shared.
-
----
-
-### SM-17 — Client list (May 26 feedback, item 2)
-**Priority:** 2 · **Builder:** Website + Copy · **File:** *not yet specced*
-**Notes:** `/work` still shows Guinness and Powerade. Nemo asked for Atlantis Bahamas, Breeze Airways, Neiman Marcus, YouTube, Polaroid, WorkMoney and Bugaboo instead — better examples of design systems and workflow automation. Each needs its situation/system/change written. More urgent than it was: the new case study links straight to `/work`, so it is now the page visitors land on next.
-
----
-
-### SM-18 — Chameleon Collective footer credit (May 26 feedback, item 1)
-**Priority:** 3 · **Builder:** Website + Copy · **File:** *not yet specced*
-**Notes:** Footer shout-out to Chameleon Collective with a link, a short note that Santos-Morales is part of CC, and a blurb on CC being founded on collective capitalism, linking that too. Source material from the CC and collective capitalism sites. Global footer — touches all 10 pages.
 
 ---
 
@@ -71,6 +60,22 @@ Specs written, acceptance criteria defined. Builder can pick these up via `.next
 
 ---
 
+## Parked — Copy work, on hold at Nemo's request (2026-08-27)
+
+Not blocked, not ready. Nemo asked to leave the copy alone for now. Do not pick these up without checking first.
+
+### SM-17 ⏸ — Client list (May 26 feedback, item 2)
+**Priority:** 2 · **Builder:** Website + Copy · **File:** *not yet specced*
+**Notes:** `/work` still shows Guinness and Powerade. Nemo asked for Atlantis Bahamas, Breeze Airways, Neiman Marcus, YouTube, Polaroid, WorkMoney and Bugaboo instead — better examples of design systems and workflow automation. Each needs its situation/system/change written. More urgent than it was: the new case study links straight to `/work`, so it is now the page visitors land on next.
+
+---
+
+### SM-18 ⏸ — Chameleon Collective footer credit (May 26 feedback, item 1)
+**Priority:** 3 · **Builder:** Website + Copy · **File:** *not yet specced*
+**Notes:** Footer shout-out to Chameleon Collective with a link, a short note that Santos-Morales is part of CC, and a blurb on CC being founded on collective capitalism, linking that too. Source material from the CC and collective capitalism sites. Global footer — touches all 10 pages.
+
+---
+
 ## Blocked / Stalled
 
 **SM-07 — Contact** — Built, pending Formspree endpoint setup. Replace `REPLACE_CONTACT_FORM_ID` in `contact.html` and `REPLACE_SUBSCRIBE_FORM_ID` in `insights.html`, `insights/the-case-for-brand-systems.html`, `insights/we-stopped-making-brand-guides.html`, and `insights/the-tastemakers-new-job.html`. Create free account at formspree.io → two forms: `contact` + `insights-subscribe`. (SM-08 added two more article pages to the scope — all five files need the swap.)
@@ -85,12 +90,12 @@ Not yet approved for build. Waiting on user approval before entering Ready.
 |---|---|---|---|
 | SM-01R.2 | Homepage — four pillars cycle diagram | Website | The "four pillars as a connected cycle" concept was attempted in SM-01R (SVG approach) and removed — felt wrong. The concept is valid and worth solving deliberately. Needs a design exploration pass before speccing. Not a launch blocker. |
 | SM-09 | Diagram mobile refinement | Website | All four inline article diagrams scale SVG text to ~6px at 375px. **Solution now known** — SM-15's hero proved the pattern: labels in HTML rather than SVG `<text>`, and two SVGs with separate viewBoxes swapped at 700px. Cheap to apply now. |
-| SM-10 | `/work/[redacted-client]` detail | Website | Full case study detail. Priority post-launch. **Blocked on SM-15** — inherits the case study template. First task of SM-10 is promoting the template CSS to `styles.css` Section 16 (Section 15 is Utilities). |
-| SM-11 | `/work/atlantis` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
-| SM-12 | `/work/guinness` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
-| SM-13 | `/work/powerade` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
-| SM-14 | Monthly Insights article #2 | Copy | Next editorial piece. Topic TBD — prior article ideas from idea-kit now shipped as SM-08. |
-| SM-19 | POV reframe (May 26 feedback, item 3) | Copy | Reframe the site from selling a product to sharing a point of view — a philosophy on how the studio has been working with clients lately, balancing creativity, efficiency and speed for best ROI. Touches the homepage, How We Work, and the case study's closing line. The largest remaining item and a real writing project; needs its own planning pass before speccing. |
+| SM-10 ⏸ | `/work/[redacted-client]` detail | Website | Full case study detail. Priority post-launch. **Blocked on SM-15** — inherits the case study template. First task of SM-10 is promoting the template CSS to `styles.css` Section 16 (Section 15 is Utilities). |
+| SM-11 ⏸ | `/work/atlantis` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
+| SM-12 ⏸ | `/work/guinness` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
+| SM-13 ⏸ | `/work/powerade` detail | Website | System story detail. **Blocked on SM-15** — inherits the case study template. |
+| SM-14 ⏸ | Monthly Insights article #2 | Copy | Next editorial piece. Topic TBD — prior article ideas from idea-kit now shipped as SM-08. |
+| SM-19 ⏸ | POV reframe (May 26 feedback, item 3) | Copy | Reframe the site from selling a product to sharing a point of view — a philosophy on how the studio has been working with clients lately, balancing creativity, efficiency and speed for best ROI. Touches the homepage, How We Work, and the case study's closing line. The largest remaining item and a real writing project; needs its own planning pass before speccing. |
 | SM-20 | Real form handling | Website | Contact form and four email captures currently compose a `mailto:` to juan@chameleon.co. Works, but nothing is captured or measurable. Formspree, or a Vercel serverless handler. |
 | SM-21 | Dark mode | Website | Nemo wanted it available; design-language.md defines the dark token set but no toggle exists. |
 | SM-22 | Accessibility pass | Website | Never audited. Contrast ratios, visible focus states, heading order, alt text, reduced-motion coverage. |
