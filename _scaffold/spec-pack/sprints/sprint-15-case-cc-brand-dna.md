@@ -339,6 +339,21 @@ Craft notes:
 - Two icons were revised on inspection: the colour chips were touching and read as one control, and the logo drawn as two adjacent squares read as a column grid — it is now a mark inside dashed clear space.
 - The narrow variant drops all labels rather than scaling them; the end captions carry in HTML.
 
+### Revision 7 — 2026-09-01 (Nemo)
+
+Nemo produced the CC surface visuals himself using the Brand DNA skill — five assets in `work/ChameleonBrandDNA/Assets/`. Mine were discarded. His are substantially better: real monotone modules, halftone portraits, working layouts.
+
+Added a **scroll-driven reel** at the end of the case study: a tall track with a sticky stage, where scroll position maps to which asset is showing and how far it has travelled inside its frame. Order: Web → Presentation → Sales Material → Thought Leadership → Marketing.
+
+- **Scroll-driven, not scroll-hijacked.** Nothing intercepts the wheel; we only read `scrollY`. Keyboard, trackpad and scrollbar keep working and the section cannot trap anyone.
+- **Assets optimised 14.1 MB → 1.0 MB** (WebP at 2400px, 93% saving). Shipping 14 MB of PNG would have been a Core Web Vitals problem on a page whose job is SEO.
+- **`.canvas { overflow: hidden }` bit again.** It becomes a scrollport and stops `position: sticky` engaging — the same defect logged in Revision 1 for the section labels. `.case-reel` opts out with `overflow: visible`. This is now twice; it is documented in `components/index.md` under both patterns.
+- **Frame capped at `58vh`.** Every asset is landscape, so fitting to frame width leaves the widest ones with almost no vertical travel — Presentation moved 52px against Web's 295px. Capping the frame gives all five 238–480px of travel.
+- Stage needs `padding-top: 104px` to clear the fixed nav, which the sticky header otherwise ran beneath.
+- First image `loading="eager"`; the rest re-run the geometry on `load`, since lazy images report zero height and break the maths.
+
+Degrades to a plain captioned stack below 900px and under `prefers-reduced-motion` — pinned scrolling on touch fights momentum, and pinning is hostile to anyone who has asked for less motion.
+
 ### Deviations
 - Spec said `position: sticky` for the label column. Removed. `.canvas` sets `overflow: hidden`, which makes sticky never engage while still applying an 80px phantom offset — measured at 80px exactly, then 0px after removal. Documented in `components/index.md` so it is not reintroduced.
 - Spec's acceptance criterion "zero vermillion inside any obsidian canvas" was too broad; narrowed to headings and body copy per the decision above.

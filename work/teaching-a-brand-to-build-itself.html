@@ -196,6 +196,41 @@
     .case-related-desc    { font-family: var(--font-ui); font-size: var(--type-body-md); line-height: 1.6; color: rgba(26, 23, 20, 0.75); }
     .case-related-card .arrow-btn { margin-top: 8px; color: var(--color-surface-dark); }
 
+    /* 10 · Reel — scroll-driven surface gallery ────────── */
+    /* Native scroll drives this; nothing intercepts the wheel, so keyboard,
+       trackpad and scrollbar all behave normally. Below 900px, and for anyone
+       with prefers-reduced-motion, it degrades to a plain stack.            */
+    /* .canvas sets overflow:hidden, which becomes a scrollport and prevents
+       position:sticky from ever engaging (see components/index.md). This
+       section opts out; nothing here overflows horizontally, so the canvas
+       radius still reads correctly at the section's top and bottom edges. */
+    .case-reel            { padding: 0; overflow: visible; }
+    .case-reel-track      { position: relative; height: calc(5 * 150vh); }
+    .case-reel-stage      { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 104px 56px 44px; overflow: hidden; }
+    .case-reel-eyebrow    { margin-bottom: 20px; }
+    .case-reel-head       { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border-dark); }
+    .case-reel-name       { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-text-on-dark); }
+    .case-reel-count      { font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; color: var(--color-text-muted-dark); font-variant-numeric: tabular-nums; }
+    .case-reel-frame      { position: relative; flex: 0 1 auto; height: 58vh; margin-top: 20px; overflow: hidden; }
+    .reel-item            { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s ease; }
+    .reel-item.is-active  { opacity: 1; }
+    .reel-item img        { display: block; width: 100%; height: auto; will-change: transform; }
+    .reel-item figcaption { display: none; }
+    .case-reel-bar        { height: 2px; background: var(--color-border-dark); margin-top: 18px; flex: none; }
+    .case-reel-bar span   { display: block; height: 100%; width: 0; background: var(--color-brand); }
+
+    @media (max-width: 900px), (prefers-reduced-motion: reduce) {
+      .case-reel-track    { height: auto; }
+      .case-reel-stage    { position: static; height: auto; justify-content: flex-start; padding: 72px 40px; overflow: visible; }
+      .case-reel-head,
+      .case-reel-bar      { display: none; }
+      .case-reel-frame    { position: static; flex: none; height: auto; margin-top: 0; overflow: visible; display: flex; flex-direction: column; gap: 40px; }
+      .reel-item          { position: static; opacity: 1; }
+      .reel-item img      { transform: none !important; }
+      .reel-item figcaption { display: block; margin-top: 12px; font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted-dark); }
+    }
+    @media (max-width: 560px) { .case-reel-stage { padding: 56px 24px; } }
+
     /* 9 · CTA heading (mirrors work.html / about.html) ─── */
     .footer-cta-heading   { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--color-text-on-dark); margin-bottom: 40px; }
 
@@ -654,7 +689,43 @@
       </div>
     </section>
 
-    <!-- 10. RELATED CASES ───────────────────────────────── -->
+    <!-- 10. THE REEL ───────────────────────────────────── -->
+    <section class="canvas canvas--dark case-reel" id="cc-reel" aria-label="Work produced from the system">
+      <div class="case-reel-track">
+        <div class="case-reel-stage">
+          <span class="label label--cream case-reel-eyebrow">What It Produces</span>
+          <div class="case-reel-head">
+            <span class="case-reel-name" id="reel-name">Web</span>
+            <span class="case-reel-count" id="reel-count">01 / 05</span>
+          </div>
+          <div class="case-reel-frame">
+              <figure class="reel-item is-active" data-name="Web">
+                <img src="assets/cc-web.webp" width="2400" height="1881" loading="eager" fetchpriority="high" decoding="async" alt="Website and product screens built from the core library.">
+                <figcaption>Web</figcaption>
+              </figure>
+              <figure class="reel-item" data-name="Presentation">
+                <img src="assets/cc-presentation.webp" width="2400" height="1435" loading="lazy" decoding="async" alt="Credentials and pitch slides, each section one colour edge to edge.">
+                <figcaption>Presentation</figcaption>
+              </figure>
+              <figure class="reel-item" data-name="Sales Material">
+                <img src="assets/cc-sales.webp" width="2400" height="1537" loading="lazy" decoding="async" alt="One-pagers and leave-behinds produced without a designer in the loop.">
+                <figcaption>Sales Material</figcaption>
+              </figure>
+              <figure class="reel-item" data-name="Thought Leadership">
+                <img src="assets/cc-thought-leadership.webp" width="2400" height="1537" loading="lazy" decoding="async" alt="Long-form articles set in the brand's reading stack.">
+                <figcaption>Thought Leadership</figcaption>
+              </figure>
+              <figure class="reel-item" data-name="Marketing">
+                <img src="assets/cc-marketing.webp" width="2400" height="1893" loading="lazy" decoding="async" alt="Social, email and campaign assets across every format.">
+                <figcaption>Marketing</figcaption>
+              </figure>
+          </div>
+          <div class="case-reel-bar"><span id="reel-bar"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. RELATED CASES ───────────────────────────────── -->
     <section class="canvas canvas--light case-sec case-related fade-up" aria-labelledby="related-head">
       <div class="case-sec-inner">
         <span class="label label--vermillion" id="related-head">More Systems</span>
@@ -674,7 +745,7 @@
       </div>
     </section>
 
-    <!-- 11. CTA ─────────────────────────────────────────── -->
+    <!-- 12. CTA ─────────────────────────────────────────── -->
     <section class="canvas canvas--dark footer-cta fade-up">
       <div class="footer-cta-inner">
         <h2 class="footer-cta-heading">Your brand is probably already written down. The question is whether it can execute.</h2>
@@ -703,5 +774,68 @@
   </div><!-- /page-wrap -->
 
   <script src="../scripts.js"></script>
+  <script>
+    /* Reel — scroll-driven, not scroll-hijacked. We read scroll position and map
+       it to which asset is showing and how far it has travelled. Nothing calls
+       preventDefault, so the wheel, trackpad, keyboard and scrollbar all keep
+       working normally and the section can never trap anyone. */
+    (function () {
+      var sec = document.getElementById('cc-reel');
+      if (!sec) return;
+      var track  = sec.querySelector('.case-reel-track');
+      var stage  = sec.querySelector('.case-reel-stage');
+      var items  = Array.prototype.slice.call(sec.querySelectorAll('.reel-item'));
+      var nameEl = document.getElementById('reel-name');
+      var countEl= document.getElementById('reel-count');
+      var bar    = document.getElementById('reel-bar');
+      var N = items.length, ticking = false;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function pinned() { return !reduce.matches && window.innerWidth > 900; }
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+      function frame() {
+        ticking = false;
+        if (!pinned()) {
+          for (var j = 0; j < N; j++) {
+            items[j].classList.add('is-active');
+            var im = items[j].querySelector('img');
+            if (im) im.style.transform = '';
+          }
+          return;
+        }
+        var span = track.offsetHeight - stage.offsetHeight;
+        if (span <= 0) return;
+        var p = -track.getBoundingClientRect().top / span;
+        p = p < 0 ? 0 : (p > 1 ? 1 : p);
+
+        var raw = p * N;
+        var i = Math.floor(raw); if (i > N - 1) i = N - 1;
+        var local = raw - i; if (local > 1) local = 1;
+
+        for (var k = 0; k < N; k++) items[k].classList.toggle('is-active', k === i);
+
+        var img  = items[i].querySelector('img');
+        var over = img.offsetHeight - items[i].offsetHeight;
+        img.style.transform = 'translateY(' + (over > 0 ? -over * local : 0) + 'px)';
+
+        nameEl.textContent  = items[i].dataset.name;
+        countEl.textContent = pad(i + 1) + ' / ' + pad(N);
+        bar.style.width     = (p * 100) + '%';
+      }
+
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
+      items.forEach(function (it) {
+        var im = it.querySelector('img');
+        if (im && !im.complete) im.addEventListener('load', onScroll);
+      });
+      window.addEventListener('load', frame);
+      frame();
+    })();
+  </script>
+
 </body>
 </html>
