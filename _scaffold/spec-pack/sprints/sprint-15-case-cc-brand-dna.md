@@ -383,3 +383,43 @@ Four defects found in the render pass and fixed: the governance rule was losing 
 
 ### Artifact
 `work/teaching-a-brand-to-build-itself.html` · card added to `work.html` · patterns registered in `components/index.md`.
+
+---
+
+## Revision 8 — reel rebuilt as a cross-fade viewer
+
+Three earlier passes were rejected and are recorded here because each failed for
+a reason worth not repeating.
+
+1. **Scroll-driven strip.** All five assets in one column panning through a
+   pinned window. Rejected: no asset ever fit the window whole, so nothing could
+   be read at a glance.
+2. **Card stack.** `.case-next` / `.case-related` made sticky at a shared lock
+   line so modules covered each other. Rejected: sticky-per-module is inherently
+   independent — each locks on its own schedule, which is the opposite of the
+   page moving as one.
+3. **Whole-page pin.** Neighbours carried by transform so the page froze as a
+   unit while only the graphics moved. Mechanically correct — measured frozen to
+   the pixel with no seam at entry or exit — but still not the intent.
+
+**Shipped:** one window-sized card, inset `2vw`, cross-fading a single
+`contain`-fitted asset at a time, with a dot rail at the right that names only
+the active surface. ~0.5 viewport of scroll per surface. Enter/exit carry a 20px
+directional shift that mirrors on reverse scroll.
+
+### Defects found and fixed along the way
+- `.canvas { overflow: hidden }` defeats `position: sticky` — hit twice.
+- `object-fit: cover` in a width-capped frame crops horizontally as the viewport
+  grows taller; Presentation was losing 20% of its width at 1920.
+- `.fade-up`'s `transition: transform` animated the pin's own transform, so
+  carried modules drifted against the pin. Scoped the transition to `opacity`.
+- Elements lifted into frame by transform are not credited by the reveal
+  observer's threshold, so a carried module sat at `opacity: 0` for a whole hold.
+- The dot rail's width is set by the longest label; the artwork's side inset has
+  to clear it or the two overlap at narrower desktops.
+
+### Open
+- `Thought Leadership` is the longest label and therefore sets the side inset,
+  costing ~60px of image width each side at 1440. Shortening it would buy that
+  back — parked under the copy freeze.
+
