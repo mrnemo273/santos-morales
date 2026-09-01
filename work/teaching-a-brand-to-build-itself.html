@@ -204,32 +204,72 @@
        position:sticky from ever engaging (see components/index.md). This
        section opts out; nothing here overflows horizontally, so the canvas
        radius still reads correctly at the section's top and bottom edges. */
-    .case-reel            { padding: 0; overflow: visible; }
-    .case-reel-track      { position: relative; height: calc(5 * 150vh); }
-    .case-reel-stage      { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 104px 56px 44px; overflow: hidden; }
-    .case-reel-eyebrow    { margin-bottom: 20px; }
-    .case-reel-head       { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border-dark); }
-    .case-reel-name       { font-family: var(--font-display); font-weight: 800; font-size: var(--type-heading-sm); letter-spacing: -0.02em; color: var(--color-text-on-dark); }
-    .case-reel-count      { font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; color: var(--color-text-muted-dark); font-variant-numeric: tabular-nums; }
-    .case-reel-frame      { position: relative; flex: 0 1 auto; height: 58vh; margin-top: 20px; overflow: hidden; }
-    .reel-item            { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s ease; }
+    /* The reel is one window-sized card, inset by the same 2vw the page uses
+       everywhere else. Scroll cross-fades between surfaces; nothing pans. */
+    .case-reel            { --reel-bg: #0A0A0A; --reel-pad: 2vw;
+                            padding: 0; overflow: visible; background: none; border-radius: 0; }
+    .case-reel::before    { display: none; }
+    .case-reel-track      { position: relative; height: 520vh; }
+    .case-reel-stage      { position: sticky; top: var(--reel-pad);
+                            height: calc(100vh - var(--reel-pad) * 2);
+                            border-radius: var(--radius-lg); overflow: hidden;
+                            background: var(--reel-bg); }
+    .case-reel-frame      { position: absolute; inset: 0; }
+    /* Side inset leaves the rail its own column, so the artwork stays centred
+       in the card and never runs under the labels. */
+    .reel-item            { position: absolute;
+                            inset: 104px clamp(200px, 15vw, 240px) 64px;
+                            margin: 0; display: flex; align-items: center; justify-content: center;
+                            opacity: 0; transform: translateY(20px);
+                            transition: opacity 0.5s var(--ease-out-quint),
+                                        transform 0.5s var(--ease-out-quint);
+                            pointer-events: none; }
     .reel-item.is-active  { opacity: 1; }
-    .reel-item img        { display: block; width: 100%; height: auto; will-change: transform; }
+    .reel-item img        { display: block; max-width: 100%; max-height: 100%;
+                            width: auto; height: auto; }
     .reel-item figcaption { display: none; }
-    .case-reel-bar        { height: 2px; background: var(--color-border-dark); margin-top: 18px; flex: none; }
-    .case-reel-bar span   { display: block; height: 100%; width: 0; background: var(--color-brand); }
 
-    @media (max-width: 900px), (prefers-reduced-motion: reduce) {
-      .case-reel-track    { height: auto; }
-      .case-reel-stage    { position: static; height: auto; justify-content: flex-start; padding: 72px 40px; overflow: visible; }
-      .case-reel-head,
-      .case-reel-bar      { display: none; }
-      .case-reel-frame    { position: static; flex: none; height: auto; margin-top: 0; overflow: visible; display: flex; flex-direction: column; gap: 40px; }
-      .reel-item          { position: static; opacity: 1; }
-      .reel-item img      { transform: none !important; }
-      .reel-item figcaption { display: block; margin-top: 12px; font-family: var(--font-ui); font-size: var(--type-label-md); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted-dark); }
+    .case-reel-dots       { position: absolute; right: 30px; top: 50%; z-index: 2;
+                            transform: translateY(-50%);
+                            display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+    .case-reel-dots button{ display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+                            padding: 2px 0; border: 0; background: none; cursor: pointer; }
+    .reel-dot-label       { font-family: var(--font-ui); font-size: 10px; font-weight: 700;
+                            letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+                            color: var(--color-text-on-dark); opacity: 0;
+                            transition: opacity 0.35s var(--ease-out-quint); }
+    .reel-dot             { width: 6px; height: 6px; border-radius: 50%; flex: none;
+                            background: rgba(237, 235, 216, 0.26);
+                            transition: background 0.3s ease, transform 0.3s var(--ease-out-quint); }
+    .case-reel-dots button:hover .reel-dot-label { opacity: 0.5; }
+    .case-reel-dots button:hover .reel-dot       { background: rgba(237, 235, 216, 0.6); }
+    .case-reel-dots button.is-on .reel-dot-label { opacity: 1; }
+    .case-reel-dots button.is-on .reel-dot       { background: var(--color-text-on-dark);
+                                                   transform: scale(1.35); }
+    .case-reel-dots button:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
+
+    /* Narrow: the rail moves under the artwork — dots in a row along the bottom,
+       the active surface named above them. */
+    @media (max-width: 900px) {
+      .case-reel-stage    { height: 66vh; }
+      .reel-item          { inset: 76px 24px 92px; }
+      .case-reel-dots     { top: auto; bottom: 26px; left: 0; right: 0; transform: none;
+                            flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+      .case-reel-dots button { padding: 6px 0; }
+      .reel-dot-label     { position: absolute; bottom: 28px; left: 0; right: 0;
+                            text-align: center; }
     }
-    @media (max-width: 560px) { .case-reel-stage { padding: 56px 24px; } }
+
+    /* Reduced motion opts out of the mechanism entirely. */
+    @media (prefers-reduced-motion: reduce) {
+      .case-reel-track    { height: auto !important; }
+      .case-reel-stage    { position: static; height: auto; }
+      .case-reel-frame    { position: static; }
+      .reel-item          { position: static; inset: auto; opacity: 1; display: block;
+                            transform: none !important; transition: none !important; }
+      .reel-item img      { max-width: 100%; max-height: none; width: 100%; }
+      .case-reel-dots     { display: none; }
+    }
 
     /* 9 · CTA heading (mirrors work.html / about.html) ─── */
     .footer-cta-heading   { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--color-text-on-dark); margin-bottom: 40px; }
@@ -693,34 +733,29 @@
     <section class="canvas canvas--dark case-reel" id="cc-reel" aria-label="Work produced from the system">
       <div class="case-reel-track">
         <div class="case-reel-stage">
-          <span class="label label--cream case-reel-eyebrow">What It Produces</span>
-          <div class="case-reel-head">
-            <span class="case-reel-name" id="reel-name">Web</span>
-            <span class="case-reel-count" id="reel-count">01 / 05</span>
-          </div>
           <div class="case-reel-frame">
               <figure class="reel-item is-active" data-name="Web">
                 <img src="assets/cc-web.webp" width="2400" height="1881" loading="eager" fetchpriority="high" decoding="async" alt="Website and product screens built from the core library.">
                 <figcaption>Web</figcaption>
               </figure>
               <figure class="reel-item" data-name="Presentation">
-                <img src="assets/cc-presentation.webp" width="2400" height="1435" loading="lazy" decoding="async" alt="Credentials and pitch slides, each section one colour edge to edge.">
+                <img src="assets/cc-presentation.webp" width="2400" height="1435" loading="eager" decoding="async" alt="Credentials and pitch slides, each section one colour edge to edge.">
                 <figcaption>Presentation</figcaption>
               </figure>
               <figure class="reel-item" data-name="Sales Material">
-                <img src="assets/cc-sales.webp" width="2400" height="1537" loading="lazy" decoding="async" alt="One-pagers and leave-behinds produced without a designer in the loop.">
+                <img src="assets/cc-sales.webp" width="2400" height="1537" loading="eager" decoding="async" alt="One-pagers and leave-behinds produced without a designer in the loop.">
                 <figcaption>Sales Material</figcaption>
               </figure>
               <figure class="reel-item" data-name="Thought Leadership">
-                <img src="assets/cc-thought-leadership.webp" width="2400" height="1537" loading="lazy" decoding="async" alt="Long-form articles set in the brand's reading stack.">
+                <img src="assets/cc-thought-leadership.webp" width="2400" height="1537" loading="eager" decoding="async" alt="Long-form articles set in the brand's reading stack.">
                 <figcaption>Thought Leadership</figcaption>
               </figure>
               <figure class="reel-item" data-name="Marketing">
-                <img src="assets/cc-marketing.webp" width="2400" height="1893" loading="lazy" decoding="async" alt="Social, email and campaign assets across every format.">
+                <img src="assets/cc-marketing.webp" width="2400" height="1893" loading="eager" decoding="async" alt="Social, email and campaign assets across every format.">
                 <figcaption>Marketing</figcaption>
               </figure>
           </div>
-          <div class="case-reel-bar"><span id="reel-bar"></span></div>
+          <div class="case-reel-dots" role="tablist" aria-label="Surfaces"></div>
         </div>
       </div>
     </section>
@@ -782,58 +817,88 @@
     (function () {
       var sec = document.getElementById('cc-reel');
       if (!sec) return;
-      var track  = sec.querySelector('.case-reel-track');
-      var stage  = sec.querySelector('.case-reel-stage');
-      var items  = Array.prototype.slice.call(sec.querySelectorAll('.reel-item'));
-      var nameEl = document.getElementById('reel-name');
-      var countEl= document.getElementById('reel-count');
-      var bar    = document.getElementById('reel-bar');
-      var N = items.length, ticking = false;
+      var track = sec.querySelector('.case-reel-track');
+      var stage = sec.querySelector('.case-reel-stage');
+      var dotsEl= sec.querySelector('.case-reel-dots');
+      var items = Array.prototype.slice.call(sec.querySelectorAll('.reel-item'));
+      var N = items.length, cur = -1, ticking = false;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      function pinned() { return !reduce.matches && window.innerWidth > 900; }
-      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function pinned() { return !reduce.matches; }
+
+      /* One dot per surface; clicking one scrolls to the middle of its segment. */
+      var dots = items.map(function (it, i) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('role', 'tab');
+        d.innerHTML = '<span class="reel-dot-label"></span><span class="reel-dot"></span>';
+        d.querySelector('.reel-dot-label').textContent = it.dataset.name;
+        d.addEventListener('click', function () {
+          var span = track.offsetHeight - stage.offsetHeight;
+          var top  = track.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top + span * ((i + 0.5) / N), behavior: 'smooth' });
+        });
+        dotsEl.appendChild(d);
+        return d;
+      });
+
+      /* The outgoing surface lifts 20px as it fades; the incoming one rises the
+         same 20px from below. Reversed when scrolling back up, so the movement
+         always follows the direction of travel. */
+      var SHIFT = 20;
+      function show(i) {
+        if (i === cur) return;
+        var prev = cur, dir = (prev < 0 || i > prev) ? 1 : -1;
+        cur = i;
+
+        if (prev >= 0) {
+          items[prev].classList.remove('is-active');
+          items[prev].style.transform = 'translateY(' + (-dir * SHIFT) + 'px)';
+        }
+        var next = items[i];
+        next.style.transition = 'none';
+        next.style.transform  = 'translateY(' + (dir * SHIFT) + 'px)';
+        void next.offsetWidth;               /* commit the start frame */
+        next.style.transition = '';
+        next.classList.add('is-active');
+        next.style.transform  = 'translateY(0)';
+
+        for (var k = 0; k < N; k++) {
+          dots[k].classList.toggle('is-on', k === i);
+          dots[k].setAttribute('aria-selected', k === i ? 'true' : 'false');
+        }
+      }
+
+      function layout() {
+        if (!pinned()) { track.style.height = ''; return; }
+        /* ~half a viewport of scroll per surface, plus the pinned card itself. */
+        track.style.height =
+          Math.round(stage.offsetHeight + N * window.innerHeight * 0.5) + 'px';
+      }
 
       function frame() {
         ticking = false;
         if (!pinned()) {
-          for (var j = 0; j < N; j++) {
-            items[j].classList.add('is-active');
-            var im = items[j].querySelector('img');
-            if (im) im.style.transform = '';
-          }
+          cur = -1;
+          items.forEach(function (it) { it.classList.add('is-active'); it.style.transform = ''; });
           return;
         }
         var span = track.offsetHeight - stage.offsetHeight;
         if (span <= 0) return;
         var p = -track.getBoundingClientRect().top / span;
         p = p < 0 ? 0 : (p > 1 ? 1 : p);
-
-        var raw = p * N;
-        var i = Math.floor(raw); if (i > N - 1) i = N - 1;
-        var local = raw - i; if (local > 1) local = 1;
-
-        for (var k = 0; k < N; k++) items[k].classList.toggle('is-active', k === i);
-
-        var img  = items[i].querySelector('img');
-        var over = img.offsetHeight - items[i].offsetHeight;
-        img.style.transform = 'translateY(' + (over > 0 ? -over * local : 0) + 'px)';
-
-        nameEl.textContent  = items[i].dataset.name;
-        countEl.textContent = pad(i + 1) + ' / ' + pad(N);
-        bar.style.width     = (p * 100) + '%';
+        var i = Math.floor(p * N); if (i > N - 1) i = N - 1;
+        show(i);
       }
 
       function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+      function onResize() { layout(); frame(); }
+
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
-      items.forEach(function (it) {
-        var im = it.querySelector('img');
-        if (im && !im.complete) im.addEventListener('load', onScroll);
-      });
-      window.addEventListener('load', frame);
-      frame();
+      window.addEventListener('resize', onResize);
+      if (reduce.addEventListener) reduce.addEventListener('change', onResize);
+      window.addEventListener('load', onResize);
+      onResize();
     })();
   </script>
 
